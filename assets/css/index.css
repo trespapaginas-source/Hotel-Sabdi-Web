@@ -106,6 +106,7 @@
 .pano.touched .pano-hint { opacity: 0; visibility: hidden; }
 .enjoy-services .third-col .btn { align-self: flex-start; margin: 0; }
 .btn-compact { font-size: 16px; padding: 10px 20px; min-height: 48px; display: inline-flex; align-items: center; }
+.room-book { display: block; width: 100%; text-align: center; margin-top: 14px; box-sizing: border-box; }
 @media only screen and (max-width: 953px) {
 	.enjoy-services { grid-template-columns: 1fr; }
 	.enjoy-services .third-col { order: -1; margin-bottom: 1.5rem; }
