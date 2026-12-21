@@ -2,58 +2,58 @@
 .jumbotron-container { position: relative; isolation: isolate; overflow: hidden; width: 100%; background: #241e09; min-height: 640px; display: flex; color: white; }
 .jumbotron-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -1; }
 .jumbotron-container::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 16, 4, 0.74) 0%, rgba(20, 16, 4, 0.5) 48%, rgba(20, 16, 4, 0.22) 100%); }
-.jumbotron-left { flex: 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 20px 40px 10%; }
-.jumbotron-left > * { margin: 0.5rem; }
-.jumbotron-header { font-size: 56px; max-width: 700px; }
-.jumbotron-left p { font-size: 22px; max-width: 560px; }
+.jumbotron-left { flex: 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 32px 20px 32px 10%; }
+.jumbotron-left > * { margin: 0.4rem 0.5rem; }
+.jumbotron-header { font-size: 46px; max-width: 700px; }
+.jumbotron-left p { font-size: 20px; max-width: 540px; }
 .jumbotron-left .jumbotron-note { font-size: 16px; }
 .jumbotron-right { flex: 2; display: flex; justify-content: flex-start; align-items: center; padding: 20px; }
-.jumbotron-card { color: #241e09; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: white; width: 100%; max-width: 420px; padding: 32px; border-radius: 5px; }
-.jumbotron-card h2 { font-size: 26px; margin-bottom: 8px; }
-.jumbotron-card p { margin-bottom: 14px; }
-.jumbotron-card .check-list { margin: 4px 0 22px; }
+.jumbotron-card { color: #241e09; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: white; width: 100%; max-width: 400px; padding: 24px; border-radius: 5px; }
+.jumbotron-card h2 { font-size: 22px; margin-bottom: 6px; }
+.jumbotron-card p { margin-bottom: 10px; }
+.jumbotron-card .check-list { margin: 2px 0 16px; }
 .jumbotron-card .btn { width: 100%; margin: 0; }
 
 /* Enjoy your stay */
-.enjoy-container { width: 100%; display: flex; flex-direction: column; padding: 72px 0 24px; }
-.enjoy-header { width: 80%; max-width: 1100px; margin: 1em auto; }
-.enjoy-heading { font-size: 40px; }
+.enjoy-container { width: 100%; display: flex; flex-direction: column; padding: 56px 0 0; }
+.enjoy-header { width: 80%; max-width: 1100px; margin: 0 auto 16px; }
+.enjoy-heading { font-size: 34px; }
 .enjoy-header > p { max-width: 520px; }
-.enjoy-services { display: flex; flex-direction: row; width: 80%; max-width: 1100px; margin: 1em auto 4em; align-items: flex-start; }
+.enjoy-services { display: flex; flex-direction: row; width: 80%; max-width: 1100px; margin: 0 auto; align-items: flex-start; }
 .first-col, .sec-col { flex: 1; margin-right: 2em; }
 .third-col { flex: 2; display: flex; justify-content: center; align-items: center; position: relative; }
 .upper, .lower { padding-left: 2em; margin-bottom: 2em; position: relative; }
-.upper h3, .lower h3 { font-size: 24px; margin-bottom: 6px; }
+.upper h3, .lower h3 { font-size: 21px; margin-bottom: 4px; }
 .enjoy__icon { position: absolute; top: 2px; left: -13px; width: 32px; height: 32px; }
 .third-col-caption { display: block; margin-top: 10px; font-weight: 700; }
 
 /* Rooms preview (collage + list) */
-.rooms-preview { padding: 40px 0 88px; }
-.rooms-preview .page-header-container { margin-bottom: 40px; }
-.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px; }
+.rooms-preview { padding: 56px 0 0; }
+.rooms-preview .page-header-container { margin-bottom: 24px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; }
 .col { padding: 5px; }
 .rooms-collage { display: grid; grid-template-columns: repeat(6, 76px); grid-template-rows: repeat(3, 120px); gap: 8px; }
 .rooms-collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
 .rooms-collage .c-small { grid-column: span 2; }
 .rooms-collage .c-large { grid-column: span 6; grid-row: span 2; }
-.offers-sub-title { font-size: 19px; color: #3b331a; margin-bottom: 20px; max-width: 460px; }
-.offers-title { font-size: 30px; margin: 0 0 14px; }
-.offers-list { list-style: none; margin-bottom: 26px; }
-.offers-list li { margin: 12px 0; display: flex; gap: 8px; align-items: flex-start; }
+.offers-sub-title { font-size: 18px; color: #3b331a; margin-bottom: 12px; max-width: 460px; }
+.offers-title { font-size: 26px; margin: 0 0 8px; }
+.offers-list { list-style: none; margin-bottom: 16px; }
+.offers-list li { margin: 7px 0; display: flex; gap: 8px; align-items: flex-start; }
 .offers-list .list-icon { margin-top: 6px; }
 
 /* Guests highlight (reviews) */
-.review-container { width: 80%; max-width: 1000px; margin: 1em auto 3em; display: flex; flex-direction: column; justify-content: center; }
+.review-container { width: 80%; max-width: 1000px; margin: 56px auto 0; display: flex; flex-direction: column; justify-content: center; }
 .review-header { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.review-title { font-size: 40px; }
-.highlight-card { border: 1px solid rgb(158, 158, 158); border-radius: 5px; padding: 40px 32px; text-align: center; background: #fff; margin-top: 8px; }
-.highlight-card blockquote { font-size: 30px; line-height: 1.3; font-weight: 600; max-width: 760px; margin: 0 auto; }
-.highlight-card p { margin-top: 18px; color: #3b331a; }
+.review-title { font-size: 34px; }
+.highlight-card { border: 1px solid rgb(158, 158, 158); border-radius: 5px; padding: 24px 28px; text-align: center; background: #fff; margin-top: 4px; }
+.highlight-card blockquote { font-size: 26px; line-height: 1.3; font-weight: 600; max-width: 760px; margin: 0 auto; }
+.highlight-card p { margin-top: 10px; color: #3b331a; }
 
 /* Know before booking */
-.know-section { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
-.know-section .page-header-container { margin-bottom: 36px; }
-.cards-container { display: flex; gap: 20px; margin-bottom: 36px; }
+.know-section { max-width: 1100px; margin: 0 auto; padding: 56px 20px 56px; }
+.know-section .page-header-container { margin-bottom: 24px; }
+.cards-container { display: flex; gap: 16px; margin-bottom: 24px; }
 .know-section .btn-row { justify-content: center; }
 
 @media only screen and (max-width: 953px) {
@@ -76,7 +76,7 @@
 	.jumbotron-left .btn-row { width: 100%; }
 	.enjoy-header, .enjoy-services { width: 90%; }
 	.enjoy-header { text-align: center; }
-	.enjoy-header .horizontal { margin: 1em auto 1.5em; }
+	.enjoy-header .horizontal { margin: 0.6em auto 1em; }
 	.enjoy-heading { font-size: 30px; }
 	.upper, .lower { padding-left: 0; }
 	.enjoy__icon { position: static; display: block; margin-bottom: 8px; }
@@ -92,8 +92,8 @@
 }
 
 /* Servicios en cuadrícula (filas alineadas) y foto con movimiento */
-.enjoy-services { display: grid; grid-template-columns: 2fr 1.5fr; column-gap: 2.5em; align-items: start; }
-.enjoy-items { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2em 2em; }
+.enjoy-services { display: grid; grid-template-columns: 2fr 1.5fr; column-gap: 32px; align-items: start; }
+.enjoy-items { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
 .enjoy-items .upper, .enjoy-items .lower { margin-bottom: 0; }
 .enjoy-items .text-link { white-space: nowrap; }
 .enjoy-services .third-col { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; margin: 0; }
@@ -105,14 +105,33 @@
 .pano-hint { transition: opacity 0.3s; }
 .pano.touched .pano-hint { opacity: 0; visibility: hidden; }
 .enjoy-services .third-col .btn { align-self: flex-start; margin: 0; }
-.btn-compact { font-size: 16px; padding: 10px 20px; min-height: 48px; display: inline-flex; align-items: center; }
+.btn-compact { font-size: 16px; padding: 10px 20px; min-height: 44px; display: inline-flex; align-items: center; }
 .room-book { display: block; width: 100%; text-align: center; margin-top: 14px; box-sizing: border-box; }
 @media only screen and (max-width: 953px) {
 	.enjoy-services { grid-template-columns: 1fr; }
 	.enjoy-services .third-col { order: -1; margin-bottom: 1.5rem; }
 }
 @media only screen and (max-width: 600px) {
-	.enjoy-items { grid-template-columns: 1fr; gap: 1.4em; }
+	.enjoy-items { grid-template-columns: 1fr; gap: 16px; }
+	.enjoy-container { padding-top: 40px; }
+	.rooms-preview { padding-top: 40px; }
+	.review-container { margin-top: 40px; }
+	.know-section { padding: 40px 20px 40px; }
+	.cta-band { padding: 40px 20px; }
+	.cta-band h2 { font-size: 28px; }
+	.page-header { font-size: 28px; }
+	.feature { margin-bottom: 32px; }
+	.facilities-grid, .amenities { margin-bottom: 40px; }
+	.rooms-cta, .el-hotel-cta, .menu-cta, .tour-cta, .location-cta { padding-bottom: 40px; }
+	.guide-section { padding-bottom: 40px; }
+	.distances { margin-bottom: 40px; }
+	.steps-cta { margin-bottom: 32px; }
+	.rules { padding: 36px 16px; }
+	.faq { padding-top: 40px; }
+	.help-box { margin-bottom: 40px; }
+	.footer-container { padding-top: 32px; }
+	.know-section .cards-container .card, .amenities .cards-container .card { flex: 1 1 calc(50% - 8px); }
+	.rooms-preview .row { padding: 0 8px; }
 }
 
 .pano canvas.pano-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
