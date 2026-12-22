@@ -1,0 +1,91 @@
+# Cabaña ZABDI · Arquitectura y reglas de implementación
+
+## Propósito
+
+La cabaña es una unidad comercial independiente de Hotel ZABDI. Comparte el dominio, el nombre de marca y el lenguaje visual, pero no debe heredar disponibilidad, dirección, tarifas ni proceso de reserva del hotel.
+
+## Rutas
+
+| Ruta | Contenido |
+|---|---|
+| `/cabana/` | Portada, alojamiento, espacios, recorrido, calendario de estancia y condiciones confirmadas. |
+| `/cabana/pasadia/` | Horario de 8:00 a. m. a 5:00 p. m., tarifas por grupo y solicitud. |
+| `/cabana/eventos/` | Celebraciones, aforo máximo, tipos de evento y cotización. |
+| `/cabana/recorrido-360/` | Iframe Pano.cool de la cabaña y escenas realmente disponibles. |
+| `/cabana/como-llegar/` | Dirección, mapa y orientación de llegada. |
+
+## Contenido confirmado
+
+- Nombre comercial: Cabaña Zabdi.
+- Dirección pública: Carrera 24 #8-26, Salinas del Rey, Atlántico, Colombia. El municipio se omite hasta validarlo.
+- Distancia: aproximadamente 500 m de la playa.
+- Tres pisos y seis habitaciones.
+- Máximo comercial: 24 personas alojadas. No elevarlo por la capacidad teórica de cada habitación.
+- Eventos: hasta 80 asistentes. Esto no amplía la capacidad de alojamiento.
+- Piscina privada para adultos y niños, BBQ, jardín, zonas verdes, hamacas, terraza, balcón, sala, comedor, cocina equipada, mirador, salón para eventos, Wi-Fi y parqueadero privado para seis vehículos.
+- Pet friendly sin cobro adicional.
+- WhatsApp: 312 378 7799 (`https://wa.me/573123787799`). Correo: `cabanazabdi@gmail.com`.
+- Alojamiento: entrada 2:00 p. m., salida 12:00 p. m., mínimo una noche.
+- Pasadía: entrada 8:00 a. m., salida 5:00 p. m.
+
+No anunciar aire acondicionado, televisor ni baño privado hasta que se confirmen. No afirmar acceso directo o propiedad frente al mar: la distancia confirmada es aproximadamente 500 m.
+
+## Tarifas (COP)
+
+Todos los valores son por grupo, no por persona.
+
+### Alojamiento por noche
+
+| Huéspedes | Tarifa base | Tarifa en meses de valor alto |
+|---|---:|---:|
+| 1–10 | $1.000.000 | $1.200.000 |
+| 11–24 | $1.500.000 | $2.500.000 |
+
+### Pasadía por jornada
+
+| Personas | Tarifa base | Tarifa en meses de valor alto |
+|---|---:|---:|
+| 1–5 | $250.000 | $300.000 |
+| 6–15 | $750.000 | $900.000 |
+| 16–30 | $1.500.000 | $1.800.000 |
+| 31–50 | $2.500.000 | $3.000.000 |
+
+Grupos de pasadía superiores a 50 se cotizan directamente; no inventar tarifa. Los meses se configuran en JavaScript solo para cálculo, nunca se anuncian como “temporada alta/baja”. Si la estadía cruza de mes/temporada, sumar el precio de cada noche individualmente. La fecha de salida no es una noche cobrable.
+
+### Anticipo y depósito
+
+- Anticipo de reserva: 50%.
+- Depósito de garantía: $200.000 para alojamiento y eventos; no aplica al pasadía.
+- No hay pago en línea. No publicar números de cuenta, claves o enlaces de pago.
+- La política de devolución del depósito está pendiente.
+
+## Disponibilidad y reserva
+
+Google Calendar de la propietaria es la fuente de disponibilidad. La web solo consulta y muestra fechas libres/ocupadas. No crea, modifica ni bloquea eventos. Las solicitudes se preparan para WhatsApp y deben indicar que la administración verificará y confirmará la reserva.
+
+El modo `demo` del calendario incluye fechas de ejemplo y un aviso inequívoco. Nunca describirlas como disponibilidad real. El modo `api` solo se activa después de configurar la variable secreta `CABANA_ICS_URL` en Cloudflare Pages y probar el feed real.
+
+La función devuelve solo `occupiedDates`, sin `SUMMARY`, `DESCRIPTION`, teléfonos o nombres. No soporta todavía RRULE/RDATE/EXDATE; en presencia de recurrencias debe fallar de forma segura y no presentar fechas como libres.
+
+Pasadía bloquea el alojamiento de ese mismo día. La interpretación de eventos existentes debe respetar salida de alojamiento a las 12:00 p. m. y nueva entrada a las 2:00 p. m.; confirmar esta convención con el ICS real antes de producción.
+
+## Tour 360
+
+URL de cabaña: `https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C`. Son dos escenas: Exterior/Entrada y Cocina_01. No anunciar un tour por pisos, habitación o mirador. El iframe usa proporción horizontal en escritorio y vertical en móvil; el menú lateral del proyecto Pano.cool debe limpiarse de datos de muestra antes de publicar.
+
+## Diseño y experiencia
+
+- Editorial, cálido, minimalista y natural; no convertirlo en una plantilla genérica de resort.
+- Base cálida y blanca, tinta/café, bronce puntual, verde botánico `#52644C` y salvia `#EEF1EA` muy moderados.
+- Header translúcido cálido y discreto; no glassmorphism azul ni neón.
+- Titulares serif display y UI sans; sin Google Fonts/CDN.
+- Paneles expansibles de modalidades en escritorio; carruseles táctiles con scroll-snap en móvil.
+- Galería con filtros, visor accesible, foco visible, `Escape`, teclado y movimiento reducido.
+- Hero y foto mirador pueden usar desplazamiento sutil en escritorio; sin parallax en móvil ni con `prefers-reduced-motion`.
+- No gradients decorativos, sombras exageradas, chips excesivos ni iconos por decoración.
+- Tamaño cómodo, controles de al menos 44 px y párrafos funcionales legibles.
+- El footer conserva Política de privacidad y el crédito “Diseño y desarrollo por Palacio Studio” enlazado a `https://palaciostudio.com.co`.
+
+## SEO y legales
+
+Las páginas de la cabaña están temporalmente en `noindex,follow`; no incorporarlas al sitemap hasta revisar RNT, responsable legal, información pública y contenidos. No usar el RNT 135515 del hotel para la cabaña.

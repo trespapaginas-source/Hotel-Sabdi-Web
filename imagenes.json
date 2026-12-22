@@ -1,0 +1,134 @@
+{
+  "hero": {
+    "fuente": "material visual hotel/fotos-hero/Resort ZABDI junto a la piscina caribeña.png",
+    "x": 50,
+    "y": 46,
+    "archivos": [
+      [
+        "-1200",
+        1200
+      ],
+      [
+        "-2000",
+        1671
+      ]
+    ]
+  },
+  "intro-principal": {
+    "fuente": "material visual hotel/fotos-booking/zabdi-covenas-03-797753681.jpg",
+    "x": 50.0,
+    "y": 72.5,
+    "archivos": [
+      [
+        "-1600",
+        600
+      ]
+    ],
+    "ratio": 1.0
+  },
+  "intro-detalle": {
+    "fuente": "material visual hotel/fotos-booking/zabdi-covenas-01-797748057.jpg",
+    "x": 50.0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1024
+      ]
+    ]
+  },
+  "espacios": {
+    "fuente": "material visual hotel/fotos-equipo/zabdi-covenas-28-797753851.jpg",
+    "x": 50.0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1280
+      ]
+    ]
+  },
+  "restaurante": {
+    "fuente": "material visual hotel/fotos-equipo/zabdi-covenas-04-797748784.jpg",
+    "x": 0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1280
+      ]
+    ]
+  },
+  "habitacion-doble": {
+    "fuente": "material visual hotel/fotos-equipo/H2.png",
+    "x": 50.0,
+    "y": 18.3,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1448
+      ]
+    ]
+  },
+  "habitacion-triple": {
+    "fuente": "material visual hotel/fotos-equipo/H3.png",
+    "x": 50.0,
+    "y": 44.7,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1448
+      ]
+    ]
+  },
+  "habitacion-cuadruple": {
+    "fuente": "material visual hotel/fotos-equipo/H4.png",
+    "x": 50.0,
+    "y": 0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1448
+      ]
+    ]
+  },
+  "habitacion-quintuple": {
+    "fuente": "material visual hotel/fotos-equipo/H5B.png",
+    "x": 50.0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1536
+      ]
+    ]
+  }
+}

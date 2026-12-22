@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+# Material crudo y copias de trabajo: no se suben al repositorio ni se publican
+material visual*/
+.backup/
+# Estado de las herramientas de trabajo
+.zcode/
+.v2c/
+.video_agent/
