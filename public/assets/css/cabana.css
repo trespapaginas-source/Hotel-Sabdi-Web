@@ -376,7 +376,7 @@
   .cabin-tour-band{padding:43px 20px;gap:23px}
   .cabin-tour-copy h2{font-size:38px}
   .cabin-tour-copy p:not(.cabin-eyebrow){font-size:12px}
-  .cabin-tour-preview{aspect-ratio:9/14}
+  .cabin-tour-preview{aspect-ratio:3/4}
   .cabin-booking-section{padding:45px 14px}
   .cabin-booking-widget{padding:15px;gap:15px}
   .cabin-booking-top{display:grid;gap:15px}
@@ -433,7 +433,7 @@
   .cabin-event-visual-copy h2{font-size:34px}
   .cabin-event-visual-main,.cabin-event-visual-small{min-height:230px}
   .cabin-capacity-grid{grid-template-columns:1fr}
-  .cabin-tour-page-section .cabin-tour-embed{aspect-ratio:9/14;max-height:78vh}
+  .cabin-tour-page-section .cabin-tour-embed{aspect-ratio:3/4;max-height:78vh}
   .cabin-location-page{padding-top:25px;padding-bottom:25px}
   .cabin-location-page .cabin-location-copy{padding:25px 0 35px}
   .cabin-lightbox{padding:15px}
