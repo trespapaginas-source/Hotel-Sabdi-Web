@@ -3,6 +3,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const cfg = window.ZABDI || {};
 
+  // Iconos de línea del mismo juego que usan las páginas (Lucide): se ven igual en cualquier dispositivo.
+  const icono = (clase, trazos) => `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${trazos}</svg>`;
+  const ICONO_CERRAR = icono('icono', '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
+  const ICONO_FLECHA = icono('icono flecha', '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>');
+
   // Enlaces operativos centralizados en site-config.js.
   document.querySelectorAll('[data-booking]').forEach(link => {
     const key = link.dataset.booking;
@@ -19,11 +24,11 @@
     if (!root) {
       root = document.createElement('div');
       root.id = 'siteModal'; root.className = 'modal-backdrop';
-      root.innerHTML = '<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="Cerrar">×</button><div class="modal-content"></div></section>';
+      root.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="Cerrar">${ICONO_CERRAR}</button><div class="modal-content"></div></section>`;
       document.body.appendChild(root);
       root.addEventListener('click', e => { if (e.target === root || e.target.closest('.modal-close')) closeModal(); });
     }
-    $('.modal-content', root).innerHTML = `<p class="eyebrow">Hotel Zabdi · Coveñas</p><h2 id="modalTitle">${title}</h2><p>${body}</p>${actionHref ? `<a class="modal-action" href="${actionHref}" target="_blank" rel="noopener">${actionLabel} ↗</a>` : `<button class="modal-action" type="button" data-close>${actionLabel}</button>`}`;
+    $('.modal-content', root).innerHTML = `<p class="eyebrow">Hotel Zabdi · Coveñas</p><h2 id="modalTitle">${title}</h2><p>${body}</p>${actionHref ? `<a class="modal-action" href="${actionHref}" target="_blank" rel="noopener">${actionLabel} ${ICONO_FLECHA}</a>` : `<button class="modal-action" type="button" data-close>${actionLabel}</button>`}`;
     $('[data-close]', root)?.addEventListener('click', closeModal);
     root.classList.add('open'); document.body.classList.add('modal-open'); $('.modal-close', root)?.focus();
   }
@@ -48,10 +53,10 @@
     const open = menu.getAttribute('aria-expanded') !== 'true';
     menu.setAttribute('aria-expanded', String(open));
     mobileNav?.classList.toggle('open', open);
-    menu.textContent = open ? '×' : '☰';
+    menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');   // el icono cambia solo con aria-expanded
   });
   $$('#mobileNav a').forEach(a => a.addEventListener('click', () => {
-    mobileNav?.classList.remove('open'); menu?.setAttribute('aria-expanded', 'false'); if (menu) menu.textContent = '☰';
+    mobileNav?.classList.remove('open'); menu?.setAttribute('aria-expanded', 'false'); menu?.setAttribute('aria-label', 'Abrir menú');
   }));
 
   // Contacto provisional y consultas de tours.
@@ -73,7 +78,7 @@
     const src = el.dataset.lightbox || $('img', el)?.src;
     if (!src) return;
     let box = $('#photoLightbox');
-    if (!box) { box = document.createElement('div'); box.id = 'photoLightbox'; box.className = 'modal-backdrop'; box.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" style="background:transparent;box-shadow:none;text-align:center"><button class="modal-close" aria-label="Cerrar">×</button><img class="lightbox" alt="Fotografía ampliada"></div>'; document.body.appendChild(box); box.addEventListener('click', e => { if (e.target === box || e.target.closest('.modal-close')) closeLightbox(); }); }
+    if (!box) { box = document.createElement('div'); box.id = 'photoLightbox'; box.className = 'modal-backdrop'; box.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" style="background:transparent;box-shadow:none;text-align:center"><button class="modal-close" aria-label="Cerrar">${ICONO_CERRAR}</button><img class="lightbox" alt="Fotografía ampliada"></div>`; document.body.appendChild(box); box.addEventListener('click', e => { if (e.target === box || e.target.closest('.modal-close')) closeLightbox(); }); }
     $('img', box).src = src; box.classList.add('open'); document.body.classList.add('modal-open');
   }));
   function closeLightbox() { $('#photoLightbox')?.classList.remove('open'); document.body.classList.remove('modal-open'); }

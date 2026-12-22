@@ -112,6 +112,9 @@
 .cabin-amenity-band svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .cabin-amenity-band strong{font:normal 17px/1.2 var(--cabin-serif)}
 .cabin-amenity-band small{font-size:10px;line-height:1.5;color:var(--cabin-muted)}
+.cabin-arrow{display:inline-flex;vertical-align:baseline;margin-left:.45em}
+.cabin-button .cabin-arrow,.cabin-header-cta .cabin-arrow,.cabin-text-link .cabin-arrow,.cabin-mode-content .cabin-arrow{margin-left:0}
+.cabin-arrow svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cabin-mirador-section{position:relative;min-height:650px;display:flex;align-items:flex-end;padding:75px clamp(22px,8.1vw,124px);isolation:isolate;overflow:hidden;background:#8b8376}
 .cabin-mirador-photo{position:absolute;inset:-5% 0;z-index:-2;background-color:#bdb4a6}
 .cabin-mirador-photo .photo-placeholder{background-color:#bdb4a6}
