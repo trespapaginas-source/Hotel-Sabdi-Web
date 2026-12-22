@@ -15,19 +15,38 @@
     ]
   },
   "intro-principal": {
-    "fuente": "material visual hotel/fotos-booking/zabdi-covenas-03-797753681.jpg",
+    "fuente": "material visual hotel/fotos-equipo/9d4cffad-b9b2-4366-b0a3-6ee5faea199e.webp",
     "x": 50.0,
-    "y": 72.5,
+    "y": 50.0,
     "archivos": [
       [
+        "-800",
+        800
+      ],
+      [
         "-1600",
-        600
+        1024
       ]
     ],
     "ratio": 1.0
   },
   "intro-detalle": {
-    "fuente": "material visual hotel/fotos-booking/zabdi-covenas-01-797748057.jpg",
+    "fuente": "material visual hotel/fotos-equipo/HERO HOTEL PC.png",
+    "x": 16.4,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1600
+      ]
+    ]
+  },
+  "espacios": {
+    "fuente": "material visual hotel/fotos-equipo/d240bda3-8427-4859-9696-fd5bf243464c.webp",
     "x": 50.0,
     "y": 50.0,
     "archivos": [
@@ -41,8 +60,8 @@
       ]
     ]
   },
-  "espacios": {
-    "fuente": "material visual hotel/fotos-equipo/zabdi-covenas-28-797753851.jpg",
+  "restaurante": {
+    "fuente": "material visual hotel/fotos-equipo/3d29e65f-c9ed-4b91-8f18-05da9ba0a02a.webp",
     "x": 50.0,
     "y": 50.0,
     "archivos": [
@@ -52,22 +71,7 @@
       ],
       [
         "-1600",
-        1280
-      ]
-    ]
-  },
-  "restaurante": {
-    "fuente": "material visual hotel/fotos-equipo/zabdi-covenas-04-797748784.jpg",
-    "x": 0,
-    "y": 50.0,
-    "archivos": [
-      [
-        "-800",
-        800
-      ],
-      [
-        "-1600",
-        1280
+        1152
       ]
     ]
   },
@@ -128,6 +132,43 @@
       [
         "-1600",
         1536
+      ]
+    ]
+  },
+  "tour-2": {
+    "fuente": "material visual hotel/fotos-equipo/caimanera-manglares-portada.webp",
+    "x": 50.0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-800",
+        800
+      ],
+      [
+        "-1600",
+        1600
+      ]
+    ]
+  },
+  "tour-3": {
+    "fuente": "material visual hotel/fotos-equipo/caption.jpg",
+    "x": 35.0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-1600",
+        719
+      ]
+    ]
+  },
+  "tour-1": {
+    "fuente": "material visual hotel/fotos-equipo/San-Bernardo6.jpeg",
+    "x": 0,
+    "y": 50.0,
+    "archivos": [
+      [
+        "-1600",
+        720
       ]
     ]
   }

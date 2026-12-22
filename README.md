@@ -33,7 +33,7 @@ El editor de fotos existe únicamente en tu computador: nunca queda dentro de `p
 python3 herramientas/editor.py
 ```
 
-Abre `http://localhost:8081`, haz clic en cualquier foto del inicio, elige otra de la galería, arrastra el encuadre, ajusta la proporción y pulsa **Guardar**. La foto se convierte a WebP en `public/assets/images/hotel/` y la elección se anota en `imagenes.json`, que `build.py` lee al generar las páginas.
+Abre `http://localhost:8081`, haz clic en cualquier foto del inicio, elige una de tu computador, arrastra el encuadre, ajusta la proporción y pulsa **Guardar**. La foto se convierte a WebP en `public/assets/images/hotel/` y la elección se anota en `imagenes.json`, que `build.py` lee al generar las páginas. Las páginas interiores (habitaciones, el hotel, restaurante, ubicación, recorrido y cómo reservar) usan las mismas fotos del mismo tema: si cambias una en el inicio, cambia en todas.
 
 - Para que una foto nueva aparezca en la galería, cópiala dentro de `material visual hotel/`.
 - Para volver a crear todas las fotos web a partir de `imagenes.json` (por ejemplo, tras cambiar la calidad en `herramientas/editor.py`): `python3 herramientas/editor.py --generar`.
