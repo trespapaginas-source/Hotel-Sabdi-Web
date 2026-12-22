@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 from html import escape
 
@@ -6,6 +7,13 @@ PUBLIC = ROOT / "public"
 BASE = "https://hotelzabdi.com"
 WHATSAPP = "573123787799"
 TOUR_URL = "https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C"
+
+
+def version(ruta):
+    """Dirección de un archivo del sitio seguida de su versión (huella del contenido).
+    Los navegadores guardan /assets durante un año (ver public/_headers): si el archivo cambia, cambia la dirección y lo vuelven a pedir."""
+    archivo = PUBLIC / ruta.lstrip('/')
+    return f"{ruta}?v={hashlib.md5(archivo.read_bytes()).hexdigest()[:8]}" if archivo.is_file() else ruta
 
 NAV = [
     ("Alojamiento", "/cabana/"),
@@ -50,7 +58,7 @@ def header(active: str) -> str:
     return f'''<a class="cabin-skip" href="#contenido">Saltar al contenido</a>
 <header class="cabin-header" data-cabin-header>
   <a class="cabin-brand" href="/cabana/" aria-label="Cabaña Zabdi, inicio">
-    <img class="cabin-logo" src="/assets/logo/zabdi-oscuro.webp" width="640" height="211" alt="Zabdi">
+    <img class="cabin-logo" src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="Zabdi">
     <span class="cabin-brand-detail"><b>Cabaña<span class="cabin-brand-place"> · Salinas del Rey</span></b></span>
   </a>
   <nav class="cabin-nav" aria-label="Navegación de la cabaña">{desktop}</nav>
@@ -70,7 +78,7 @@ def header(active: str) -> str:
 def footer() -> str:
     return f'''<footer class="cabin-footer">
   <div class="cabin-footer-main">
-    <div class="cabin-footer-brand"><a href="/cabana/" class="cabin-footer-logo" aria-label="Cabaña Zabdi, inicio"><img src="/assets/logo/zabdi-oscuro.webp" width="640" height="211" alt="Zabdi"></a><p>Un espacio privado para descansar, compartir y celebrar en Salinas del Rey, Atlántico.</p></div>
+    <div class="cabin-footer-brand"><a href="/cabana/" class="cabin-footer-logo" aria-label="Cabaña Zabdi, inicio"><img src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="Zabdi"></a><p>Un espacio privado para descansar, compartir y celebrar en Salinas del Rey, Atlántico.</p></div>
     <div><h2>Explora</h2><a href="/cabana/">Alojamiento</a><a href="/cabana/pasadia/">Pasadía</a><a href="/cabana/eventos/">Eventos</a><a href="/cabana/recorrido-360/">Recorrido 360°</a></div>
     <div><h2>Encuéntranos</h2><p>Carrera 24 #8-26<br>Salinas del Rey, Atlántico, Colombia</p><p>A unos 500 metros de la playa.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Abrir ubicación <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer">312 378 7799</a></div>
   </div>
@@ -346,12 +354,12 @@ def page_document(title: str, description: str, path: str, active: str, content:
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/cabana.css">
+  <link rel="stylesheet" href="{version('/assets/css/site.css')}">
+  <link rel="stylesheet" href="{version('/assets/css/cabana.css')}">
   <title>{escape(title)}</title>
   {schema}
-  <script src="/assets/js/cabana-config.js" defer></script>
-  <script src="/assets/js/cabana.js" defer></script>
+  <script src="{version('/assets/js/cabana-config.js')}" defer></script>
+  <script src="{version('/assets/js/cabana.js')}" defer></script>
 </head>
 <body class="cabin-body" data-cabin-page data-page-path="{path}">
   <div class="cabin-site">{header(active)}

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 from html import escape
@@ -10,10 +11,17 @@ ICONOS = PUBLIC / 'assets' / 'icons'
 IMAGENES = json.loads((ROOT / 'imagenes.json').read_text(encoding='utf-8')) if (ROOT / 'imagenes.json').exists() else {}
 
 
+def version(ruta):
+    """Dirección de un archivo del sitio seguida de su versión (huella del contenido).
+    Los navegadores guardan /assets durante un año (ver public/_headers): si el archivo cambia, cambia la dirección y lo vuelven a pedir."""
+    archivo = PUBLIC / ruta.lstrip('/')
+    return f"{ruta}?v={hashlib.md5(archivo.read_bytes()).hexdigest()[:8]}" if archivo.is_file() else ruta
+
+
 def fuentes(nombre):
-    """Versiones web de una foto guardada, de la pequeña a la grande: (ruta sin extensión, ancho real)."""
+    """Versiones web de una foto guardada, de la pequeña a la grande: (ruta con extensión y versión, ancho real)."""
     base = f'/assets/images/hotel/{nombre}'
-    return [(base + sufijo, ancho) for sufijo, ancho in IMAGENES[nombre]['archivos']]
+    return [(version(base + sufijo + '.webp'), ancho) for sufijo, ancho in IMAGENES[nombre]['archivos']]
 
 
 def caja(nombre, titulo, *, fijo=False, css='', **atributos):
@@ -38,12 +46,12 @@ def fondo(nombre, titulo, referencia='', *, fijo=False, parallax=False, ampliada
         return caja(nombre, titulo, fijo=fijo, css=f"background-image:url('{referencia}')" if referencia else '', **atributos)
     versiones = fuentes(nombre)
     x, y = d.get('x', 50), d.get('y', 50)
-    css = f"background-image:url('{versiones[-1][0]}.webp')"
+    css = f"background-image:url('{versiones[-1][0]}')"
     if len(versiones) > 1:
-        css += f";background-image:image-set(url('{versiones[0][0]}.webp') 1x,url('{versiones[-1][0]}.webp') 2x)"
+        css += f";background-image:image-set(url('{versiones[0][0]}') 1x,url('{versiones[-1][0]}') 2x)"
     css += f";background-position:{x:g}% calc({y:g}% + var(--parallax-y,0px))" if parallax else f";background-position:{x:g}% {y:g}%"
     if ampliada:
-        atributos['data_lightbox'] = versiones[-1][0] + '.webp'
+        atributos['data_lightbox'] = versiones[-1][0]
     return caja(nombre, titulo, fijo=fijo, css=css, **atributos)
 
 
@@ -53,9 +61,9 @@ def foto(nombre, referencia, alt, sizes):
     if not d:
         return f'<img src="{referencia}" alt="{alt}">'
     v = fuentes(nombre)
-    etiqueta = f'src="{v[-1][0]}.webp"'
+    etiqueta = f'src="{v[-1][0]}"'
     if len(v) > 1:
-        etiqueta += f' srcset="{v[0][0]}.webp {v[0][1]}w, {v[-1][0]}.webp {v[-1][1]}w" sizes="{sizes}"'
+        etiqueta += f' srcset="{v[0][0]} {v[0][1]}w, {v[-1][0]} {v[-1][1]}w" sizes="{sizes}"'
     return f'<img {etiqueta} alt="{alt}" style="object-position:{d.get("x", 50):g}% {d.get("y", 50):g}%">'
 
 
@@ -92,14 +100,14 @@ def header(active=''):
     links = ''.join(f'<a href="{url}" data-nav-path="{url}">{label}</a>' for label, url in NAV)
     mobile = ''.join(f'<a href="{url}">{label}</a>' for label, url in NAV)
     return f'''<header class="site-header">
-      <a class="brand-wrap" href="/" aria-label="Hotel Zabdi, inicio"><img class="brand-logo" src="/assets/logo/zabdi-blanco.webp" width="640" height="211" alt="Zabdi"><span class="brand-divider"></span><span class="brand-property">Hotel · Coveñas</span></a>
+      <a class="brand-wrap" href="/" aria-label="Hotel Zabdi, inicio"><img class="brand-logo" src="{version('/assets/logo/zabdi-blanco.webp')}" width="640" height="211" alt="Zabdi"><span class="brand-divider"></span><span class="brand-property">Hotel · Coveñas</span></a>
       <nav class="site-navlinks" aria-label="Navegación principal">{links}</nav>
       <div class="header-right"><div class="property-switcher" aria-label="Cambiar de establecimiento"><a href="/" class="current">Hotel</a><span aria-hidden="true">/</span><a href="/cabana/">Cabaña</a></div><a class="header-action" data-booking="general" href="https://engine.lobbypms.com/hotel-zabdi" target="_blank" rel="noopener">Reservar</a><button class="menu-toggle" data-menu-toggle aria-label="Abrir menú" aria-expanded="false"><span class="menu-icon menu-icon-open">{icono('menu')}</span><span class="menu-icon menu-icon-close">{icono('x')}</span></button></div>
     </header><nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">{mobile}<a class="mobile-book" data-booking="general" href="https://engine.lobbypms.com/hotel-zabdi" target="_blank" rel="noopener">Reservar una habitación {FLECHA}</a><a href="/como-reservar/">¿Cómo reservo?</a><a href="/cabana/">Cabaña ZABDI · Salinas del Rey {FLECHA}</a></nav>'''
 
 
 def footer():
-    return f'''<footer class="footer"><div class="footer-grid"><div><img class="footer-logo" src="/assets/logo/zabdi-blanco.webp" width="640" height="211" alt="Zabdi"><p>Hotel familiar en Coveñas, Sucre.</p></div><div><h4>Explora</h4><div class="footer-list"><a href="/habitaciones/">Habitaciones</a><a href="/hotel/">El hotel</a><a href="/restaurante/">Restaurante</a><a href="/recorrido-360/">Recorrido 360</a><a href="/ubicacion/">Ubicación y experiencias</a><a href="/como-reservar/">Cómo reservar</a><a href="/cabana/">Cabaña ZABDI · Salinas del Rey {FLECHA}</a></div></div><div><h4>Encuéntranos</h4><p>Calle 10 #9-215<br>Coveñas, Sucre, Colombia</p><p>Teléfono y WhatsApp: dato pendiente de actualización.</p><p><a href="/politica-de-privacidad/">Política de privacidad</a></p></div></div><div class="footer-bottom"><span>© ZABDI · Hotel Coveñas</span><span>Contenido e información sujetos a confirmación del establecimiento.</span></div></footer>
+    return f'''<footer class="footer"><div class="footer-grid"><div><img class="footer-logo" src="{version('/assets/logo/zabdi-blanco.webp')}" width="640" height="211" alt="Zabdi"><p>Hotel familiar en Coveñas, Sucre.</p></div><div><h4>Explora</h4><div class="footer-list"><a href="/habitaciones/">Habitaciones</a><a href="/hotel/">El hotel</a><a href="/restaurante/">Restaurante</a><a href="/recorrido-360/">Recorrido 360</a><a href="/ubicacion/">Ubicación y experiencias</a><a href="/como-reservar/">Cómo reservar</a><a href="/cabana/">Cabaña ZABDI · Salinas del Rey {FLECHA}</a></div></div><div><h4>Encuéntranos</h4><p>Calle 10 #9-215<br>Coveñas, Sucre, Colombia</p><p>Teléfono y WhatsApp: dato pendiente de actualización.</p><p><a href="/politica-de-privacidad/">Política de privacidad</a></p></div></div><div class="footer-bottom"><span>© ZABDI · Hotel Coveñas</span><span>Contenido e información sujetos a confirmación del establecimiento.</span></div></footer>
     <button class="floating-contact" data-contact data-message="Hola, quisiera información del Hotel Zabdi en Coveñas." aria-label="Consultar con el hotel por WhatsApp">Consultar</button>
     <div class="mobile-actions"><a class="primary" data-booking="general" href="https://engine.lobbypms.com/hotel-zabdi" target="_blank" rel="noopener">Reservar</a><button class="secondary" data-contact data-message="Hola, quisiera información del Hotel Zabdi en Coveñas.">Consultar</button></div>'''
 
@@ -110,10 +118,10 @@ def shell(title, description, path, content, *, robots='index,follow', schema=''
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hotel Zabdi"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{canonical}">
-<meta name="theme-color" content="#30241b"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#30241b"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{version('/assets/css/site.css')}">
 {schema}
 </head><body><div class="site">{header()}{content}{footer()}</div>
-<script src="/assets/js/site-config.js"></script><script src="/assets/js/site.js"></script></body></html>'''
+<script src="{version('/assets/js/site-config.js')}"></script><script src="{version('/assets/js/site.js')}"></script></body></html>'''
 
 
 def hero(title, subtitle, image, eyebrow='Coveñas · Sucre · Colombia', extra=''):

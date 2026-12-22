@@ -12,7 +12,7 @@ Proyecto frontend estático para **Hotel Zabdi, Coveñas, Sucre, Colombia**. Dom
 - Ubicación: mapa, distancias y tres excursiones sugeridas.
 - Cómo reservar: flujo de cuatro pasos y preguntas frecuentes.
 - Política de privacidad: borrador estructural `noindex`, pendiente de revisión legal.
-- 404, sitemap, robots, encabezados de caché y favicon.
+- 404, sitemap, robots, encabezados de caché y favicon. Estilos, scripts, logos y fotos se enlazan con `?v=` según su contenido: como `/assets` se guarda un año en el navegador, al cambiar un archivo cambia su dirección y todos reciben la versión nueva.
 - Cabaña ZABDI (Salinas del Rey, Atlántico): cinco páginas bajo `/cabana/` — alojamiento, pasadía, eventos, recorrido 360 y cómo llegar. Calendario de consulta en modo demostración y solicitud por WhatsApp. Temporalmente en `noindex,follow`; ver `docs/ARQUITECTURA-CABANA.md` y `docs/CABANA-ANTES-DE-PUBLICAR.md`.
 
 ## Cómo previsualizar
