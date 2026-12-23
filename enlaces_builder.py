@@ -6,7 +6,7 @@ con la cámara estabilizada.
 
 «Ver disponibilidad» abre, en la misma página, tres pasos: fechas, servicio y personas, y nombre. No guarda nada:
 al final abre WhatsApp con el mensaje escrito. Los días ocupados salen de /api/cabana/availability, que lee el
-calendario privado (variable CABANA_ICS_URL en Cloudflare Pages). Es solo consulta: no bloquea fechas ni cobra.
+calendario privado (secreto CABANA_ICS_URL en Cloudflare). Es solo consulta: no bloquea fechas ni cobra.
 """
 import re
 from pathlib import Path

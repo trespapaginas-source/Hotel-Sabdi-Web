@@ -13,3 +13,7 @@ material visual*/
 public/assets/video/*-original.mp4
 # Fotos sin licencia libre: solo para revisar en local, hasta tener permiso del autor
 public/assets/images/cabana/*-provisional.webp
+# Cloudflare en local: estado y secretos de prueba
+.wrangler/
+.dev.vars*
+node_modules/

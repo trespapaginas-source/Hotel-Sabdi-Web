@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Function — disponibilidad pública de Cabaña ZABDI.
+ * Disponibilidad pública de Cabaña ZABDI. La llama worker.js en /api/cabana/availability.
  * Lee el ICS privado desde una variable de entorno y devuelve únicamente fechas
  * ocupadas. Nunca devuelve SUMMARY, DESCRIPTION, huéspedes ni información privada.
  * No crea, modifica ni elimina eventos del calendario de Google.

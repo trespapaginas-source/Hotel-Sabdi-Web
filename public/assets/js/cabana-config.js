@@ -5,7 +5,7 @@ window.ZABDI_CABANA_CONFIG = Object.freeze({
   email: "cabanazabdi@gmail.com",
   tour360: "https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C",
   availability: {
-    /* Lee el Google Calendar de la cabaña; necesita la variable CABANA_ICS_URL en Cloudflare Pages. */
+    /* Lee el Google Calendar de la cabaña; necesita el secreto CABANA_ICS_URL en Cloudflare. */
     endpoint: "/api/cabana/availability"
   },
   rates: {

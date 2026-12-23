@@ -39,17 +39,15 @@ Abre `http://localhost:8081`, haz clic en cualquier foto del inicio, elige una d
 - Para que una foto nueva aparezca en la galería, cópiala dentro de `material visual hotel/`.
 - Para volver a crear todas las fotos web a partir de `imagenes.json` (por ejemplo, tras cambiar la calidad en `herramientas/editor.py`): `python3 herramientas/editor.py --generar`.
 
-## Publicación en Cloudflare Pages
+## Publicación en Cloudflare Workers
 
-1. Sube el contenido del proyecto a un repositorio privado.
-2. En Cloudflare Pages conecta el repositorio.
-3. Establece `public` como directorio de salida.
-4. Deja el comando de compilación vacío: el proyecto ya contiene los archivos HTML estáticos.
-5. Conecta `hotelzabdi.com` y comprueba HTTPS, sitemap y rutas.
+El sitio se publica solo con cada `git push` a `main` (Workers Builds, Worker `hotel-sabdi-web`). La configuración está en `wrangler.jsonc`: Cloudflare sirve `public/` y ejecuta `worker.js` únicamente para `/api/*`.
+
+La dirección privada del calendario se agrega una sola vez en el panel: Workers & Pages → `hotel-sabdi-web` → Settings → Variables and Secrets → Add → tipo **Secret**, nombre `CABANA_ICS_URL`. No se escribe en el repositorio, que es público.
 
 `build.py` vuelve a generar las páginas estáticas del hotel y, al final, llama a `cabana_builder.py` para generar las cinco páginas de la cabaña. Ejecuta `python3 build.py` desde la carpeta raíz del proyecto si modificas la estructura en cualquiera de los dos archivos.
 
-`functions/` contiene la Function de Cloudflare Pages que expone la disponibilidad de la cabaña (`/api/cabana/availability`) leyendo un calendario privado mediante la variable de entorno `CABANA_ICS_URL`. La usan los calendarios de `/cabana/`, `/cabana/pasadia/`, `/cabana/eventos/` y `/enlaces/`. Sin esa variable, los de `/cabana/` se ven deshabilitados con un aviso. En `localhost` la Function no corre y se muestran días de ejemplo; en la página publicada, nunca.
+`functions/api/cabana/availability.js`, que `worker.js` llama, expone la disponibilidad de la cabaña (`/api/cabana/availability`) leyendo un calendario privado mediante la variable de entorno `CABANA_ICS_URL`. La usan los calendarios de `/cabana/`, `/cabana/pasadia/`, `/cabana/eventos/` y `/enlaces/`. Sin esa variable, los de `/cabana/` se ven deshabilitados con un aviso. En `localhost` la Function no corre y se muestran días de ejemplo; en la página publicada, nunca.
 
 ## Configuración central
 
@@ -89,7 +87,7 @@ zabdi-hotel-project/
 ├── cabana_builder.py         páginas de la cabaña (salinas del Rey)
 ├── imagenes.json             fotos del inicio elegidas con el editor
 ├── herramientas/             editor de fotos local (editor.py, editor.js)
-├── functions/api/cabana/     Function de Cloudflare Pages (disponibilidad cabaña)
+├── functions/api/cabana/     Disponibilidad de la cabaña (la llama worker.js)
 ├── README.md
 ├── docs/
 │   ├── CONTENIDO-Y-DATOS-HOTEL.md
