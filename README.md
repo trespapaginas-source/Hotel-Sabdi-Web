@@ -58,9 +58,9 @@ Edita `public/assets/js/site-config.js`:
 - Enlaces generales e individuales de Lobby PMS.
 - Tour 360.
 - Fechas de vigencia de tarifas de temporada.
-- Widget de fechas de Lobby PMS (`lobbyWidget`): barra fija abajo en las páginas del hotel. Se carga sin bloquear la página; su posición, tema y color se definen desde el panel de Lobby.
+- Buscador de llegada y salida (`buscador()` en `build.py`): abre `https://engine.lobbypms.com/hotel-zabdi?lang=es&start-date=AAAA-MM-DD&end-date=AAAA-MM-DD` con las habitaciones libres.
 
-El widget de Lobby solo se pinta en los dominios permitidos en su panel (hoy `hotelzabdi.com`). Para verlo en local, agrega `localhost` a esa lista.
+Reemplaza al widget flotante de Lobby, que el 23 de diciembre de 2026 respondía «Access denied, domain not allowed» en hotelzabdi.com.
 
 
 El WhatsApp del hotel es +57 301 426 7885. Si cambia, actualízalo en `site-config.js` y en el pie y los datos estructurados de `build.py`.

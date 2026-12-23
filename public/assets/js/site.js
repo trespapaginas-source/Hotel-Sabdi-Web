@@ -55,17 +55,30 @@
     mobileNav?.classList.toggle('open', open);
     menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');   // el icono cambia solo con aria-expanded
   });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileNav?.classList.contains('open')) { menu.click(); menu.focus(); }
+  });
   $$('#mobileNav a').forEach(a => a.addEventListener('click', () => {
     mobileNav?.classList.remove('open'); menu?.setAttribute('aria-expanded', 'false'); menu?.setAttribute('aria-label', 'Abrir menú');
   }));
 
-  // Contacto provisional y consultas de tours.
+  // Botones que abren WhatsApp con el mensaje escrito.
   $$('[data-contact]').forEach(btn => btn.addEventListener('click', () => contact(btn.dataset.message || undefined)));
-  $$('[data-tour]').forEach(btn => btn.addEventListener('click', () => {
-    const name = btn.dataset.tour;
-    modal(name, 'Esta experiencia se ofrece a través de operadores turísticos locales. El hotel puede orientarte sobre cómo consultar disponibilidad y condiciones; el operador, itinerario y precio deben confirmarse antes de ofrecerla.', 'Consultar con el hotel');
-    $('[data-close]', $('#siteModal'))?.addEventListener('click', () => contact(`Hola, quisiera consultar por el tour: ${name}.`));
-  }));
+
+  // Llegada y salida: no deja elegir días pasados y la salida siempre queda después de la llegada.
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const masDias = (valor, n) => { const d = new Date(`${valor}T12:00:00`); d.setDate(d.getDate() + n); return iso(d); };
+  $$('[data-date-search]').forEach(form => {
+    const [llegada, salida] = $$('input[type="date"]', form);
+    llegada.min = iso(new Date());
+    salida.min = masDias(llegada.min, 1);
+    llegada.addEventListener('change', () => {
+      if (!llegada.value) return;
+      salida.min = masDias(llegada.value, 1);
+      if (!salida.value || salida.value <= llegada.value) salida.value = salida.min;
+    });
+    [llegada, salida].forEach(campo => campo.addEventListener('click', () => { try { campo.showPicker(); } catch { /* el navegador abre el suyo */ } }));
+  });
 
   // Carruseles horizontales con controles y teclado nativo.
   $$('[data-scroll-target]').forEach(btn => btn.addEventListener('click', () => {
@@ -73,84 +86,48 @@
     track.scrollBy({ left: (btn.dataset.direction === 'prev' ? -1 : 1) * track.clientWidth * .78, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  // Lightbox para fotografías.
-  $$('[data-lightbox]').forEach(el => el.addEventListener('click', () => {
-    const src = el.dataset.lightbox || $('img', el)?.src;
-    if (!src) return;
-    let box = $('#photoLightbox');
-    if (!box) { box = document.createElement('div'); box.id = 'photoLightbox'; box.className = 'modal-backdrop'; box.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" style="background:transparent;box-shadow:none;text-align:center"><button class="modal-close" aria-label="Cerrar">${ICONO_CERRAR}</button><img class="lightbox" alt="Fotografía ampliada"></div>`; document.body.appendChild(box); box.addEventListener('click', e => { if (e.target === box || e.target.closest('.modal-close')) closeLightbox(); }); }
-    $('img', box).src = src; box.classList.add('open'); document.body.classList.add('modal-open');
-  }));
-  function closeLightbox() { $('#photoLightbox')?.classList.remove('open'); document.body.classList.remove('modal-open'); }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-  // Animación discreta al entrar en viewport, desactivada con reduced motion.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); } }), { threshold: .12 });
-    $$('.reveal').forEach(el => observer.observe(el));
-  } else $$('.reveal').forEach(el => el.classList.add('in-view'));
+  // Visor de fotografías: se pasa de una a otra con las flechas, el teclado o deslizando.
+  const fotos = $$('[data-lightbox]');
+  let visor = null, actual = 0, origen = null;
+  const mostrar = n => {
+    actual = (n + fotos.length) % fotos.length;
+    const el = fotos[actual], img = $('img', visor);
+    img.src = el.dataset.lightbox; img.alt = $('img', el)?.alt || el.dataset.slotTitulo || 'Fotografía del hotel';
+  };
+  const cerrarVisor = () => { if (visor?.open) visor.close(); };
+  function abrirVisor(n) {
+    if (!visor) {
+      visor = document.createElement('dialog');
+      visor.className = 'photo-viewer'; visor.setAttribute('aria-label', 'Fotografías del hotel');
+      visor.innerHTML = `<button type="button" class="pv-close" aria-label="Cerrar">${ICONO_CERRAR}</button><button type="button" class="pv-prev" aria-label="Foto anterior">${icono('icono', '<path d="m15 18-6-6 6-6"/>')}</button><img alt=""><button type="button" class="pv-next" aria-label="Foto siguiente">${icono('icono', '<path d="m9 18 6-6-6-6"/>')}</button>`;
+      document.body.appendChild(visor);
+      $('.pv-close', visor).addEventListener('click', cerrarVisor);
+      $('.pv-prev', visor).addEventListener('click', () => mostrar(actual - 1));
+      $('.pv-next', visor).addEventListener('click', () => mostrar(actual + 1));
+      visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
+      visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mostrar(actual - 1); if (e.key === 'ArrowRight') mostrar(actual + 1); });
+      visor.addEventListener('close', () => { document.body.classList.remove('modal-open'); origen?.focus({ preventScroll: true }); });
+      let x0 = null;
+      visor.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      visor.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) mostrar(actual + (d < 0 ? 1 : -1)); x0 = null; });
+    }
+    origen = fotos[n]; mostrar(n); visor.showModal(); document.body.classList.add('modal-open');
+  }
+  fotos.forEach((el, n) => {
+    if (el.tagName !== 'BUTTON') {
+      el.setAttribute('role', 'button'); el.tabIndex = 0;
+      el.setAttribute('aria-label', `Ampliar foto: ${$('img', el)?.alt || el.dataset.slotTitulo || 'hotel'}`);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirVisor(n); } });
+    }
+    el.addEventListener('click', () => abrirVisor(n));
+  });
 
   // Precios de temporada: la columna navideña desaparece después del 31/01/2027.
   const end = cfg.holidayPeriod?.end;
   if (end && new Date(`${end}T23:59:59`) < new Date()) $$('[data-holiday-column]').forEach(el => el.remove());
 
 
-  // Parallax muy discreto; se desactiva en móvil y con movimiento reducido.
-  const parallaxNodes = $$('[data-parallax]');
-  if (parallaxNodes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 861px)').matches) {
-    let parallaxTick = false;
-    const paintParallax = () => {
-      parallaxNodes.forEach(node => {
-        const rect = node.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < innerHeight) {
-          const centerDelta = (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight;
-          node.style.setProperty('--parallax-y', `${Math.max(-18, Math.min(18, centerDelta * -16))}px`);
-        }
-      });
-      parallaxTick = false;
-    };
-    addEventListener('scroll', () => { if (!parallaxTick) { requestAnimationFrame(paintParallax); parallaxTick = true; } }, { passive: true });
-    paintParallax();
-  }
-
   // Marca rutas activas del menú.
   const path = location.pathname.replace(/\/$/, '') || '/';
   $$('[data-nav-path]').forEach(a => { if (a.dataset.navPath.replace(/\/$/, '') === path) a.setAttribute('aria-current', 'page'); });
-
-  // Widget de fechas de Lobby PMS. Se carga sin bloquear la página: si Lobby tarda o falla, el sitio sigue funcionando.
-  const widget = cfg.lobbyWidget;
-  if (widget) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = widget.css;
-    link.media = 'print';
-    link.onload = () => { link.media = 'all'; };
-    document.head.appendChild(link);
-    const script = document.createElement('script');
-    script.src = widget.js;
-    script.async = true;
-    script.onload = () => {
-      try {
-        new window.LobbyDateRangeSelector({ apiBaseUrl: widget.apiBaseUrl, token: widget.token, lang: widget.lang });
-      } catch (e) {
-        console.warn('El widget de Lobby PMS no está disponible:', e);
-      }
-      // Cuando el widget aparece, el sitio le cede el borde inferior al botón «Consultar» y al pie.
-      const cederSitio = () => {
-        const barra = document.querySelector('.ldrs-main-container');
-        if (!barra) return false;
-        const raiz = document.documentElement;
-        const medir = () => raiz.style.setProperty('--lobby-alto', `${Math.ceil(barra.getBoundingClientRect().height)}px`);
-        medir();
-        addEventListener('resize', medir);
-        raiz.classList.add('con-widget-lobby');
-        return true;
-      };
-      if (!cederSitio()) {
-        const observador = new MutationObserver(() => { if (cederSitio()) observador.disconnect(); });
-        observador.observe(document.body, { childList: true });
-      }
-    };
-    document.head.appendChild(script);
-  }
 })();

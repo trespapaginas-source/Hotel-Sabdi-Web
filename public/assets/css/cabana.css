@@ -180,7 +180,7 @@
 .cabin-calendar-help{margin:13px 0 0;font-size:15px;color:var(--cabin-muted);min-height:30px;line-height:1.5}
 .cabin-booking-summary{background:var(--cabin-espresso);color:#fff;padding:24px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .cabin-summary-kicker{font-size:15px;letter-spacing:.15em;color:#c9b99d;margin:0 0 9px}
-.cabin-booking-summary h4{font:normal 27px/1.1 var(--cabin-serif);margin:0 0 17px;color:#fff}
+.cabin-booking-summary h3{font:normal 27px/1.1 var(--cabin-serif);margin:0 0 17px;color:#fff}
 .cabin-summary-empty{font-size:15px;line-height:1.6;color:#d1c8bb;margin:0 0 18px}
 .cabin-summary-lines{width:100%;display:grid;gap:9px;margin:0 0 16px}
 .cabin-summary-line{display:flex;justify-content:space-between;gap:15px;font-size:15px;line-height:1.5;color:#e3ddd4}
@@ -305,9 +305,6 @@
 .cabin-lightbox-close{top:18px;right:18px}
 .cabin-lightbox-prev{left:18px;top:50%}
 .cabin-lightbox-next{right:18px;top:50%}
-[data-reveal]{opacity:1;transform:none}
-.js-reveal [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.js-reveal [data-reveal].is-visible{opacity:1;transform:none}
 .cabin-mirador-section [data-photo-slot] img{will-change:transform}
 @media(max-width:1180px){
   .cabin-nav{gap:12px;font-size:15px}
@@ -404,7 +401,7 @@
   .cabin-calendar-day .day-price{font-size:13px}
   .cabin-calendar-status{font-size:15px}
   .cabin-booking-summary{padding:20px;min-height:300px}
-  .cabin-booking-summary h4{font-size:25px}
+  .cabin-booking-summary h3{font-size:25px}
   .cabin-facts-grid{grid-template-columns:1fr 1fr}
   .cabin-facts-grid article{min-height:134px;padding:18px 15px}
   .cabin-facts-grid h3{font-size:20px}
@@ -466,7 +463,6 @@
   .cabin-body{scroll-behavior:auto}
   .cabin-body *, .cabin-body *:before, .cabin-body *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .cabin-mirador-photo img,.cabin-hero-media img{transform:none!important}
-  .js-reveal [data-reveal]{opacity:1;transform:none}
 }
 
 /* Legibilidad y contraste en pantallas táctiles. */
@@ -592,15 +588,8 @@
   .cabin-footer-main>div:not(:first-child){gap:6px}
 }
 
-/* Fechas de alojamiento: un solo título dentro del recuadro y el número de personas a continuación (pedido del cliente). */
+/* Título dentro del recuadro de fechas (pedido del cliente). */
 .cabin-booking-top h2{font:normal clamp(29px,3.2vw,42px)/1.08 var(--cabin-serif);letter-spacing:-.025em;margin:0;color:var(--cabin-ink);text-wrap:balance}
-@media(max-width:700px){
-  [data-booking-mode="stay"] .cabin-booking-top{gap:14px}
-  [data-booking-mode="stay"] .cabin-booking-controls label{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}
-  [data-booking-mode="stay"] .cabin-booking-controls small{grid-column:1/-1}
-  [data-booking-mode="stay"] .cabin-calendar-help{min-height:0}
-  [data-booking-mode="stay"] .cabin-booking-summary h4,[data-booking-mode="stay"] .cabin-summary-empty{margin-bottom:10px}
-}
 
 /* Legibilidad para público adulto (pedido del cliente, 23 de diciembre de 2026): botones sin mayúsculas y áreas táctiles de 44 px o más. Texto de lectura 17 px, secundario 15 px o más. */
 .cabin-body .cabin-button,.cabin-body .cabin-header-cta,.cabin-body .cabin-text-link,.cabin-body .cabin-mode-content a,.cabin-body .cabin-route-map,.cabin-body .cabin-mobile-cta a,.cabin-body .cabin-mobile-nav .cabin-mobile-whatsapp{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
@@ -639,7 +628,7 @@
 @media(max-width:700px){.cabin-body .cabin-footer-bottom{align-items:flex-start}}
 .cabin-body .cabin-inline-link{text-decoration:underline;text-underline-offset:3px}
 
-/* Eventos y pasadía: los datos van en el panel, junto al calendario. */
+/* Los datos de la solicitud van en el panel, junto al calendario. */
 .cabin-booking-compact .cabin-booking-summary .cabin-booking-controls{width:100%;min-width:0;max-width:none;display:grid;gap:14px}
 .cabin-body .cabin-booking-compact .cabin-booking-controls label{margin:0;color:#fff}
 .cabin-booking-compact .cabin-booking-controls select{min-height:48px;font-size:16px;font-weight:400}
@@ -656,3 +645,60 @@
 .cabin-booking-date strong+span{margin-top:10px}
 .cabin-booking-date strong.is-total{font-size:31px;line-height:1.15}
 .cabin-booking-date small{font-size:15px;line-height:1.5;color:#cfc5b8}
+.cabin-booking-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cabin-booking-pair>div{display:grid;gap:4px}
+.cabin-booking-pair+span{margin-top:12px}
+.cabin-calendar-day .day-price i{font-style:normal}
+@media(max-width:374px){.cabin-calendar-day .day-price i{display:none}}
+
+/* Experiencia de la cabaña, 23 de diciembre de 2026. */
+.cabin-body .cabin-hero-shade{background:linear-gradient(90deg,rgba(25,20,15,.76) 0%,rgba(25,20,15,.55) 48%,rgba(25,20,15,.2) 82%)}
+.cabin-body .cabin-hero-description{color:#fff}
+.cabin-body .cabin-hero-price span{color:rgba(255,255,255,.92)}
+.cabin-mode-content a:after{content:"";position:absolute;inset:0}
+.cabin-mode-panel .cabin-mode-photo:after{background:linear-gradient(0deg,rgba(25,20,15,.82),rgba(25,20,15,.12) 78%)}
+.cabin-mode-panel{overflow:hidden}
+.cabin-mode-panel .cabin-mode-content{position:static}
+.cabin-body .cabin-facts-four{grid-template-columns:repeat(4,1fr)}
+.cabin-body .cabin-facts-grid article{min-height:0}
+.cabin-body .cabin-facts-grid p{font-size:16px;line-height:1.55}
+.cabin-body .cabin-event-type-list{gap:10px;border:0;padding:0}
+.cabin-body .cabin-event-type-list a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #b9ae9d;background:#fff;font-size:17px;color:var(--cabin-ink)}
+.cabin-body .cabin-event-type-list a:hover{background:var(--cabin-green);border-color:var(--cabin-green);color:#fff}
+.cabin-body .cabin-event-visual-row{padding-top:clamp(40px,5vw,70px);padding-bottom:clamp(40px,5vw,70px)}
+.cabin-body .cabin-event-visual-copy p:not(.cabin-eyebrow){font-size:17px}
+.cabin-body .cabin-location-page{padding:0;gap:0}
+.cabin-body .cabin-location-page .cabin-location-copy{padding:clamp(36px,5vw,70px) clamp(22px,4vw,60px) clamp(36px,5vw,70px) clamp(22px,8.1vw,124px)}
+.cabin-section,.cabin-event-visual-row,.cabin-feature-split{scroll-margin-top:76px}
+.cabin-mobile-cta{transition:transform .25s ease,visibility .25s}
+.cabin-mobile-cta.is-hidden{transform:translateY(110%);visibility:hidden}
+@media(max-width:1100px){.cabin-body .cabin-facts-four{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.cabin-body .cabin-header-actions{margin-left:auto}}
+@media(max-width:700px){
+  .cabin-body .cabin-hero-shade{background:linear-gradient(0deg,rgba(25,20,15,.86) 0%,rgba(25,20,15,.64) 62%,rgba(25,20,15,.14) 100%)}
+  .cabin-body .cabin-hero{min-height:0;padding:170px 20px 32px}
+  .cabin-body .cabin-hero-description{margin-bottom:18px;line-height:1.5}
+  .cabin-body .cabin-header-cta{display:none}
+  .cabin-body .cabin-brand-place{display:inline}
+  .cabin-body .cabin-amenity-band,.cabin-body .cabin-amenity-band.cabin-stats-band{gap:16px 14px}
+  .cabin-body .cabin-amenity-band>div{display:grid;grid-template-columns:24px 1fr;gap:1px 11px;align-content:start}
+  .cabin-body .cabin-amenity-band>div>span{grid-row:1/3;margin:0;width:24px;height:24px}
+  .cabin-body .cabin-amenity-band small{line-height:1.35}
+  .cabin-body .cabin-event-type-list{gap:8px}
+  .cabin-body .cabin-event-type-list a{padding:0 15px;font-size:16px}
+  .cabin-body .cabin-event-visual-row{padding:28px 20px}
+  .cabin-body .cabin-event-visual-copy{padding:0 0 6px}
+  .cabin-body .cabin-facts-grid p{font-size:15px}
+  .cabin-body .cabin-location-page .cabin-location-copy{padding:28px 20px}
+  .cabin-body .cabin-price-table th,.cabin-body .cabin-price-table td{font-size:16px}
+}
+
+/* Ajustes tras la revisión en pantalla. */
+.cabin-body .cabin-mirador-overlay{background:linear-gradient(0deg,rgba(25,20,15,.8),rgba(25,20,15,.42) 55%,rgba(25,20,15,0))}
+.cabin-body .cabin-mirador-overlay p{color:#fff}
+.cabin-body .cabin-event-visual-copy p{margin:0 0 10px}
+@media(max-width:700px){
+  .cabin-body{background:var(--cabin-paper,#f5f2ec)}
+  .cabin-body main{background:var(--cabin-white)}
+  .cabin-body .cabin-facts-grid:not(.cabin-facts-four){grid-template-columns:1fr}
+}

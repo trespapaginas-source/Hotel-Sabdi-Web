@@ -27,7 +27,7 @@
     style: "currency", currency: "COP", maximumFractionDigits: 0
   }).format(value);
   const compactPrice = (value, mode) => {
-    if (mode === "daypass" && value < 1000000) return `$${Math.round(value / 1000)}k`;
+    if (mode === "daypass" && value < 1000000) return `${Math.round(value / 1000)}<i> mil</i>`;
     return `$${(value / 1000000).toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   };
   const seasonFor = (iso) => CONFIG.rates.lowMonths.includes(fromISO(iso).getMonth() + 1) ? "low" : "high";
@@ -71,19 +71,6 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js-reveal");
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
-    $$('[data-reveal]').forEach((element) => revealObserver.observe(element));
-  }
-
   /* Secciones expansibles en escritorio; en móvil permanecen como carrusel táctil. */
   $$('[data-expanding-panels]').forEach((container) => {
     const panels = $$('[data-mode-panel]', container);
@@ -91,23 +78,13 @@
       panels.forEach((item) => {
         const active = item === panel;
         item.classList.toggle("is-active", active);
-        item.setAttribute("aria-expanded", String(active));
       });
     };
     panels.forEach((panel) => {
       panel.addEventListener("mouseenter", () => {
         if (window.matchMedia("(min-width: 701px)").matches) activate(panel);
       });
-      panel.addEventListener("focus", () => activate(panel));
-      panel.addEventListener("click", (event) => {
-        if (!event.target.closest("a")) activate(panel);
-      });
-      panel.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          activate(panel);
-        }
-      });
+      panel.addEventListener("focusin", () => activate(panel));
     });
   });
 
@@ -167,6 +144,7 @@
     lastGalleryTrigger = trigger;
     lightboxImage.src = target.querySelector("img").src;
     lightboxImage.alt = target.querySelector("img").alt;
+    if (lightbox.open) return;
     if (typeof lightbox.showModal === "function") lightbox.showModal();
     else lightbox.setAttribute("open", "");
     $("[data-lightbox-close]", lightbox)?.focus();
@@ -184,6 +162,18 @@
   $("[data-lightbox-prev]")?.addEventListener("click", () => moveLightbox(-1));
   $("[data-lightbox-next]")?.addEventListener("click", () => moveLightbox(1));
   lightbox?.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+  lightbox?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") moveLightbox(-1);
+    if (event.key === "ArrowRight") moveLightbox(1);
+  });
+  let touchStart = null;
+  lightbox?.addEventListener("touchstart", (event) => { touchStart = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+  lightbox?.addEventListener("touchend", (event) => {
+    if (touchStart === null) return;
+    const distance = event.changedTouches[0].clientX - touchStart;
+    if (Math.abs(distance) > 45) moveLightbox(distance < 0 ? 1 : -1);
+    touchStart = null;
+  });
   lightbox?.addEventListener("close", () => lastGalleryTrigger?.focus());
 
   /* Parallax discreto de la fotografía panorámica. Se desactiva en móvil y con movimiento reducido. */
@@ -208,6 +198,13 @@
     }
   }
 
+  /* La barra del celular se esconde mientras el calendario está en pantalla: ahí ya está su propio botón. */
+  const mobileCta = $("[data-mobile-cta]");
+  const calendarSection = $(".cabin-booking-section");
+  if (mobileCta && calendarSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => mobileCta.classList.toggle("is-hidden", entry.isIntersecting), { rootMargin: "-35% 0px -35% 0px" }).observe(calendarSection);
+  }
+
   /* Calendarios de solicitud. Los días ocupados salen de la Function de disponibilidad.
      En localhost esa Function no corre: solo ahí se muestran días de ejemplo, nunca en la página publicada. */
   const monthFormatter = new Intl.DateTimeFormat("es-CO", { month: "long", year: "numeric" });
@@ -225,7 +222,6 @@
     const help = $("[data-calendar-help]", widget);
     const guests = $("[data-guests]", widget);
     const summary = $("[data-booking-summary]", widget);
-    const summaryTitle = $("[data-summary-title]", widget);
     const requestLink = $("[data-request-link]", widget);
     const prev = $("[data-calendar-prev]", widget);
     const next = $("[data-calendar-next]", widget);
@@ -407,21 +403,21 @@
       if (mode === "stay") {
         if (!checkIn || checkOut || iso <= checkIn) {
           if (isBusy(iso) || isPast(iso)) {
-            help.textContent = "Elige una fecha de entrada que no esté bloqueada.";
+            help.textContent = "Ese día está ocupado. Elige otro para llegar.";
             return;
           }
           checkIn = iso;
           checkOut = null;
           hoverDate = null;
-          help.textContent = "Ahora selecciona la fecha de salida. La salida puede coincidir con la entrada de otra reserva.";
+          help.textContent = "Ahora toca el día que se van.";
         } else {
           if (rangeHasBusyNight(checkIn, iso)) {
-            help.textContent = "Ese rango incluye una noche ocupada. Selecciona otra salida o una nueva entrada.";
+            help.textContent = "En esas fechas hay una noche ocupada. Elige una salida antes de ese día o cambia la llegada.";
             return;
           }
           checkOut = iso;
           hoverDate = null;
-          help.textContent = "Fechas seleccionadas. Revisa el cálculo y envía tu solicitud para confirmar la disponibilidad.";
+          help.textContent = "Listo. Revisa el total y envía la solicitud. Si quieres cambiar, toca otro día de llegada.";
         }
       } else {
         if (isBusy(iso) || isPast(iso)) return;
@@ -458,18 +454,18 @@
           "¿Está disponible y qué debo hacer para reservar?"
         ].join("\n");
       }
-      const lines = [
-        "Hola, quiero consultar alojamiento en Cabaña ZABDI, Salinas del Rey.",
-        `Personas: ${count} ${count === 1 ? "persona" : "personas"}.`
-      ];
-      if (mode === "stay" && checkIn && checkOut) {
-        lines.push(`Entrada: ${formatDate(checkIn)} (2:00 p. m.).`);
-        lines.push(`Salida: ${formatDate(checkOut)} (12:00 p. m.).`);
-        lines.push(`Noches: ${stayNightList().length}.`);
-        lines.push(`Total referencial: ${currency(stayNightList().reduce((sum, night) => sum + night.amount, 0))}.`);
-      }
-      lines.push("Entiendo que esta solicitud no confirma ni bloquea la fecha.");
-      return lines.join("\n");
+      const nights = stayNightList();
+      return [
+        "Hola, quiero hospedarme en la Cabaña Zabdi.",
+        "",
+        `*Llegada:* ${formatDate(checkIn)}`,
+        `*Salida:* ${formatDate(checkOut)}`,
+        `*Noches:* ${nights.length}`,
+        `*Personas:* ${count}`,
+        `*Total:* ${currency(nights.reduce((sum, night) => sum + night.amount, 0))}`,
+        "",
+        "¿Está disponible y qué debo hacer para reservar?"
+      ].join("\n");
     }
 
     function renderSummary() {
@@ -477,27 +473,24 @@
       requestLink.classList.add("is-disabled");
       requestLink.setAttribute("aria-disabled", "true");
       requestLink.href = `https://wa.me/${CONFIG.whatsapp}`;
+      const label = $("[data-request-label]", widget);
       if (mode === "stay") {
-        summaryTitle.textContent = checkOut ? "Resumen de estadía" : checkIn ? "Completa la salida" : "Selecciona las fechas";
-        if (!checkIn) {
-          summary.innerHTML = '<p class="cabin-summary-empty">Aquí verás el valor de tu estadía.</p>';
-          return;
-        }
+        const day = (iso) => iso
+          ? `<strong>${formatDate(iso, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "").replace(" de ", " ")}</strong>`
+          : '<strong class="is-pending">Por elegir</strong>';
+        summary.innerHTML = `<div class="cabin-booking-pair"><div><span>Llegada</span>${day(checkIn)}</div><div><span>Salida</span>${day(checkOut)}</div></div>`;
+        label.textContent = !checkIn ? "Elige la llegada" : !checkOut ? "Elige la salida" : "Solicitar por WhatsApp";
+        if (!checkIn || !checkOut) return;
         const nights = stayNightList();
-        if (!checkOut) {
-          summary.innerHTML = `<div class="cabin-summary-lines"><div class="cabin-summary-line"><span>Entrada</span><strong>${formatDate(checkIn)}</strong></div><div class="cabin-summary-line"><span>Personas</span><strong>${count} ${count === 1 ? "persona" : "personas"}</strong></div></div><p class="cabin-summary-caption">Ahora selecciona la fecha de salida para obtener el total de la estadía.</p>`;
-          return;
-        }
         const total = nights.reduce((sum, night) => sum + night.amount, 0);
-        const breakdown = nights.length > 1 && new Set(nights.map((night) => night.amount)).size > 1
-          ? nights.map((night) => `<div class="cabin-summary-line"><span>${formatDate(night.date, { day: "numeric", month: "short" })}</span><strong>${currency(night.amount)}</strong></div>`).join("")
-          : `<div class="cabin-summary-line"><span>${nights.length} ${nights.length === 1 ? "noche" : "noches"}</span><strong>${currency(total)}</strong></div>`;
-        summary.innerHTML = `<div class="cabin-summary-lines"><div class="cabin-summary-line"><span>Entrada</span><strong>${formatDate(checkIn)}</strong></div><div class="cabin-summary-line"><span>Salida</span><strong>${formatDate(checkOut)}</strong></div><div class="cabin-summary-line"><span>Personas</span><strong>${count} ${count === 1 ? "persona" : "personas"}</strong></div><hr class="cabin-summary-divider">${breakdown}<hr class="cabin-summary-divider"><div class="cabin-summary-line"><span>Total de estadía</span><strong>${currency(total)}</strong></div></div><p class="cabin-summary-total">${currency(total)}</p><p class="cabin-summary-caption">Anticipo del 50%: ${currency(total * CONFIG.rates.advanceRate)}.<br>Depósito de garantía: ${currency(CONFIG.rates.deposit)}.<br>Check-in 2:00 p. m. · Check-out 12:00 p. m.</p>`;
+        const groups = new Map();
+        nights.forEach((night) => groups.set(night.amount, (groups.get(night.amount) || 0) + 1));
+        const detail = [...groups].map(([amount, n]) => `${n} ${n === 1 ? "noche" : "noches"} a ${currency(amount)}`).join("<br>");
+        summary.innerHTML += `<span>Total para todo el grupo</span><strong class="is-total">${currency(total)}</strong><small>${detail}</small><small>Reservas con ${currency(total * CONFIG.rates.advanceRate)}. Además dejas un depósito de ${currency(CONFIG.rates.deposit)}, que te devolvemos.</small>`;
         requestLink.href = whatsappURL(buildRequestMessage());
         requestLink.classList.remove("is-disabled");
         requestLink.setAttribute("aria-disabled", "false");
       } else {
-        const label = $("[data-request-label]", widget);
         const amount = mode === "daypass" && selectedDate ? daypassRate(selectedDate, count) : null;
         const quote = mode === "event" || count > 50;
         summary.innerHTML = selectedDate
@@ -522,7 +515,7 @@
       // No hay nada que consultar antes del mes actual.
       if (prev) prev.disabled = monthCursor <= currentMonth;
       if (clearButton) clearButton.disabled = !(checkIn || checkOut || selectedDate);
-      if (mode === "stay" && !checkIn) help.textContent = "Selecciona la fecha de entrada. Después podrás elegir la salida.";
+      if (mode === "stay" && !checkIn) help.textContent = "Toca el día que llegan y después el día que se van.";
       if (mode !== "stay" && !selectedDate) help.textContent = mode === "daypass" ? "Toca el día de tu visita. Los días tachados están ocupados." : "Toca el día de tu evento. Los días tachados están ocupados.";
     }
 
@@ -535,7 +528,13 @@
     todayButton?.addEventListener("click", () => { monthCursor = new Date(now.getFullYear(), now.getMonth(), 1, 12); render(); });
     clearButton?.addEventListener("click", clearSelection);
     guests.addEventListener("change", render);
-    $("[data-event-kind]", widget)?.addEventListener("change", renderSummary);
+    const eventKind = $("[data-event-kind]", widget);
+    eventKind?.addEventListener("change", renderSummary);
+    /* «¿Qué vas a celebrar?»: al escoger una opción, el formulario ya queda con ese tipo de evento. */
+    if (eventKind) $$('[data-event-pick]').forEach((link) => link.addEventListener("click", () => {
+      eventKind.value = link.dataset.eventPick;
+      renderSummary();
+    }));
 
     setStatus("Consultando fechas…");
     render();

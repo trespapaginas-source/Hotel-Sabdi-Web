@@ -17,12 +17,4 @@ window.ZABDI = {
   },
   holidayPeriod: { start: '2026-12-01', end: '2027-01-31' },
   tour360: 'https://pano.cool/p/01M93XXMK9Z2B1G31ZYBEJ8ZP9?embed&fullscreen=true',
-  // Widget de fechas de Lobby PMS. Su posición, tema y color se definen desde el panel de Lobby.
-  lobbyWidget: {
-    css: 'https://app.lobbypms.com/public/css/widget/lobby-date-rage-selector.min.css?v=YexmxiDhNfum2iIvVFVJxvenj',
-    js: 'https://app.lobbypms.com/public/js/widget/lobby-date-rage-selector.min.js?v=2yeJNp8KfUiKJfasdfxUTwLKH',
-    apiBaseUrl: 'https://api.lobbypms.com/api/ldrs/',
-    token: 'QNro8ez3b0JQjQGuyXXtAleKBXEONBU2WzzKLjhMBW0IkKhmNejXk1gy5ewy',
-    lang: 'es',
-  },
 };
