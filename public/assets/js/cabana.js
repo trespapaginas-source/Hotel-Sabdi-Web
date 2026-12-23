@@ -27,7 +27,7 @@
     style: "currency", currency: "COP", maximumFractionDigits: 0
   }).format(value);
   const compactPrice = (value, mode) => {
-    if (mode === "daypass") return `$${Math.round(value / 1000)}k`;
+    if (mode === "daypass" && value < 1000000) return `$${Math.round(value / 1000)}k`;
     return `$${(value / 1000000).toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   };
   const seasonFor = (iso) => CONFIG.rates.lowMonths.includes(fromISO(iso).getMonth() + 1) ? "low" : "high";
@@ -234,7 +234,8 @@
     if (!monthsRoot || !guests || !summary || !requestLink) return;
 
     const now = new Date();
-    let monthCursor = new Date(now.getFullYear(), now.getMonth(), 1, 12);
+    const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1, 12);
+    let monthCursor = currentMonth;
     let checkIn = null;
     let checkOut = null;
     let selectedDate = null;
@@ -257,6 +258,7 @@
     };
 
     const getGuests = () => Number(guests.value || 1);
+    const groupLabel = () => guests.selectedOptions[0].textContent;
     const isPast = (iso) => iso < todayISO;
     const isBusy = (iso) => busyDates.has(iso);
     const rangeHasBusyNight = (start, end) => {
@@ -433,26 +435,38 @@
 
     function buildRequestMessage() {
       const count = getGuests();
-      const modeLabel = mode === "stay" ? "Alojamiento" : mode === "daypass" ? "Pasadía" : "Evento";
+      if (mode === "event") {
+        return [
+          "Hola, quiero cotizar un evento en la Cabaña Zabdi.",
+          "",
+          `*Tipo de evento:* ${$("[data-event-kind]", widget)?.value || "Por definir"}`,
+          `*Fecha:* ${formatDate(selectedDate)}`,
+          `*Asistentes:* hasta ${count} personas`,
+          "",
+          "¿Está disponible y qué precio tendría?"
+        ].join("\n");
+      }
+      if (mode === "daypass") {
+        const amount = daypassRate(selectedDate, count);
+        return [
+          "Hola, quiero pasar el día en la Cabaña Zabdi.",
+          "",
+          `*Fecha:* ${formatDate(selectedDate)}`,
+          `*Grupo:* ${groupLabel().toLowerCase()}`,
+          `*Valor:* ${amount ? currency(amount) : "por cotizar"}`,
+          "",
+          "¿Está disponible y qué debo hacer para reservar?"
+        ].join("\n");
+      }
       const lines = [
-        `Hola, quiero consultar ${modeLabel.toLowerCase()} en Cabaña ZABDI, Salinas del Rey.`,
-        `Personas: ${mode === "daypass" && count > 50 ? "más de 50 (cotización)" : `${count} ${count === 1 ? "persona" : "personas"}`}.`
+        "Hola, quiero consultar alojamiento en Cabaña ZABDI, Salinas del Rey.",
+        `Personas: ${count} ${count === 1 ? "persona" : "personas"}.`
       ];
       if (mode === "stay" && checkIn && checkOut) {
         lines.push(`Entrada: ${formatDate(checkIn)} (2:00 p. m.).`);
         lines.push(`Salida: ${formatDate(checkOut)} (12:00 p. m.).`);
         lines.push(`Noches: ${stayNightList().length}.`);
         lines.push(`Total referencial: ${currency(stayNightList().reduce((sum, night) => sum + night.amount, 0))}.`);
-      }
-      if (mode === "daypass" && selectedDate) {
-        lines.push(`Fecha propuesta: ${formatDate(selectedDate)}.`);
-        const amount = daypassRate(selectedDate, count);
-        lines.push(amount ? `Tarifa referencial del grupo: ${currency(amount)}.` : "Grupo superior a 50 personas: solicito cotización personalizada.");
-      }
-      if (mode === "event" && selectedDate) {
-        lines.push(`Fecha propuesta: ${formatDate(selectedDate)}.`);
-        lines.push(`Tipo de evento: ${$("[data-event-kind]", widget)?.value || "Por definir"}.`);
-        lines.push("Solicito una cotización personalizada y confirmación de condiciones.");
       }
       lines.push("Entiendo que esta solicitud no confirma ni bloquea la fecha.");
       return lines.join("\n");
@@ -482,32 +496,20 @@
         requestLink.href = whatsappURL(buildRequestMessage());
         requestLink.classList.remove("is-disabled");
         requestLink.setAttribute("aria-disabled", "false");
-      } else if (mode === "daypass") {
-        summaryTitle.textContent = selectedDate ? "Resumen de pasadía" : "Selecciona un día";
-        if (!selectedDate) {
-          summary.innerHTML = '<p class="cabin-summary-empty">Selecciona una fecha para consultar la tarifa correspondiente a tu grupo.</p>';
-          return;
-        }
-        const amount = daypassRate(selectedDate, count);
-        if (amount === null) {
-          summary.innerHTML = `<div class="cabin-summary-lines"><div class="cabin-summary-line"><span>Fecha</span><strong>${formatDate(selectedDate)}</strong></div><div class="cabin-summary-line"><span>Personas</span><strong>${count > 50 ? "Más de 50 personas" : `${count} ${count === 1 ? "persona" : "personas"}`}</strong></div></div><p class="cabin-summary-total">Cotización directa</p><p class="cabin-summary-caption">Los grupos superiores a 50 personas se cotizan con la administración. No hay una tarifa pública para este rango.</p>`;
-        } else {
-          summary.innerHTML = `<div class="cabin-summary-lines"><div class="cabin-summary-line"><span>Fecha</span><strong>${formatDate(selectedDate)}</strong></div><div class="cabin-summary-line"><span>Grupo</span><strong>${count > 50 ? "Más de 50 personas" : `${count} ${count === 1 ? "persona" : "personas"}`}</strong></div><div class="cabin-summary-line"><span>Horario</span><strong>8:00 a. m. – 5:00 p. m.</strong></div></div><p class="cabin-summary-total">${currency(amount)}</p><p class="cabin-summary-caption">Tarifa total del grupo.<br>El anticipo y las condiciones de pago deben confirmarse por WhatsApp.<br>No aplica depósito de garantía para pasadía.</p>`;
-        }
-        requestLink.href = whatsappURL(buildRequestMessage());
-        requestLink.classList.remove("is-disabled");
-        requestLink.setAttribute("aria-disabled", "false");
       } else {
-        summaryTitle.textContent = selectedDate ? "Solicitud de evento" : "Selecciona una fecha";
-        if (!selectedDate) {
-          summary.innerHTML = '<p class="cabin-summary-empty">Indica una fecha propuesta para continuar con la solicitud de cotización.</p>';
-          return;
+        const label = $("[data-request-label]", widget);
+        const amount = mode === "daypass" && selectedDate ? daypassRate(selectedDate, count) : null;
+        const quote = mode === "event" || count > 50;
+        summary.innerHTML = selectedDate
+          ? `<span>Fecha</span><strong>${formatDate(selectedDate)}</strong>`
+          : "<span>Fecha</span><strong class=\"is-pending\">Elígela en el calendario</strong>";
+        if (mode === "daypass" && selectedDate) {
+          summary.innerHTML += amount
+            ? `<span>Valor para todo el grupo</span><strong class="is-total">${currency(amount)}</strong><small>De 8:00 a. m. a 5:00 p. m. Se reserva con el 50 %.</small>`
+            : "<small>Para grupos de más de 50 personas te enviamos una cotización.</small>";
         }
-        if (count > 80 || count < 1) {
-          summary.innerHTML = '<p class="cabin-summary-empty">El límite informado para eventos es de 80 asistentes. Ajusta el número de personas.</p>';
-          return;
-        }
-        summary.innerHTML = `<div class="cabin-summary-lines"><div class="cabin-summary-line"><span>Fecha propuesta</span><strong>${formatDate(selectedDate)}</strong></div><div class="cabin-summary-line"><span>Asistentes</span><strong>${count} personas</strong></div><div class="cabin-summary-line"><span>Tipo</span><strong>${$("[data-event-kind]", widget)?.value || "Por definir"}</strong></div></div><p class="cabin-summary-total">Cotización directa</p><p class="cabin-summary-caption">El precio, horario, depósito y condiciones se coordinan directamente con la administración.</p>`;
+        if (label) label.textContent = !selectedDate ? "Elige una fecha" : quote ? "Pedir cotización por WhatsApp" : "Solicitar por WhatsApp";
+        if (!selectedDate) return;
         requestLink.href = whatsappURL(buildRequestMessage());
         requestLink.classList.remove("is-disabled");
         requestLink.setAttribute("aria-disabled", "false");
@@ -517,12 +519,18 @@
     function render() {
       calendarMonths();
       renderSummary();
+      // No hay nada que consultar antes del mes actual.
+      if (prev) prev.disabled = monthCursor <= currentMonth;
       if (clearButton) clearButton.disabled = !(checkIn || checkOut || selectedDate);
       if (mode === "stay" && !checkIn) help.textContent = "Selecciona la fecha de entrada. Después podrás elegir la salida.";
-      if (mode !== "stay" && !selectedDate) help.textContent = mode === "daypass" ? "Selecciona un día para consultar el precio del grupo." : "Selecciona una fecha propuesta para cotizar.";
+      if (mode !== "stay" && !selectedDate) help.textContent = mode === "daypass" ? "Toca el día de tu visita. Los días tachados están ocupados." : "Toca el día de tu evento. Los días tachados están ocupados.";
     }
 
-    prev?.addEventListener("click", () => { monthCursor = addMonths(monthCursor, -moveMonths()); render(); });
+    prev?.addEventListener("click", () => {
+      const target = addMonths(monthCursor, -moveMonths());
+      monthCursor = target < currentMonth ? currentMonth : target;
+      render();
+    });
     next?.addEventListener("click", () => { monthCursor = addMonths(monthCursor, moveMonths()); render(); });
     todayButton?.addEventListener("click", () => { monthCursor = new Date(now.getFullYear(), now.getMonth(), 1, 12); render(); });
     clearButton?.addEventListener("click", clearSelection);

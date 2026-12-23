@@ -638,3 +638,21 @@
 .cabin-body .cabin-footer-bottom{align-items:center;flex-wrap:wrap}
 @media(max-width:700px){.cabin-body .cabin-footer-bottom{align-items:flex-start}}
 .cabin-body .cabin-inline-link{text-decoration:underline;text-underline-offset:3px}
+
+/* Eventos y pasadía: los datos van en el panel, junto al calendario. */
+.cabin-booking-compact .cabin-booking-summary .cabin-booking-controls{width:100%;min-width:0;max-width:none;display:grid;gap:14px}
+.cabin-body .cabin-booking-compact .cabin-booking-controls label{margin:0;color:#fff}
+.cabin-booking-compact .cabin-booking-controls select{min-height:48px;font-size:16px;font-weight:400}
+.cabin-booking-date{width:100%;display:grid;gap:4px;margin:16px 0 20px;padding-top:16px;border-top:1px solid #71665a;font-size:15px;color:#e3ddd4}
+.cabin-booking-date strong{font:normal 22px/1.25 var(--cabin-serif);color:#fff}
+.cabin-booking-date strong.is-pending{color:#d1c8bb}
+.cabin-booking-compact .cabin-booking-summary .cabin-button.is-disabled{opacity:1;background:transparent;border:1px solid #8d8172;color:#e3ddd4}
+.cabin-booking-compact .cabin-booking-summary .cabin-button.is-disabled .cabin-arrow{display:none}
+.cabin-body [data-booking-mode="event"] .cabin-calendar-day{height:48px;justify-content:center;padding:0}
+.cabin-booking-compact .cabin-calendar-help{min-height:0}
+.cabin-body .cabin-booking-compact .cabin-booking-summary .cabin-button.is-disabled,.cabin-body .cabin-booking-compact .cabin-button.is-disabled [data-request-label]{color:#e3ddd4!important}
+.cabin-body .cabin-calendar-day.is-blocked:disabled{opacity:1;color:#8a8277;background:#efece6}
+@media(min-width:560px) and (max-width:1100px){[data-booking-mode="event"] .cabin-booking-summary .cabin-booking-controls{grid-template-columns:1fr 1fr}}
+.cabin-booking-date strong+span{margin-top:10px}
+.cabin-booking-date strong.is-total{font-size:31px;line-height:1.15}
+.cabin-booking-date small{font-size:15px;line-height:1.5;color:#cfc5b8}

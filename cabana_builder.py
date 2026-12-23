@@ -208,34 +208,29 @@ def lugares_cercanos() -> str:
   </section>'''
 
 
-def booking_widget(mode: str, heading: str = "Elige tus fechas", intro: str = "Selecciona las fechas y revisa la información de tu solicitud.") -> str:
+def booking_widget(mode: str, heading: str) -> str:
     if mode == "stay":
         guest_label = "Personas alojadas"
-        guest_values = range(1, 25)
+        opciones = [(n, f"{n} persona{'' if n == 1 else 's'}") for n in range(1, 25)]
         selected_guest = 4
         guest_note = "Tarifa total para el grupo · máximo 24 personas."
         help_line = "Selecciona primero la entrada y después la salida. La salida no se cobra como noche."
     elif mode == "daypass":
+        # Los mismos rangos de precio de cabana-config.js (rates.daypass); el valor es el máximo de cada uno.
         guest_label = "Personas en el grupo"
-        guest_values = range(1, 51)
-        selected_guest = 4
-        guest_note = "Tarifa por grupo y por jornada; no es un precio individual."
-        help_line = "Elige un solo día para consultar la tarifa del grupo."
+        opciones = [(5, "1 a 5 personas"), (15, "6 a 15 personas"), (30, "16 a 30 personas"), (50, "31 a 50 personas"), (51, "Más de 50 personas")]
+        selected_guest = 5
+        help_line = "Toca el día de tu visita. Los días tachados están ocupados."
     else:
-        guest_label = "Asistentes previstos"
-        guest_values = range(1, 81)
+        # Para cotizar basta un número aproximado: ocho opciones en vez de ochenta.
+        guest_label = "Asistentes"
+        opciones = [(n, f"Hasta {n} personas") for n in range(10, 81, 10)]
         selected_guest = 20
-        guest_note = "El espacio admite eventos de hasta 80 asistentes. El alojamiento es independiente y tiene un máximo de 24 personas."
-        help_line = "Selecciona una fecha propuesta. La cotización se coordina directamente con la administración."
-    unit = "asistente" if mode == "event" else "persona"
-    minmax = "".join(
-        f'<option value="{n}"{" selected" if n == selected_guest else ""}>{n} {unit if n == 1 else unit + "s"}</option>'
-        for n in guest_values
-    )
-    if mode == "daypass":
-        minmax += '<option value="51">Más de 50 · cotización</option>'
+        help_line = "Toca el día de tu evento. Los días tachados están ocupados."
+    minmax = "".join(f'<option value="{n}"{" selected" if n == selected_guest else ""}>{texto}</option>' for n, texto in opciones)
     event_type_control = (
         '<label>Tipo de evento<select data-event-kind>'
+        '<option value="">Elige una opción</option>'
         '<option value="Cumpleaños">Cumpleaños</option>'
         '<option value="Matrimonio">Matrimonio</option>'
         '<option value="Baby shower">Baby shower</option>'
@@ -245,28 +240,42 @@ def booking_widget(mode: str, heading: str = "Elige tus fechas", intro: str = "S
         '<option value="Otro evento">Otro evento</option>'
         '</select></label>' if mode == "event" else ""
     )
-    # En alojamiento el título del calendario es el de la sección, sin introducción (pedido del cliente).
+    selector = f"<label>{guest_label}<select data-guests>{minmax}</select>"
     if mode == "stay":
-        encabezado = f'<h2 id="booking-title">{heading}</h2>'
+        clase = ""
+        encima = f'<div class="cabin-booking-controls">{selector}<small>{guest_note}</small></label></div>'
+        panel = '''<h4 data-summary-title>Selecciona las fechas</h4><div data-booking-summary><p class="cabin-summary-empty">Aquí verás el valor de tu estadía.</p></div>'''
+        boton = "Solicitar por WhatsApp"
         nota = "La solicitud no bloquea las fechas: te confirmamos por WhatsApp."
+        borrar = "Borrar fechas"
+        en_vivo = ' aria-live="polite"'
     else:
-        encabezado = f"<div><h3>{heading}</h3><p>{intro}</p></div>"
-        nota = "La solicitud no confirma ni bloquea la fecha. La administración verificará la disponibilidad y te indicará cómo continuar."
-    return f'''<div class="cabin-booking-widget" data-booking-widget data-booking-mode="{mode}">
+        # Un solo día: los datos van en el panel, al lado del calendario, y no encima.
+        clase = " cabin-booking-compact"
+        encima = ""
+        titulo = "Tu evento" if mode == "event" else "Tu pasadía"
+        respuesta = "Te respondemos por WhatsApp con la disponibilidad y el precio." if mode == "event" else "Te confirmamos la disponibilidad por WhatsApp."
+        panel = f'''<h4>{titulo}</h4>
+      <div class="cabin-booking-controls">{event_type_control}{selector}</label></div>
+      <div class="cabin-booking-date" aria-live="polite" data-booking-summary></div>'''
+        boton = '<span data-request-label>Elige una fecha</span>'
+        nota = f"{respuesta} Enviar la solicitud no aparta la fecha."
+        borrar = "Borrar fecha"
+        en_vivo = ""
+    return f'''<div class="cabin-booking-widget{clase}" data-booking-widget data-booking-mode="{mode}">
   <div class="cabin-booking-top">
-    {encabezado}
-    <div class="cabin-booking-controls"><label>{guest_label}<select data-guests>{minmax}</select><small>{guest_note}</small></label>{event_type_control}</div>
+    <h2 id="booking-title">{heading}</h2>{encima}
   </div>
   <div class="cabin-calendar-status" role="status" aria-live="polite" data-calendar-status hidden></div>
   <div class="cabin-calendar-layout">
     <div class="cabin-calendar-main">
-      <div class="cabin-calendar-toolbar"><div class="cabin-calendar-toolbar-actions"><button type="button" data-calendar-today>Hoy</button><button type="button" data-calendar-clear disabled>Borrar fechas</button></div><div class="cabin-calendar-arrows"><button type="button" data-calendar-prev aria-label="Mes anterior">{icon('chevron-left')}</button><button type="button" data-calendar-next aria-label="Mes siguiente">{icon('chevron-right')}</button></div></div>
+      <div class="cabin-calendar-toolbar"><div class="cabin-calendar-toolbar-actions"><button type="button" data-calendar-today>Hoy</button><button type="button" data-calendar-clear disabled>{borrar}</button></div><div class="cabin-calendar-arrows"><button type="button" data-calendar-prev aria-label="Mes anterior">{icon('chevron-left')}</button><button type="button" data-calendar-next aria-label="Mes siguiente">{icon('chevron-right')}</button></div></div>
       <div class="cabin-calendar-months" data-calendar-months></div>
       <p class="cabin-calendar-help" data-calendar-help>{help_line}</p>
     </div>
-    <aside class="cabin-booking-summary" aria-label="Resumen de solicitud" aria-live="polite">
-      <h4 data-summary-title>Selecciona las fechas</h4><div data-booking-summary><p class="cabin-summary-empty">El resumen y la tarifa aparecerán aquí cuando selecciones una fecha.</p></div>
-      <a class="cabin-button cabin-button-brass cabin-request-link is-disabled" data-request-link href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-disabled="true">Solicitar por WhatsApp <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a>
+    <aside class="cabin-booking-summary" aria-label="Resumen de solicitud"{en_vivo}>
+      {panel}
+      <a class="cabin-button cabin-button-brass cabin-request-link is-disabled" data-request-link href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-disabled="true">{boton} <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a>
       <p class="cabin-summary-footnote">{nota}</p>
     </aside>
   </div>
@@ -367,8 +376,8 @@ def daypass_page() -> str:
 
   <section class="cabin-section cabin-price-section"><div class="cabin-section-heading" data-reveal><div><h2>Desde $250.000 para grupos de hasta cinco personas</h2></div><p>Los valores corresponden a una jornada de pasadía y varían según el mes y la cantidad de personas.</p></div><div class="cabin-price-table-wrap"><table class="cabin-price-table"><thead><tr><th>Personas</th><th>Tarifa base</th><th>Fechas de mayor valor</th></tr></thead><tbody><tr><th>1–5</th><td>$250.000</td><td>$300.000</td></tr><tr><th>6–15</th><td>$750.000</td><td>$900.000</td></tr><tr><th>16–30</th><td>$1.500.000</td><td>$1.800.000</td></tr><tr><th>31–50</th><td>$2.500.000</td><td>$3.000.000</td></tr></tbody></table><p class="cabin-table-note">Precios por grupo, no por persona. El calendario te muestra el valor de cada fecha. Para más de 50 personas, pide una cotización.</p></div></section>
 
-  <section class="cabin-section cabin-booking-section" id="fechas"><div class="cabin-section-heading" data-reveal><div><h2>Elige el día y mira el valor para tu grupo</h2></div><p>Selecciona el día y la cantidad de personas para calcular el valor del grupo antes de enviar tu solicitud.</p></div>
-''' + booking_widget("daypass", "Selecciona el día de visita", "La tarifa se calcula para el grupo completo y la jornada seleccionada.") + '''
+  <section class="cabin-section cabin-booking-section" id="fechas" aria-labelledby="booking-title">
+''' + booking_widget("daypass", "Elige el día y mira el valor para tu grupo") + '''
   </section>
 
   <section class="cabin-section cabin-faq-section"><div class="cabin-section-heading"><div><h2>Preguntas sobre el pasadía</h2></div></div><div class="cabin-faq"><details><summary>¿Cuál es el horario del pasadía?</summary><p>La entrada es a las 8:00 a. m. y la salida a las 5:00 p. m.</p></details><details><summary>¿La tarifa es por persona?</summary><p>No. Los valores publicados son tarifas totales por grupo según el rango de asistentes.</p></details><details><summary>¿Se solicita depósito de garantía?</summary><p>El depósito de garantía de $200.000 aplica a alojamiento y eventos; no se presenta como requisito del pasadía.</p></details><details><summary>¿Puedo llevar mascotas?</summary><p>La cabaña es pet friendly y no aplica cobro adicional por mascota. Coordina con la administración cualquier indicación específica para tu visita.</p></details><details><summary>¿El pasadía incluye alimentación?</summary><p>Pregúntanos por las opciones de alimentación antes de tu visita.</p></details></div></section>
@@ -395,8 +404,8 @@ def events_page() -> str:
 
   <section class="cabin-section cabin-capacity-section"><div class="cabin-section-heading"><div><h2>Hasta 24 invitados pueden quedarse a dormir</h2></div></div><div class="cabin-capacity-grid"><article><strong>80</strong><h3>Asistentes en eventos</h3><p>Máximo para celebraciones y encuentros.</p></article><article><strong>24</strong><h3>Personas alojadas</h3><p>Máximo para dormir en la cabaña, aunque el evento sea más grande.</p></article></div></section>
 
-  <section class="cabin-section cabin-booking-section" id="cotizar"><div class="cabin-section-heading"><div><h2>Propón una fecha y pide tu cotización</h2></div><p>Selecciona una fecha propuesta y comparte el tipo de celebración y el número de asistentes. El precio se acuerda directamente con la administración.</p></div>
-''' + booking_widget("event", "Selecciona una fecha propuesta", "El calendario solo permite consultar fechas; no confirma la disponibilidad de un evento.") + '''
+  <section class="cabin-section cabin-booking-section" id="cotizar" aria-labelledby="booking-title">
+''' + booking_widget("event", "Propón una fecha y pide tu cotización") + '''
   </section>
 
   <section class="cabin-section cabin-event-conditions"><div class="cabin-section-heading"><div><h2>Lo que acordamos antes del evento</h2></div><p>Las condiciones de eventos se establecen de acuerdo con el tipo y alcance de cada celebración.</p></div><div class="cabin-facts-grid"><article><h3>Fecha y horario</h3><p>Te confirmamos la disponibilidad y el horario permitido.</p></article><article><h3>Montaje y proveedores</h3><p>Consulta las condiciones de decoración, música, montaje, mobiliario y proveedores externos.</p></article><article><h3>Uso de habitaciones</h3><p>El alojamiento se cotiza por separado y admite máximo 24 personas.</p></article><article><h3>Precio y depósito</h3><p>La cotización incluye las condiciones de pago, depósito y cancelación.</p></article></div></section>

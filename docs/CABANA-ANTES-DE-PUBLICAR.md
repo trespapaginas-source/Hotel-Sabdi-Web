@@ -10,7 +10,7 @@
 - [ ] Confirmar en el mapa las direcciones y distancias de los destinos (La Casa Voltiá publica «km 65» y el Sombrero Vueltiao figura en el «km 37») y que las salinas de Galerazamba se pueden visitar: el acceso ya se ha cerrado antes y el color rosado es de temporada.
 - [x] Video de cierre optimizado: `cierre-palmeras-web.mp4` (2,4 MB) y `cierre-palmeras-movil.mp4` (1,7 MB). Los `-original.mp4` siguen fuera del repositorio.
 - [x] Incorporar el logo oficial aprobado de ZABDI en el header y footer compartidos.
-- [ ] Agregar el secreto `CABANA_ICS_URL` en el Worker `hotel-sabdi-web` (pasos en el README) con el `.ics` de «Cabaña Zabdi - Reservas» (ya recibido y probado). Sin ella, los calendarios publicados no muestran reservas.
+- [x] (23 de diciembre de 2026, comprobado en línea) Agregar el secreto `CABANA_ICS_URL` en el Worker `hotel-sabdi-web` (pasos en el README) con el `.ics` de «Cabaña Zabdi - Reservas» (ya recibido y probado). Sin ella, los calendarios publicados no muestran reservas.
 - [ ] Explicar al cliente cómo anotar reservas en «Cabaña Zabdi - Reservas»: un evento de «todo el día» por reserva, desde la llegada hasta la última noche, sin incluir el día de salida (si lo incluye, ese día sale ocupado); marcado «Ocupado», no «Disponible»; en ese calendario y no en el personal; y sin eventos repetidos, porque la consulta falla completa. Alternativa con horas: si termina a las 12:00 o antes, el día de salida queda libre.
 - [ ] Con el `.ics` conectado, probar `/enlaces/` → «Ver disponibilidad» en un celular real.
 - [x] Quitar el modo de demostración: los calendarios de la cabaña leen el Google Calendar real (23 de diciembre de 2026).
