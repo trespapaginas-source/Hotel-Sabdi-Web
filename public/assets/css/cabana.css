@@ -131,10 +131,12 @@
 .cabin-gallery-item .photo-placeholder{background-color:#d8d0c3}
 [data-photo-slot].cabin-gallery-item img{transition:transform .55s ease}
 .cabin-gallery-item:hover img{transform:scale(1.035)}
-.cabin-tour-band{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(36px,7vw,105px);align-items:center;padding:clamp(52px,6vw,82px) clamp(22px,8.1vw,124px);background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.68)),var(--textura) center/cover no-repeat,#1c2417;color:#fff}
-.cabin-tour-copy h2{color:#fff;margin-bottom:17px}
-.cabin-tour-copy p:not(.cabin-eyebrow){font-size:16px;line-height:1.6;color:rgba(255,255,255,.84);max-width:420px;margin:0 0 22px}
-.cabin-tour-preview{aspect-ratio:16/9;overflow:hidden;background:#2e3b2b}
+.cabin-tour-band{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(36px,7vw,105px);align-items:center;padding:clamp(52px,6vw,82px) clamp(22px,8.1vw,124px);background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),var(--textura) center/cover no-repeat,#eef3f5;color:var(--cabin-ink)}
+.cabin-tour-copy h2{color:var(--cabin-ink);margin-bottom:17px}
+.cabin-tour-copy p:not(.cabin-eyebrow){font-size:16px;line-height:1.6;color:var(--cabin-ink);max-width:420px;margin:0 0 22px}
+.cabin-tour-copy .cabin-button-ghost{background:var(--cabin-green);border-color:var(--cabin-green)}
+.cabin-tour-copy .cabin-button-ghost:hover{background:#fff;color:var(--cabin-green)!important}
+.cabin-tour-preview{aspect-ratio:16/9;overflow:hidden;background:#dfe8ec}
 .cabin-tour-preview iframe,.cabin-tour-embed iframe{width:100%;height:100%;border:0;display:block}
 .cabin-booking-section{background:#f7f5f0}
 .cabin-booking-widget{border:1px solid #ddd7cc;background:#fff;padding:clamp(18px,2.7vw,30px);display:grid;grid-template-columns:1fr;gap:20px}
@@ -702,3 +704,7 @@
   .cabin-body main{background:var(--cabin-white)}
   .cabin-body .cabin-facts-grid:not(.cabin-facts-four){grid-template-columns:1fr}
 }
+
+/* Precio por día: dato secundario, siempre por debajo del número de la fecha */
+.cabin-body .cabin-calendar-day .day-price{font-size:10px;font-weight:400;letter-spacing:0;color:#6b655c;margin-top:4px}
+.cabin-body .cabin-calendar-day.is-selected .day-price{color:rgba(255,255,255,.85)}

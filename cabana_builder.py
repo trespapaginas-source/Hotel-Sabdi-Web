@@ -71,8 +71,8 @@ def header(active: str) -> str:
     )
     return f'''<a class="cabin-skip" href="#contenido">Saltar al contenido</a>
 <header class="cabin-header" data-cabin-header>
-  <a class="cabin-brand" href="/cabana/" aria-label="Cabaña Zabdi, inicio">
-    <img class="cabin-logo" src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="Zabdi">
+  <a class="cabin-brand" href="/cabana/" aria-label="Cabaña ZABDI, inicio">
+    <img class="cabin-logo" src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="ZABDI">
     <span class="cabin-brand-detail"><b>Cabaña<span class="cabin-brand-place"> · Salinas del Rey</span></b></span>
   </a>
   <nav class="cabin-nav" aria-label="Navegación de la cabaña">{desktop}</nav>
@@ -92,11 +92,11 @@ def header(active: str) -> str:
 def footer() -> str:
     return f'''<footer class="cabin-footer">
   <div class="cabin-footer-main">
-    <div class="cabin-footer-brand"><a href="/cabana/" class="cabin-footer-logo" aria-label="Cabaña Zabdi, inicio"><img src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="Zabdi"></a><p>Un espacio privado para descansar, compartir y celebrar en Salinas del Rey, Atlántico.</p></div>
+    <div class="cabin-footer-brand"><a href="/cabana/" class="cabin-footer-logo" aria-label="Cabaña ZABDI, inicio"><img src="{version('/assets/logo/zabdi-oscuro.webp')}" width="640" height="211" alt="ZABDI"></a><p>Cabaña privada en Salinas del Rey, Atlántico, para estadías, pasadías y eventos.</p></div>
     <div><h2>Explora</h2><a href="/cabana/">Alojamiento</a><a href="/cabana/pasadia/">Pasadía</a><a href="/cabana/eventos/">Eventos</a><a href="/cabana/recorrido-360/">Recorrido 360°</a><a href="/cabana/como-llegar/">Cómo llegar</a></div>
-    <div><h2>Encuéntranos</h2><p>Carrera 24 #8-26<br>Salinas del Rey (Juan de Acosta), Atlántico, Colombia</p><p>A unos 500 metros de la playa.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Abrir ubicación <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer">312 378 7799</a></div>
+    <div><h2>Encuéntranos</h2><p>Carrera 24 #8-26<br>Salinas del Rey, Juan de Acosta, Atlántico, Colombia</p><p>A unos 500 metros de la playa.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer">312 378 7799</a></div>
   </div>
-  <div class="cabin-footer-bottom"><span>© Cabaña Zabdi, Salinas del Rey</span><span class="cabin-footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
+  <div class="cabin-footer-bottom"><span>© Cabaña ZABDI, Salinas del Rey</span><span class="cabin-footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
 </footer>'''
 
 
@@ -106,11 +106,11 @@ def boton_portada(estilo: str, texto: str, destino: str) -> str:
     return f'<a class="cabin-button cabin-button-{estilo}" href="{destino}">{texto}</a>'
 
 
-def hero(title: str, subtitle: str, photo: str = "hero-principal.webp", cta: str = "Consultar fechas", cta_href: str = "#fechas", second: str = "Ver recorrido 360°", second_href: str = "/cabana/recorrido-360/", price_line: str = "", photo_movil: str = "") -> str:
+def hero(title: str, subtitle: str, photo: str = "hero-principal.webp", cta: str = "Consultar disponibilidad", cta_href: str = "#fechas", second: str = "Explorar recorrido virtual", second_href: str = "/cabana/recorrido-360/", price_line: str = "", photo_movil: str = "") -> str:
     price_markup = f'<p class="cabin-hero-price">{price_line}</p>' if price_line else ""
     movil = f' data-photo-slot-movil="{escape(photo_movil)}"' if photo_movil else ""
     return f'''<section class="cabin-hero" aria-labelledby="hero-title">
-  <div class="cabin-hero-media" data-photo-slot="{escape(photo)}"{movil} data-photo-label="Fotografía panorámica de la cabaña"><span class="photo-placeholder" aria-hidden="true">Fotografía principal pendiente de incorporar</span></div>
+  <div class="cabin-hero-media" data-photo-slot="{escape(photo)}"{movil} data-photo-label="Fotografía panorámica de la cabaña"><span class="photo-placeholder" aria-hidden="true">Cabaña ZABDI</span></div>
   <div class="cabin-hero-shade" aria-hidden="true"></div>
   <div class="cabin-hero-copy">
     <h1 id="hero-title">{title}</h1>
@@ -132,12 +132,12 @@ def stats() -> str:
         f'<div><span>{icon(nombre)}</span><strong>{titulo}</strong><small>{detalle}</small></div>'
         for nombre, titulo, detalle in cifras
     )
-    return f'<section class="cabin-amenity-band cabin-stats-band" aria-label="Datos principales de Cabaña Zabdi">{items}</section>'
+    return f'<section class="cabin-amenity-band cabin-stats-band" aria-label="Datos principales de Cabaña ZABDI">{items}</section>'
 
 
 def photo_slot(filename: str, label: str, cls: str = "", filename_movil: str = "") -> str:
     movil = f' data-photo-slot-movil="{escape(filename_movil)}"' if filename_movil else ""
-    return f'''<div class="cabin-photo-slot {cls}" data-photo-slot="{escape(filename)}"{movil} data-photo-label="{escape(label)}"><span class="photo-placeholder">{escape(label)} · foto pendiente</span></div>'''
+    return f'''<div class="cabin-photo-slot {cls}" data-photo-slot="{escape(filename)}"{movil} data-photo-label="{escape(label)}"><span class="photo-placeholder">{escape(label)}</span></div>'''
 
 
 # Galería de la cabaña: tres columnas de fotos con formatos mezclados, sin nombres a la vista.
@@ -196,7 +196,7 @@ def tarjeta_destino(destino: dict) -> str:
     como = "caminando" if caminando else "en carro"
     mapa = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(destino["mapa"])
     return f'''<li class="cabin-route-card">
-      <div class="cabin-photo-slot cabin-route-photo" style="--foco:{destino["foco"]}" data-photo-slot="{destino["foto"]}" data-photo-label="{escape(destino["nombre"])}"><span class="photo-placeholder">{escape(destino["nombre"])} · foto pendiente</span></div>
+      <div class="cabin-photo-slot cabin-route-photo" style="--foco:{destino["foco"]}" data-photo-slot="{destino["foto"]}" data-photo-label="{escape(destino["nombre"])}"><span class="photo-placeholder">{escape(destino["nombre"])}</span></div>
       <div class="cabin-route-body">
         <h3>{escape(destino["nombre"])}</h3>
         <p class="cabin-route-address">{escape(destino["direccion"])}</p>
@@ -209,29 +209,29 @@ def tarjeta_destino(destino: dict) -> str:
 def lugares_cercanos() -> str:
     tarjetas = "".join(tarjeta_destino(destino) for destino in DESTINOS)
     return f'''<section class="cabin-section cabin-nearby-section" aria-labelledby="nearby-title">
-    <div class="cabin-section-heading"><div><h2 id="nearby-title">Cinco lugares para visitar, de la playa al volcán</h2></div><p>Distancias y tiempos aproximados, contados desde la cabaña.</p></div>
+    <div class="cabin-section-heading"><div><h2 id="nearby-title">Cinco lugares para visitar, de la playa al volcán</h2></div><p>Distancias y tiempos aproximados desde la cabaña.</p></div>
     <ol class="cabin-route">{tarjetas}</ol>
   </section>'''
 
 
 def booking_widget(mode: str, heading: str) -> str:
     if mode == "stay":
-        guest_label = "Personas alojadas"
+        guest_label = "Número de huéspedes"
         opciones = [(n, f"{n} persona{'' if n == 1 else 's'}") for n in range(1, 25)]
         selected_guest = 4
-        help_line = "Toca el día que llegan y después el día que se van."
+        help_line = "Selecciona la fecha de llegada y después la de salida."
     elif mode == "daypass":
         # Los mismos rangos de precio de cabana-config.js (rates.daypass); el valor es el máximo de cada uno.
-        guest_label = "Personas en el grupo"
+        guest_label = "Número de personas"
         opciones = [(5, "1 a 5 personas"), (15, "6 a 15 personas"), (30, "16 a 30 personas"), (50, "31 a 50 personas"), (51, "Más de 50 personas")]
         selected_guest = 5
-        help_line = "Toca el día de tu visita. Los días tachados están ocupados."
+        help_line = "Selecciona el día de tu visita. Los días tachados están ocupados."
     else:
         # Para cotizar basta un número aproximado: ocho opciones en vez de ochenta.
-        guest_label = "Asistentes"
+        guest_label = "Número de invitados"
         opciones = [(n, f"Hasta {n} personas") for n in range(10, 81, 10)]
         selected_guest = 20
-        help_line = "Toca el día de tu evento. Los días tachados están ocupados."
+        help_line = "Selecciona la fecha de tu evento. Los días tachados están ocupados."
     minmax = "".join(f'<option value="{n}"{" selected" if n == selected_guest else ""}>{texto}</option>' for n, texto in opciones)
     event_type_control = (
         '<label>Tipo de evento<select data-event-kind>'
@@ -248,7 +248,7 @@ def booking_widget(mode: str, heading: str) -> str:
     selector = f"<label>{guest_label}<select data-guests>{minmax}</select>"
     # Los datos van en el panel, al lado del calendario, y no encima.
     titulo = {"stay": "Tu estadía", "daypass": "Tu pasadía", "event": "Tu evento"}[mode]
-    respuesta = "Te respondemos por WhatsApp con la disponibilidad y el precio." if mode == "event" else "Te confirmamos la disponibilidad por WhatsApp."
+    respuesta = "Te enviamos la cotización por WhatsApp. La solicitud no reserva la fecha." if mode == "event" else "Te confirmamos la disponibilidad por WhatsApp. La fecha queda reservada cuando recibimos el anticipo."
     borrar = "Borrar fechas" if mode == "stay" else "Borrar fecha"
     return f'''<div class="cabin-booking-widget cabin-booking-compact" data-booking-widget data-booking-mode="{mode}">
   <div class="cabin-booking-top">
@@ -266,7 +266,7 @@ def booking_widget(mode: str, heading: str) -> str:
       <div class="cabin-booking-controls">{event_type_control}{selector}</label></div>
       <div class="cabin-booking-date" aria-live="polite" data-booking-summary></div>
       <a class="cabin-button cabin-button-brass cabin-request-link is-disabled" data-request-link href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span data-request-label>Elige una fecha</span> <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a>
-      <p class="cabin-summary-footnote">{respuesta} Enviar la solicitud no aparta la fecha.</p>
+      <p class="cabin-summary-footnote">{respuesta}</p>
     </aside>
   </div>
 </div>'''
@@ -274,23 +274,23 @@ def booking_widget(mode: str, heading: str) -> str:
 
 def home_page() -> str:
     content = hero(
-        "Mañana de playa, tarde de piscina y noche de BBQ en familia",
-        "Cabaña privada en Salinas del Rey para grupos de hasta 24 personas, con seis habitaciones y una terraza desde la que se ve el mar.",
+        "Un lugar para descansar, compartir y celebrar",
+        "Cabaña ZABDI es una propiedad privada en Salinas del Rey para grupos de hasta 24 personas, con seis habitaciones y terraza con vista al mar.",
         photo_movil="hero-principal-movil.webp",
-        price_line='<strong>Desde $1.000.000 por noche</strong><span>Es el precio para todo el grupo. Cambia según la fecha y cuántos sean.</span>',
+        price_line='<strong>Desde $1.000.000 por noche</strong><span>Tarifa para todo el grupo, según las fechas y el número de personas.</span>',
     ) + stats() + '''
 <main id="contenido">
   <section class="cabin-section cabin-intro-section">
-    <div class="cabin-intro-copy"><h2>Una cabaña solo para tu grupo</h2><p>Cuando reservas, la cabaña completa es de ustedes: las seis habitaciones, la piscina, la cocina, el BBQ y la terraza. No la compartes con otros huéspedes.</p><p>Son tres pisos, así que hay espacio para que unos descansen mientras otros siguen en la piscina.</p><a class="cabin-text-link" href="/cabana/recorrido-360/">Recorrer la cabaña en 360°</a></div>
+    <div class="cabin-intro-copy"><h2>Una cabaña solo para tu grupo</h2><p>Al reservar, tienes la cabaña completa para tu grupo: las seis habitaciones, la piscina, la cocina, la zona BBQ y la terraza. No la compartes con otros huéspedes.</p><p>Sus tres pisos permiten que unos descansen mientras otros siguen en la piscina.</p><a class="cabin-text-link" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
     <div class="cabin-intro-visual">''' + photo_slot("fachada-piscina.webp", "Fachada y piscina", "cabin-intro-photo") + '''</div>
   </section>
 
   <section class="cabin-section cabin-modes-section" aria-labelledby="modes-title">
-    <div class="cabin-section-heading"><div><h2 id="modes-title">Quédate a dormir, pasa el día o celebra tu evento</h2></div><p>Elige una opción para ver precios, horarios y fechas.</p></div>
+    <div class="cabin-section-heading"><div><h2 id="modes-title">Quédate a dormir, pasa el día o celebra tu evento</h2></div><p>Elige una opción para ver tarifas, horarios y fechas.</p></div>
     <div class="cabin-mode-panels" data-expanding-panels>
-      <article class="cabin-mode-panel is-active" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-alojamiento.webp" data-photo-label="Espacios de alojamiento"><span class="photo-placeholder">Alojamiento · foto pendiente</span></div><div class="cabin-mode-content"><h3>Alojamiento</h3><p>Seis habitaciones para hasta 24 personas. Desde $1.000.000 por noche.</p><a href="#fechas">Ver fechas y precios</a></div></article>
-      <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-pasadia.webp" data-photo-label="Piscina y zonas exteriores"><span class="photo-placeholder">Pasadía · foto pendiente</span></div><div class="cabin-mode-content"><h3>Pasadía</h3><p>Piscina, BBQ y jardín de 8:00 a. m. a 5:00 p. m. Desde $250.000.</p><a href="/cabana/pasadia/">Ver pasadía</a></div></article>
-      <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-eventos.webp" data-photo-label="Salón para eventos"><span class="photo-placeholder">Eventos · foto pendiente</span></div><div class="cabin-mode-content"><h3>Eventos</h3><p>Salón, jardín y terraza para hasta 80 invitados.</p><a href="/cabana/eventos/">Cotizar evento</a></div></article>
+      <article class="cabin-mode-panel is-active" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-alojamiento.webp" data-photo-label="Espacios de alojamiento"><span class="photo-placeholder">Alojamiento</span></div><div class="cabin-mode-content"><h3>Alojamiento</h3><p>Seis habitaciones para hasta 24 personas, desde $1.000.000 por noche.</p><a href="#fechas">Consultar disponibilidad</a></div></article>
+      <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-pasadia.webp" data-photo-label="Piscina y zonas exteriores"><span class="photo-placeholder">Pasadía</span></div><div class="cabin-mode-content"><h3>Pasadía</h3><p>Piscina, zona BBQ y jardín de 8:00 a. m. a 5:00 p. m., desde $250.000.</p><a href="/cabana/pasadia/">Consultar tarifas y disponibilidad</a></div></article>
+      <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-eventos.webp" data-photo-label="Salón para eventos"><span class="photo-placeholder">Eventos</span></div><div class="cabin-mode-content"><h3>Eventos</h3><p>Salón, jardín y terraza para hasta 80 invitados.</p><a href="/cabana/eventos/">Solicitar cotización</a></div></article>
     </div>
   </section>
 
@@ -298,24 +298,24 @@ def home_page() -> str:
     <div><span>{icon('pool')}</span><strong>Piscina privada</strong><small>Para adultos y niños</small></div>
     <div><span>{icon('sun')}</span><strong>Zona BBQ</strong><small>Al aire libre</small></div>
     <div><span>{icon('leaf')}</span><strong>Jardín y hamacas</strong><small>Para descansar</small></div>
-    <div><span>{icon('wifi')}</span><strong>Wi-Fi</strong><small>En la cabaña</small></div>
+    <div><span>{icon('wifi')}</span><strong>Wi-Fi</strong><small>Durante tu estadía</small></div>
     <div><span>{icon('home')}</span><strong>Terraza y mirador</strong><small>Con vista al mar</small></div>
     <div><span>{icon('parking')}</span><strong>Parqueadero privado</strong><small>Hasta 6 vehículos</small></div>
   </section>
 
   <section class="cabin-mirador-section" data-parallax-section>
     ''' + photo_slot("mirador-panoramica.webp", "Vista del mirador", "cabin-mirador-photo", "mirador-panoramica-movil.webp") + '''
-    <div class="cabin-mirador-overlay"><h2>Desde la terraza se ve el mar</h2><p>Arriba también hay una zona cubierta con hamacas.</p></div>
+    <div class="cabin-mirador-overlay"><h2>Desde la terraza se ve el mar</h2><p>En la parte alta también hay una zona cubierta con hamacas.</p></div>
   </section>
 
   <section class="cabin-section cabin-gallery-section" aria-labelledby="gallery-title">
-    <div class="cabin-section-heading"><div><h2 id="gallery-title">Mira las habitaciones, la piscina y el jardín</h2></div><p>Toca una foto para verla en grande.</p></div>
+    <div class="cabin-section-heading"><div><h2 id="gallery-title">Mira las habitaciones, la piscina y el jardín</h2></div><p>Selecciona una imagen para verla en detalle.</p></div>
     ''' + galeria() + '''
   </section>
 
   <section class="cabin-tour-band" style="--textura:url(''' + version('/assets/images/cabana/textura-palma.webp') + ''')">
-    <div class="cabin-tour-copy"><h2>Recorre la cabaña antes de reservar</h2><p>Gira la vista con el dedo o el mouse y mira la entrada y la cocina como si estuvieras ahí.</p><a class="cabin-button cabin-button-ghost" href="/cabana/recorrido-360/">Abrir el recorrido</a></div>
-    <div class="cabin-tour-preview"><iframe title="Recorrido 360 de Cabaña Zabdi" src="''' + TOUR_URL + '''?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>
+    <div class="cabin-tour-copy"><h2>Recorre la cabaña antes de reservar</h2><p>Conoce toda la propiedad en 360° desde tu celular o computador.</p><a class="cabin-button cabin-button-ghost" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
+    <div class="cabin-tour-preview"><iframe title="Recorrido 360 de Cabaña ZABDI" src="''' + TOUR_URL + '''?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>
   </section>
 
   <section class="cabin-section cabin-booking-section" id="fechas" aria-labelledby="booking-title">
@@ -325,25 +325,25 @@ def home_page() -> str:
   <section class="cabin-section cabin-essentials-section">
     <div class="cabin-section-heading"><div><h2>Lo que debes saber antes de reservar</h2></div></div>
     <div class="cabin-facts-grid cabin-facts-four">
-      <article><h3>Llegada y salida</h3><p>Llegan desde las 2:00 p. m. y salen hasta las 12:00 p. m. Pueden reservar desde una noche.</p></article>
-      <article><h3>Anticipo</h3><p>Pagas el 50 % del total y el resto antes de entrar. Mira las <a class="cabin-inline-link" href="/politica-de-reservas/">condiciones de cambio y cancelación</a>.</p></article>
-      <article><h3>Depósito</h3><p>Son $200.000. Te los devolvemos después de la salida, cuando revisamos la cabaña.</p></article>
-      <article><h3>Mascotas</h3><p>La cabaña es pet friendly: son bienvenidas y no pagan.</p></article>
+      <article><h3>Ingreso y salida</h3><p>El ingreso es desde las 2:00 p. m. y la salida hasta las 12:00 p. m. La estadía mínima es de una noche.</p></article>
+      <article><h3>Anticipo</h3><p>Reservas con el 50 % del total y pagas el saldo a más tardar al ingresar. Consulta las <a class="cabin-inline-link" href="/politica-de-reservas/">condiciones de reserva</a>.</p></article>
+      <article><h3>Depósito de garantía</h3><p>Es de $200.000 y se devuelve después de la salida, una vez revisada la cabaña.</p></article>
+      <article><h3>Mascotas</h3><p>La cabaña es pet friendly: tus mascotas son bienvenidas, sin cobro adicional.</p></article>
     </div>
   </section>
 
   ''' + lugares_cercanos() + '''
 
   <section class="cabin-location-section">
-    <div class="cabin-location-copy"><h2>A 500 metros de la playa</h2><p>Cabaña Zabdi queda en la Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia.</p><a class="cabin-text-link" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div>
+    <div class="cabin-location-copy"><h2>A 500 metros de la playa</h2><p>Cabaña ZABDI está en la Carrera 24 #8-26, Salinas del Rey, Juan de Acosta, Atlántico, Colombia.</p><a class="cabin-text-link" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div>
     <div class="cabin-location-map"><iframe title="Mapa con la ubicación de Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Salinas+del+Rey,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </section>
 
-  <section class="cabin-closing-section cabin-closing-video">''' + video_fondo('cierre-palmeras') + '''<h2>Cuéntanos cuántos son y qué fecha buscan</h2><p>Te respondemos por WhatsApp con la disponibilidad y el valor.</p><a class="cabin-button cabin-button-brass" href="#fechas">Ver fechas y precios</a></section>
+  <section class="cabin-closing-section cabin-closing-video">''' + video_fondo('cierre-palmeras') + '''<h2>El viaje en familia que siempre aplazan empieza con una fecha</h2><p>Elige los días, mira el total para tu grupo y te confirmamos por WhatsApp.</p><a class="cabin-button cabin-button-brass" href="#fechas">Consultar disponibilidad</a></section>
 </main>'''
     return page_document(
-        "Alojamiento | Cabaña ZABDI · Salinas del Rey",
-        "Conoce Cabaña ZABDI en Salinas del Rey, Atlántico. Consulta alojamiento para grupos de hasta 24 personas, tarifas y fechas.",
+        "Cabaña en Salinas del Rey, Atlántico | ZABDI",
+        "Cabaña privada en Salinas del Rey, Atlántico, a 500 metros de la playa. Seis habitaciones para hasta 24 personas, piscina y zona BBQ. Consulta disponibilidad.",
         "/cabana/", "/cabana/", content,
         schema='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Cabaña ZABDI","description":"Cabaña privada en Salinas del Rey, Atlántico, con alojamiento para hasta 24 personas.","url":"https://hotelzabdi.com/cabana/","telephone":"+573123787799","address":{"@type":"PostalAddress","streetAddress":"Carrera 24 #8-26","addressLocality":"Salinas del Rey (Juan de Acosta)","addressRegion":"Atlántico","addressCountry":"CO"},"maximumAttendeeCapacity":24}</script>'''
     )
@@ -352,26 +352,26 @@ def home_page() -> str:
 def daypass_page() -> str:
     content = hero(
         "Pasa el día en la piscina, de 8&nbsp;de&nbsp;la&nbsp;mañana a 5&nbsp;de&nbsp;la&nbsp;tarde",
-        "Pasadía para grupos en Cabaña Zabdi, con BBQ, jardín y hamacas, en Salinas del Rey.",
-        photo="hero-pasadia.webp", photo_movil="hero-pasadia-movil.webp", cta="Ver fechas y precios", cta_href="#fechas", second="Ver los espacios", second_href="#espacios",
-        price_line='<strong>Desde $250.000 el día</strong><span>Es el precio para todo el grupo. Cambia según la fecha y cuántos sean.</span>'
+        "Pasadía para grupos en Cabaña ZABDI, Salinas del Rey, con zona BBQ, jardín y hamacas.",
+        photo="hero-pasadia.webp", photo_movil="hero-pasadia-movil.webp", cta="Consultar tarifas y disponibilidad", cta_href="#fechas", second="Ver los espacios", second_href="#espacios",
+        price_line='<strong>Desde $250.000 el día</strong><span>Tarifa para todo el grupo, según las fechas y el número de personas.</span>'
     ) + '''<main id="contenido">
-  <section class="cabin-section cabin-daypass-intro"><div class="cabin-intro-copy"><h2>Un día completo en la cabaña</h2><p>Llegan a las 8:00 a. m., se instalan y tienen la piscina, el BBQ, el jardín y las hamacas hasta las 5:00 p. m. Pagan un solo valor por todo el grupo.</p></div>''' + photo_slot("pasadia-piscina.webp", "Piscina y zona exterior", "cabin-daypass-photo") + '''</section>
+  <section class="cabin-section cabin-daypass-intro"><div class="cabin-intro-copy"><h2>Un día completo en la cabaña</h2><p>Tu grupo ingresa a las 8:00 a. m. y tiene la piscina, la zona BBQ, el jardín y las hamacas hasta las 5:00 p. m., sin necesidad de alojarse.</p></div>''' + photo_slot("pasadia-piscina.webp", "Piscina y zona exterior", "cabin-daypass-photo") + '''</section>
 
-  <section class="cabin-feature-split" id="espacios"><div class="cabin-feature-photo" data-photo-slot="pasadia-zona-hamacas.webp" data-photo-label="Jardín y hamacas"><span class="photo-placeholder">Jardín y hamacas · foto pendiente</span></div><div class="cabin-feature-copy"><h2>Piscina, hamacas y BBQ para el grupo</h2><p>Mientras unos preparan la comida en el BBQ, los niños tienen su zona en la piscina y hay hamacas y jardín para el que quiera descansar.</p><p>Si necesitan la cocina o el salón, pregúntanos antes de venir.</p></div></section>
+  <section class="cabin-feature-split" id="espacios"><div class="cabin-feature-photo" data-photo-slot="pasadia-zona-hamacas.webp" data-photo-label="Jardín y hamacas"><span class="photo-placeholder">Jardín y hamacas</span></div><div class="cabin-feature-copy"><h2>Piscina, hamacas y BBQ para el grupo</h2><p>Mientras unos preparan la comida en la zona BBQ, los niños tienen su propia área en la piscina. El jardín y las hamacas quedan para descansar.</p><p>Si necesitas usar la cocina o el salón, consúltanos antes de tu visita.</p></div></section>
 
-  <section class="cabin-section cabin-price-section"><div class="cabin-section-heading"><div><h2>Desde $250.000 para grupos de hasta cinco personas</h2></div><p>Es el precio para todo el grupo, no por persona.</p></div><div class="cabin-price-table-wrap"><table class="cabin-price-table"><thead><tr><th>Personas</th><th>Tarifa base</th><th>Fechas de mayor valor</th></tr></thead><tbody><tr><th>1 a 5</th><td>$250.000</td><td>$300.000</td></tr><tr><th>6 a 15</th><td>$750.000</td><td>$900.000</td></tr><tr><th>16 a 30</th><td>$1.500.000</td><td>$1.800.000</td></tr><tr><th>31 a 50</th><td>$2.500.000</td><td>$3.000.000</td></tr></tbody></table><p class="cabin-table-note">El calendario te muestra cuál precio aplica cada día. Si son más de 50, te hacemos una cotización.</p></div></section>
+  <section class="cabin-section cabin-price-section"><div class="cabin-section-heading"><div><h2>Desde $250.000 para grupos de hasta cinco personas</h2></div><p>La tarifa es para todo el grupo, no por persona.</p></div><div class="cabin-price-table-wrap"><table class="cabin-price-table"><thead><tr><th>Personas</th><th>Tarifa base</th><th>Diciembre, enero y otros meses de mayor demanda</th></tr></thead><tbody><tr><th>1 a 5</th><td>$250.000</td><td>$300.000</td></tr><tr><th>6 a 15</th><td>$750.000</td><td>$900.000</td></tr><tr><th>16 a 30</th><td>$1.500.000</td><td>$1.800.000</td></tr><tr><th>31 a 50</th><td>$2.500.000</td><td>$3.000.000</td></tr></tbody></table><p class="cabin-table-note">El calendario muestra la tarifa de cada fecha. Para grupos de más de 50 personas preparamos una cotización.</p></div></section>
 
   <section class="cabin-section cabin-booking-section" id="fechas" aria-labelledby="booking-title">
 ''' + booking_widget("daypass", "Elige el día y mira el valor para tu grupo") + '''
   </section>
 
-  <section class="cabin-section cabin-faq-section"><div class="cabin-section-heading"><div><h2>Preguntas sobre el pasadía</h2></div></div><div class="cabin-faq"><details><summary>¿Cuál es el horario del pasadía?</summary><p>La entrada es a las 8:00 a. m. y la salida a las 5:00 p. m.</p></details><details><summary>¿La tarifa es por persona?</summary><p>No. Es un solo valor para todo el grupo, según cuántos sean.</p></details><details><summary>¿Se solicita depósito de garantía?</summary><p>No. El depósito de $200.000 es para quienes se quedan a dormir.</p></details><details><summary>¿Puedo llevar mascotas?</summary><p>Sí, y no pagan. Cuéntanos al reservar para esperarlas.</p></details><details><summary>¿El pasadía incluye alimentación?</summary><p>Pregúntanos por las opciones de alimentación antes de tu visita.</p></details></div></section>
-  <section class="cabin-closing-section cabin-closing-green"><h2>Cuéntanos cuántos son y qué día quieren venir</h2><p>Te respondemos por WhatsApp con la disponibilidad y el valor.</p><a class="cabin-button cabin-button-brass" href="#fechas">Ver fechas y precios</a></section>
+  <section class="cabin-section cabin-faq-section"><div class="cabin-section-heading"><div><h2>Preguntas sobre el pasadía</h2></div></div><div class="cabin-faq"><details><summary>¿Cuál es el horario del pasadía?</summary><p>El ingreso es a las 8:00 a. m. y la salida a las 5:00 p. m.</p></details><details><summary>¿La tarifa es por persona?</summary><p>No. Es una sola tarifa para todo el grupo, según el número de personas.</p></details><details><summary>¿Se solicita depósito de garantía?</summary><p>No. El pasadía no requiere depósito de garantía.</p></details><details><summary>¿Puedo llevar mascotas?</summary><p>Sí, sin cobro adicional. Avísanos al reservar.</p></details><details><summary>¿El pasadía incluye alimentación?</summary><p>Consúltanos las opciones de alimentación antes de tu visita.</p></details></div></section>
+  <section class="cabin-closing-section cabin-closing-green"><h2>Cuéntanos cuántos son y qué día quieren venir</h2><p>Revisamos la fecha y te respondemos por WhatsApp con la tarifa para tu grupo.</p><a class="cabin-button cabin-button-brass" href="#fechas">Consultar tarifas y disponibilidad</a></section>
 </main>'''
     return page_document(
-        "Pasadía | Cabaña ZABDI · Salinas del Rey",
-        "Consulta los pasadías de Cabaña ZABDI en Salinas del Rey. Tarifas por grupo, horario de 8:00 a. m. a 5:00 p. m. y solicitud por WhatsApp.",
+        "Pasadía en Salinas del Rey, Atlántico | Cabaña ZABDI",
+        "Pasadía en Cabaña ZABDI, Salinas del Rey: piscina, zona BBQ y jardín de 8:00 a. m. a 5:00 p. m. Tarifas por grupo desde $250.000. Consulta disponibilidad.",
         "/cabana/pasadia/", "/cabana/pasadia/", content
     )
 
@@ -379,25 +379,25 @@ def daypass_page() -> str:
 def events_page() -> str:
     content = hero(
         "Salón, jardín y terraza para celebrar con hasta 80 invitados",
-        "Cumpleaños, matrimonios y grados en Cabaña Zabdi, en Salinas del Rey. Cada evento se cotiza según lo que necesitas.",
-        photo="hero-eventos.webp", photo_movil="hero-eventos-movil.webp", cta="Cotizar mi evento", cta_href="#cotizar", second="Ver los espacios", second_href="#espacios"
+        "Cumpleaños, matrimonios y grados en Cabaña ZABDI, Salinas del Rey. Preparamos la cotización según lo que necesitas.",
+        photo="hero-eventos.webp", photo_movil="hero-eventos-movil.webp", cta="Solicitar cotización", cta_href="#cotizar", second="Ver los espacios", second_href="#espacios"
     ) + '''<main id="contenido">
-  <section class="cabin-section cabin-events-intro"><div class="cabin-intro-copy"><h2>Un lugar privado para tu celebración</h2><p>La cabaña es solo para tu evento ese día. Puedes poner las mesas en el salón, sacar la fiesta al jardín o usar la terraza.</p><p>Caben hasta 80 invitados, y 24 se pueden quedar a dormir. El alojamiento se cotiza aparte.</p></div>''' + photo_slot("eventos-salon.webp", "Salón para eventos", "cabin-events-photo") + '''</section>
+  <section class="cabin-section cabin-events-intro"><div class="cabin-intro-copy"><h2>Un lugar privado para tu celebración</h2><p>Ese día la cabaña se reserva solo para tu evento. Puedes ubicar las mesas en el salón, llevar la celebración al jardín o usar la terraza.</p><p>Recibimos hasta 80 invitados, y hasta 24 pueden quedarse a dormir. El alojamiento se cotiza por separado.</p></div>''' + photo_slot("eventos-salon.webp", "Salón para eventos", "cabin-events-photo") + '''</section>
 
-  <section class="cabin-section cabin-event-types"><div class="cabin-section-heading"><div><h2>¿Qué vas a celebrar?</h2></div><p>Escoge una opción y sigue con la fecha.</p></div><div class="cabin-event-type-list"><a href="#cotizar" data-event-pick="Matrimonio">Matrimonio</a><a href="#cotizar" data-event-pick="Cumpleaños">Cumpleaños</a><a href="#cotizar" data-event-pick="Baby shower">Baby shower</a><a href="#cotizar" data-event-pick="Grados">Grados</a><a href="#cotizar" data-event-pick="Primera comunión">Primera comunión</a><a href="#cotizar" data-event-pick="Retiro">Retiro</a><a href="#cotizar" data-event-pick="Otro evento">Otro evento</a></div></section>
+  <section class="cabin-section cabin-event-types"><div class="cabin-section-heading"><div><h2>¿Qué vas a celebrar?</h2></div><p>Elige el tipo de evento y continúa con la fecha.</p></div><div class="cabin-event-type-list"><a href="#cotizar" data-event-pick="Matrimonio">Matrimonio</a><a href="#cotizar" data-event-pick="Cumpleaños">Cumpleaños</a><a href="#cotizar" data-event-pick="Baby shower">Baby shower</a><a href="#cotizar" data-event-pick="Grados">Grados</a><a href="#cotizar" data-event-pick="Primera comunión">Primera comunión</a><a href="#cotizar" data-event-pick="Retiro">Retiro</a><a href="#cotizar" data-event-pick="Otro evento">Otro evento</a></div></section>
 
-  <section class="cabin-event-visual-row" id="espacios"><div class="cabin-event-visual-main" data-photo-slot="eventos-zona-social.webp" data-photo-label="Zona social"><span class="photo-placeholder">Zona social · foto pendiente</span></div><div class="cabin-event-visual-copy"><h2>Los espacios para tu evento</h2><p>Un salón con ventanales, el jardín con palmeras, la terraza y la zona de la piscina.</p><p>En el parqueadero caben seis carros. Si esperas más, cuéntanos al cotizar.</p></div><div class="cabin-event-visual-small" data-photo-slot="eventos-jardin.webp" data-photo-label="Jardín y exteriores"><span class="photo-placeholder">Jardín · foto pendiente</span></div></section>
+  <section class="cabin-event-visual-row" id="espacios"><div class="cabin-event-visual-main" data-photo-slot="eventos-zona-social.webp" data-photo-label="Zona social"><span class="photo-placeholder">Zona social</span></div><div class="cabin-event-visual-copy"><h2>Los espacios para tu evento</h2><p>Un salón con ventanales, un jardín con palmeras, la terraza y la zona de piscina.</p><p>El parqueadero tiene espacio para seis vehículos. Si esperas más, cuéntanos al solicitar la cotización.</p></div><div class="cabin-event-visual-small" data-photo-slot="eventos-jardin.webp" data-photo-label="Jardín y exteriores"><span class="photo-placeholder">Jardín</span></div></section>
 
   <section class="cabin-section cabin-booking-section" id="cotizar" aria-labelledby="booking-title">
 ''' + booking_widget("event", "Propón una fecha y pide tu cotización") + '''
   </section>
 
-  <section class="cabin-section cabin-event-conditions"><div class="cabin-section-heading"><div><h2>Lo que acordamos antes del evento</h2></div><p>Todo queda por escrito en tu cotización.</p></div><div class="cabin-facts-grid cabin-facts-four"><article><h3>Fecha y horario</h3><p>A qué hora empieza el montaje y a qué hora termina la fiesta.</p></article><article><h3>Montaje y proveedores</h3><p>Decoración, música, mesas y sillas, y quiénes entran a montar.</p></article><article><h3>Quiénes se quedan</h3><p>Hasta 24 personas en las seis habitaciones.</p></article><article><h3>Precio y depósito</h3><p>Cuánto cuesta, cómo se paga, el depósito y qué pasa si cancelas.</p></article></div></section>
-  <section class="cabin-closing-section"><h2>Cuéntanos la fecha y cuántos invitados son</h2><p>Con eso te enviamos la cotización por WhatsApp.</p><a class="cabin-button cabin-button-brass" href="#cotizar">Pedir cotización</a></section>
+  <section class="cabin-section cabin-event-conditions"><div class="cabin-section-heading"><div><h2>Lo que acordamos antes del evento</h2></div><p>Estos detalles quedan por escrito en tu cotización.</p></div><div class="cabin-facts-grid cabin-facts-four"><article><h3>Fecha y horario</h3><p>A qué hora empieza el montaje y a qué hora termina la celebración.</p></article><article><h3>Montaje y proveedores</h3><p>Condiciones para la decoración, la música, el mobiliario y los proveedores que contrates.</p></article><article><h3>Alojamiento</h3><p>Hasta 24 personas en las seis habitaciones.</p></article><article><h3>Precio y depósito</h3><p>Valor, forma de pago, depósito y condiciones de cancelación.</p></article></div></section>
+  <section class="cabin-closing-section"><h2>Cuéntanos la fecha y cuántos invitados son</h2><p>Con esos datos preparamos tu cotización y te la enviamos por WhatsApp.</p><a class="cabin-button cabin-button-brass" href="#cotizar">Solicitar cotización</a></section>
 </main>'''
     return page_document(
-        "Eventos | Cabaña ZABDI · Salinas del Rey",
-        "Organiza eventos en Cabaña ZABDI en Salinas del Rey. Espacio para celebraciones de hasta 80 asistentes, con cotización directa por WhatsApp.",
+        "Eventos en Salinas del Rey, Atlántico | Cabaña ZABDI",
+        "Celebra tu evento en Cabaña ZABDI, Salinas del Rey: salón, jardín y terraza para hasta 80 invitados, con cotización directa por WhatsApp.",
         "/cabana/eventos/", "/cabana/eventos/", content
     )
 
@@ -405,19 +405,19 @@ def events_page() -> str:
 def tour_page() -> str:
     content = hero(
         "Recorre la cabaña antes de reservar",
-        "Mira la entrada y la cocina en 360°, desde el celular o el computador.",
-        photo="hero-recorrido.webp", photo_movil="hero-recorrido-movil.webp", cta="Consultar fechas", cta_href="/cabana/#fechas", second="Abrir recorrido", second_href=TOUR_URL + "?fullscreen=true"
-    ) + f'''<main id="contenido"><section class="cabin-section cabin-tour-page-section"><div class="cabin-section-heading"><div><h2>Mira la entrada y la cocina por dentro</h2></div><p>Gira la vista con el dedo o el mouse y cambia de espacio desde el menú del visor.</p></div><div class="cabin-tour-embed"><iframe title="Tour 360 de Cabaña Zabdi" src="{TOUR_URL}?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><a class="cabin-text-link" href="{TOUR_URL}?fullscreen=true" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></section></main>'''
-    return page_document("Recorrido 360° | Cabaña ZABDI", "Explora el recorrido virtual 360° de Cabaña ZABDI en Salinas del Rey, Atlántico.", "/cabana/recorrido-360/", "/cabana/recorrido-360/", content)
+        "Conoce toda la propiedad de Cabaña ZABDI en 360° desde tu celular o computador.",
+        photo="hero-recorrido.webp", photo_movil="hero-recorrido-movil.webp", cta="Consultar disponibilidad", cta_href="/cabana/#fechas", second="Explorar recorrido virtual", second_href=TOUR_URL + "?fullscreen=true"
+    ) + f'''<main id="contenido"><section class="cabin-section cabin-tour-page-section"><div class="cabin-section-heading"><div><h2>Camina por toda la cabaña desde tu pantalla</h2></div><p>Arrastra la imagen para girar la vista y cambia de espacio desde el menú.</p></div><div class="cabin-tour-embed"><iframe title="Tour 360 de Cabaña ZABDI" src="{TOUR_URL}?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><a class="cabin-text-link" href="{TOUR_URL}?fullscreen=true" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></section></main>'''
+    return page_document("Recorrido virtual 360° | Cabaña ZABDI", "Recorrido virtual 360° de Cabaña ZABDI en Salinas del Rey, Atlántico. Conoce toda la propiedad antes de reservar.", "/cabana/recorrido-360/", "/cabana/recorrido-360/", content)
 
 
 def location_page() -> str:
     content = hero(
-        "Cómo llegar a Cabaña Zabdi",
-        "Cabaña Zabdi se encuentra en Salinas del Rey, Atlántico, a unos 500 metros de la playa.",
-        photo="hero-ubicacion.webp", photo_movil="hero-ubicacion-movil.webp", cta="Abrir Google Maps", cta_href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia", second="Escribir por WhatsApp", second_href=f"https://wa.me/{WHATSAPP}"
-    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Salinas del Rey, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia.</p><p>Queda a unos 500 metros de la playa, de 6 a 8 minutos caminando.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Salinas+del+Rey,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Avísanos a qué hora llegas</h3><p>Así coordinamos la entrega de la cabaña. El ingreso es desde las 2:00 p. m.</p></article><article><h3>Guarda el número</h3><p>Es el WhatsApp de la cabaña: <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Si vienen en carro</h3><p>El parqueadero es privado y caben seis carros.</p></article></div></section></main>'''
-    return page_document("Cómo llegar | Cabaña ZABDI · Salinas del Rey", "Ubica Cabaña ZABDI en Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, a unos 500 metros de la playa.", "/cabana/como-llegar/", "/cabana/como-llegar/", content)
+        "Cómo llegar a Cabaña ZABDI",
+        "Estamos en Salinas del Rey, Juan de Acosta, Atlántico, a unos 500 metros de la playa.",
+        photo="hero-ubicacion.webp", photo_movil="hero-ubicacion-movil.webp", cta="Ver ubicación en Google Maps", cta_href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia", second="Escribir por WhatsApp", second_href=f"https://wa.me/{WHATSAPP}"
+    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Salinas del Rey, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Salinas del Rey, Juan de Acosta, Atlántico, Colombia.</p><p>La playa queda a una caminata de 6 a 8 minutos.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Salinas+del+Rey,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Coordina tu llegada</h3><p>Cuéntanos a qué hora llegas para coordinar la entrega de la cabaña. El ingreso es desde las 2:00 p. m.</p></article><article><h3>Guarda nuestro contacto</h3><p>El WhatsApp de la cabaña es <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Parqueadero</h3><p>Es privado y tiene espacio para seis vehículos.</p></article></div></section></main>'''
+    return page_document("Cómo llegar a Cabaña ZABDI | Salinas del Rey", "Cabaña ZABDI está en la Carrera 24 #8-26, Salinas del Rey, Juan de Acosta, Atlántico, a unos 500 metros de la playa. Consulta el mapa y cómo llegar.", "/cabana/como-llegar/", "/cabana/como-llegar/", content)
 
 
 def page_document(title: str, description: str, path: str, active: str, content: str, schema: str = "") -> str:
@@ -448,7 +448,7 @@ def page_document(title: str, description: str, path: str, active: str, content:
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Cabaña Zabdi">
+  <meta property="og:site_name" content="Cabaña ZABDI">
   <meta property="og:title" content="{escape(title, quote=True)}">
   <meta property="og:description" content="{escape(description, quote=True)}">
   <meta property="og:url" content="{canonical}">
@@ -470,7 +470,7 @@ def page_document(title: str, description: str, path: str, active: str, content:
   <div class="cabin-site">{header(active)}
   {content}
   {footer()}
-  <div class="cabin-mobile-cta" data-mobile-cta><a href="https://wa.me/{WHATSAPP}?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Caba%C3%B1a%20Zabdi." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="{fechas}">{"Cotizar mi evento" if active == "/cabana/eventos/" else "Ver fechas"}</a></div>
+  <div class="cabin-mobile-cta" data-mobile-cta><a href="https://wa.me/{WHATSAPP}?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Caba%C3%B1a%20Zabdi." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="{fechas}">{"Solicitar cotización" if active == "/cabana/eventos/" else "Ver disponibilidad"}</a></div>
   </div>
   <dialog class="cabin-lightbox" data-lightbox aria-label="Visor de fotografías"><button type="button" class="cabin-lightbox-close" data-lightbox-close aria-label="Cerrar fotografía">{icon('close')}</button><button type="button" class="cabin-lightbox-prev" data-lightbox-prev aria-label="Fotografía anterior">{icon('chevron-left')}</button><figure><img data-lightbox-image alt=""></figure><button type="button" class="cabin-lightbox-next" data-lightbox-next aria-label="Fotografía siguiente">{icon('chevron-right')}</button></dialog>
 </body>

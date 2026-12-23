@@ -110,7 +110,7 @@
     const movil = matchMedia("(max-width: 700px)").matches && slot.hasAttribute("data-photo-slot-movil");
     const file = slot.getAttribute(movil ? "data-photo-slot-movil" : "data-photo-slot");
     const version = slot.getAttribute(movil ? "data-photo-version-movil" : "data-photo-version");
-    const label = slot.getAttribute("data-photo-label") || "Fotografía de Cabaña Zabdi";
+    const label = slot.getAttribute("data-photo-label") || "Fotografía de Cabaña ZABDI";
     const image = new Image();
     image.alt = label;
     image.decoding = "async";
@@ -403,21 +403,21 @@
       if (mode === "stay") {
         if (!checkIn || checkOut || iso <= checkIn) {
           if (isBusy(iso) || isPast(iso)) {
-            help.textContent = "Ese día está ocupado. Elige otro para llegar.";
+            help.textContent = "Ese día está ocupado. Selecciona otra fecha de llegada.";
             return;
           }
           checkIn = iso;
           checkOut = null;
           hoverDate = null;
-          help.textContent = "Ahora toca el día que se van.";
+          help.textContent = "Ahora selecciona la fecha de salida.";
         } else {
           if (rangeHasBusyNight(checkIn, iso)) {
-            help.textContent = "En esas fechas hay una noche ocupada. Elige una salida antes de ese día o cambia la llegada.";
+            help.textContent = "En esas fechas hay una noche ocupada. Selecciona una salida anterior o cambia la llegada.";
             return;
           }
           checkOut = iso;
           hoverDate = null;
-          help.textContent = "Listo. Revisa el total y envía la solicitud. Si quieres cambiar, toca otro día de llegada.";
+          help.textContent = "Revisa el total y envía tu consulta. Para cambiar las fechas, selecciona otro día de llegada.";
         }
       } else {
         if (isBusy(iso) || isPast(iso)) return;
@@ -479,14 +479,14 @@
           ? `<strong>${formatDate(iso, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "").replace(" de ", " ")}</strong>`
           : '<strong class="is-pending">Por elegir</strong>';
         summary.innerHTML = `<div class="cabin-booking-pair"><div><span>Llegada</span>${day(checkIn)}</div><div><span>Salida</span>${day(checkOut)}</div></div>`;
-        label.textContent = !checkIn ? "Elige la llegada" : !checkOut ? "Elige la salida" : "Solicitar por WhatsApp";
+        label.textContent = !checkIn ? "Elige la llegada" : !checkOut ? "Elige la salida" : "Consultar por WhatsApp";
         if (!checkIn || !checkOut) return;
         const nights = stayNightList();
         const total = nights.reduce((sum, night) => sum + night.amount, 0);
         const groups = new Map();
         nights.forEach((night) => groups.set(night.amount, (groups.get(night.amount) || 0) + 1));
         const detail = [...groups].map(([amount, n]) => `${n} ${n === 1 ? "noche" : "noches"} a ${currency(amount)}`).join("<br>");
-        summary.innerHTML += `<span>Total para todo el grupo</span><strong class="is-total">${currency(total)}</strong><small>${detail}</small><small>Reservas con ${currency(total * CONFIG.rates.advanceRate)}. Además dejas un depósito de ${currency(CONFIG.rates.deposit)}, que te devolvemos.</small>`;
+        summary.innerHTML += `<span>Total para todo el grupo</span><strong class="is-total">${currency(total)}</strong><small>${detail}</small><small>Anticipo para reservar: ${currency(total * CONFIG.rates.advanceRate)}. Depósito de garantía: ${currency(CONFIG.rates.deposit)}, se devuelve después de la salida.</small>`;
         requestLink.href = whatsappURL(buildRequestMessage());
         requestLink.classList.remove("is-disabled");
         requestLink.setAttribute("aria-disabled", "false");
@@ -498,10 +498,10 @@
           : "<span>Fecha</span><strong class=\"is-pending\">Elígela en el calendario</strong>";
         if (mode === "daypass" && selectedDate) {
           summary.innerHTML += amount
-            ? `<span>Valor para todo el grupo</span><strong class="is-total">${currency(amount)}</strong><small>De 8:00 a. m. a 5:00 p. m. Se reserva con el 50 %.</small>`
-            : "<small>Para grupos de más de 50 personas te enviamos una cotización.</small>";
+            ? `<span>Tarifa para todo el grupo</span><strong class="is-total">${currency(amount)}</strong><small>De 8:00 a. m. a 5:00 p. m. Se reserva con el 50 % de anticipo.</small>`
+            : "<small>Para grupos de más de 50 personas preparamos una cotización.</small>";
         }
-        if (label) label.textContent = !selectedDate ? "Elige una fecha" : quote ? "Pedir cotización por WhatsApp" : "Solicitar por WhatsApp";
+        if (label) label.textContent = !selectedDate ? "Elige una fecha" : quote ? "Solicitar cotización" : "Consultar por WhatsApp";
         if (!selectedDate) return;
         requestLink.href = whatsappURL(buildRequestMessage());
         requestLink.classList.remove("is-disabled");
@@ -515,8 +515,8 @@
       // No hay nada que consultar antes del mes actual.
       if (prev) prev.disabled = monthCursor <= currentMonth;
       if (clearButton) clearButton.disabled = !(checkIn || checkOut || selectedDate);
-      if (mode === "stay" && !checkIn) help.textContent = "Toca el día que llegan y después el día que se van.";
-      if (mode !== "stay" && !selectedDate) help.textContent = mode === "daypass" ? "Toca el día de tu visita. Los días tachados están ocupados." : "Toca el día de tu evento. Los días tachados están ocupados.";
+      if (mode === "stay" && !checkIn) help.textContent = "Selecciona la fecha de llegada y después la de salida.";
+      if (mode !== "stay" && !selectedDate) help.textContent = mode === "daypass" ? "Selecciona el día de tu visita. Los días tachados están ocupados." : "Selecciona la fecha de tu evento. Los días tachados están ocupados.";
     }
 
     prev?.addEventListener("click", () => {

@@ -72,7 +72,7 @@ Pasadía bloquea el alojamiento de ese mismo día. La interpretación de eventos
 
 ## Tour 360
 
-URL de cabaña: `https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C`. Son dos escenas: Exterior/Entrada y Cocina_01. No anunciar un tour por pisos, habitación o mirador. El iframe usa proporción horizontal en escritorio y vertical en móvil; el menú lateral del proyecto Pano.cool debe limpiarse de datos de muestra antes de publicar.
+URL de cabaña: `https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C`. Muestra toda la propiedad, según confirmó el cliente el 2026-12-23; el visor abre en la entrada. El iframe usa proporción horizontal en escritorio y vertical en móvil; el menú lateral del proyecto Pano.cool debe limpiarse de datos de muestra antes de publicar.
 
 ## Diseño y experiencia
 
@@ -83,7 +83,7 @@ URL de cabaña: `https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C`. Son dos escena
 - Titulares serif display y UI sans; sin Google Fonts/CDN.
 - Paneles expansibles de modalidades en escritorio; carruseles táctiles con scroll-snap en móvil.
 - Galería en tres columnas de máximo 5 fotos cada una, con formatos mezclados (4:3, 3:4 y cuadrado); para que terminen a la misma altura, cada columna lleva la misma cantidad de cada formato, sin filtros ni nombres a la vista (pedido del cliente, 22 de diciembre de 2026); visor accesible, foco visible, `Escape`, teclado y movimiento reducido. La lista está en `GALERIA`, en `cabana_builder.py`.
-- Fondos pedidos por el cliente: hoja de palmera con velo negro en la franja del recorrido 360 y video de las tres palmeras en el cierre de la portada.
+- Fondos pedidos por el cliente: hoja de palmera con velo blanco translúcido en la franja del recorrido 360 y video de las tres palmeras en el cierre de la portada.
 - Hero y foto mirador pueden usar desplazamiento sutil en escritorio; sin parallax en móvil ni con `prefers-reduced-motion`.
 - No gradients decorativos, sombras exageradas, chips excesivos ni iconos por decoración.
 - Tamaño cómodo, controles de al menos 44 px y párrafos funcionales legibles.
