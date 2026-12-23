@@ -1,29 +1,38 @@
-# Inventario de fotografías de Cabaña ZABDI
+# Fotografías de Cabaña ZABDI
 
-El código reserva estos espacios para las fotografías originales seleccionadas de la carpeta de trabajo `cabana-santa-veronica/fotos-web/`. El ZIP base del Hotel ZABDI no incluía esas fotografías, por lo que no se incorporaron imágenes genéricas ni renders que puedan confundirse con la propiedad.
+Fotografías reales de la propiedad, preparadas para la web a partir de los originales de `material visual/fotos/` (carpeta de trabajo: no se publica). Cada archivo está recortado a la medida de su espacio, en WebP ligero y sin los datos de la cámara (ubicación, fecha, equipo).
 
-Copiar los archivos originales autorizados aquí con estos nombres (WebP recomendado, encuadre de alta calidad y ancho suficiente para escritorio):
+Los que terminan en `-movil` son recortes verticales para celular; la página los usa sola en pantallas de hasta 700 px.
 
-- `hero-principal.webp` — hero horizontal: piscina y fachada/exterior.
-- `fachada-piscina.webp` — vista exterior/piscina de presentación.
-- `panel-alojamiento.webp` — habitación o espacio de descanso.
-- `panel-pasadia.webp` — piscina y zonas exteriores.
-- `panel-eventos.webp` — salón/área de eventos.
-- `mirador-panoramica.webp` — mirador o perspectiva panorámica real.
-- `galeria-piscina.webp` — piscina.
-- `galeria-habitaciones.webp` — habitaciones (no afirmar servicios que no estén confirmados).
-- `galeria-terraza-jardin.webp` — terraza, jardín o hamacas.
-- `galeria-salon-eventos.webp` — salón de eventos.
-- `galeria-sala-comedor.webp` — sala y comedor.
-- `galeria-cocina.webp` — cocina.
-- `pasadia-piscina.webp` — piscina para la página de pasadía.
-- `pasadia-zona-hamacas.webp` — jardín y hamacas.
-- `eventos-zona-social.webp` — área social/salón.
-- `eventos-jardin.webp` — jardín/exterior.
-- `hero-pasadia.webp` — portada horizontal de pasadía.
-- `hero-eventos.webp` — portada horizontal de eventos.
-- `hero-recorrido.webp` — portada secundaria del recorrido 360.
-- `hero-ubicacion.webp` — portada secundaria de ubicación.
-- `ubicacion-cabana.webp` — fotografía del entorno de la cabaña.
+| Espacio | Archivo | Foto original |
+|---|---|---|
+| Portada (héroe) | `hero-principal.webp` · `hero-principal-movil.webp` | IMG_9372 |
+| Presentación: fachada y piscina | `fachada-piscina.webp` | IMG_9373 |
+| Panel Alojamiento | `panel-alojamiento.webp` | IMG_E5951 |
+| Panel Pasadía | `panel-pasadia.webp` | IMG_5923 |
+| Panel Eventos | `panel-eventos.webp` | IMG_5932 |
+| Mirador | `mirador-panoramica.webp` · `mirador-panoramica-movil.webp` | IMG_9336 · IMG_5946 |
+| Galería (tres columnas) | `galeria-01.webp` a `galeria-18.webp` (la 05, la 09 y la 18 no se muestran: el cliente pidió 5 fotos por columna) | En orden: IMG_9372, E5951, 5937, 5932, 5959, 5943 · 5923, 5926, 9336, 5939, 5924, 9405 · E9334, 9404, 5956, 5927, 5945, 9374 |
+| Ubicación: entorno | `ubicacion-entorno.webp` | IMG_5943 |
+| Pasadía (héroe) | `hero-pasadia.webp` · `hero-pasadia-movil.webp` | IMG_9374 |
+| Pasadía: piscina | `pasadia-piscina.webp` | IMG_9371 |
+| Pasadía: jardín y hamacas | `pasadia-zona-hamacas.webp` | IMG_E9334 |
+| Eventos (héroe) | `hero-eventos.webp` · `hero-eventos-movil.webp` | IMG_5932 |
+| Eventos: salón | `eventos-salon.webp` | IMG_9404 |
+| Eventos: zona social | `eventos-zona-social.webp` | IMG_5935 |
+| Eventos: jardín | `eventos-jardin.webp` | IMG_5927 |
+| Recorrido 360 (héroe) | `hero-recorrido.webp` · `hero-recorrido-movil.webp` | IMG_E9334 · IMG_5940 |
+| Cómo llegar (héroe) | `hero-ubicacion.webp` · `hero-ubicacion-movil.webp` | IMG_5942 |
+| Cómo llegar: la cabaña | `ubicacion-cabana.webp` | IMG_5924 |
 
-No es obligatorio tener una foto distinta para cada slot: se puede reutilizar el archivo apropiado. No inventar foto de habitación matrimonial ni baño privado; el material anterior los marcó como ausentes. El SVG `fibra-palmera.svg` es un patrón original decorativo, no una fotografía.
+Notas de la selección:
+
+- `IMG_9339` es un selfie: no se usa.
+- Las fotos de habitaciones y del salón que muestran aire acondicionado o la puerta de un baño quedaron fuera, porque esos servicios todavía no están confirmados.
+- Las tomas aéreas están recortadas para no mostrar la placa de un carro.
+
+Para cambiar una foto: reemplaza el archivo con el mismo nombre y la misma proporción de ancho y alto, y vuelve a generar las páginas. Cada foto lleva su versión en las páginas, así que los navegadores pedirán la nueva aunque tengan la anterior guardada.
+
+`fibra-palmera.svg` es un patrón decorativo original, no una fotografía.
+
+Las fotos de la galería se guardan completas (lado largo de 1500 px) para verlas enteras en el visor; el formato de cada una en la página (4:3, 3:4 o cuadrado) y su punto de enfoque están en la lista `GALERIA` de `cabana_builder.py`. A la toma aérea (IMG_5943) se le recortó la parte de arriba para no mostrar la placa de un carro.

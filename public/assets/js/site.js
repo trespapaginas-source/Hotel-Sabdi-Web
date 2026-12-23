@@ -28,7 +28,7 @@
       document.body.appendChild(root);
       root.addEventListener('click', e => { if (e.target === root || e.target.closest('.modal-close')) closeModal(); });
     }
-    $('.modal-content', root).innerHTML = `<p class="eyebrow">Hotel Zabdi · Coveñas</p><h2 id="modalTitle">${title}</h2><p>${body}</p>${actionHref ? `<a class="modal-action" href="${actionHref}" target="_blank" rel="noopener">${actionLabel} ${ICONO_FLECHA}</a>` : `<button class="modal-action" type="button" data-close>${actionLabel}</button>`}`;
+    $('.modal-content', root).innerHTML = `<h2 id="modalTitle">${title}</h2><p>${body}</p>${actionHref ? `<a class="modal-action" href="${actionHref}" target="_blank" rel="noopener">${actionLabel} ${ICONO_FLECHA}</a>` : `<button class="modal-action" type="button" data-close>${actionLabel}</button>`}`;
     $('[data-close]', root)?.addEventListener('click', closeModal);
     root.classList.add('open'); document.body.classList.add('modal-open'); $('.modal-close', root)?.focus();
   }
@@ -40,7 +40,7 @@
     if (number.length >= 11 && !number.includes('XXXXXXXX')) {
       window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     } else {
-      modal('Contacto del hotel', 'El botón de contacto está preparado. Falta reemplazar el número provisional en <strong>assets/js/site-config.js</strong> antes de activar WhatsApp. La reserva de habitaciones sí está disponible mediante Lobby PMS.');
+      modal('Contacto del hotel', 'El contacto por WhatsApp no está disponible en este momento. Puedes reservar tu habitación en línea.');
     }
   }
   window.ZabdiContact = contact;

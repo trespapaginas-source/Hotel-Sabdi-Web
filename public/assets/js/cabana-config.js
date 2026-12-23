@@ -5,10 +5,8 @@ window.ZABDI_CABANA_CONFIG = Object.freeze({
   email: "cabanazabdi@gmail.com",
   tour360: "https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C",
   availability: {
-    /* Cambiar a "api" únicamente después de configurar CABANA_ICS_URL en Cloudflare Pages. */
-    mode: "demo",
-    endpoint: "/api/cabana/availability",
-    demoNotice: "Vista de demostración: las fechas de ejemplo no representan disponibilidad real. Confirma la fecha por WhatsApp antes de realizar un pago."
+    /* Lee el Google Calendar de la cabaña; necesita la variable CABANA_ICS_URL en Cloudflare Pages. */
+    endpoint: "/api/cabana/availability"
   },
   rates: {
     /* Los meses se utilizan internamente. Los nombres de temporada no se muestran al público. */

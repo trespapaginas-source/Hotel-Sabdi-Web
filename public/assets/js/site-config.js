@@ -3,10 +3,10 @@ window.ZABDI = {
   domain: 'https://hotelzabdi.com',
   hotelName: 'Hotel Zabdi',
   slogan: 'SIENTE · VIVE · GOZA',
-  whatsapp: '57XXXXXXXXXX', // PENDIENTE: indicativo 57 + número real, solo dígitos.
-  phone: 'PENDIENTE',
+  whatsapp: '573014267885', // Indicativo 57 + número, solo dígitos.
+  phone: '+57 301 426 7885',
   email: 'PENDIENTE',
-  address: 'Calle 10 #9-215, Coveñas, Sucre, Colombia',
+  address: 'Calle 10 #9-227, Coveñas, Santiago de Tolú, Sucre, Colombia',
   licence: '135515',
   generalBooking: 'https://engine.lobbypms.com/hotel-zabdi',
   rooms: {

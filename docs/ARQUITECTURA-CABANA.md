@@ -17,8 +17,9 @@ La cabaña es una unidad comercial independiente de Hotel ZABDI. Comparte el dom
 ## Contenido confirmado
 
 - Nombre comercial: Cabaña Zabdi.
-- Dirección pública: Carrera 24 #8-26, Salinas del Rey, Atlántico, Colombia. El municipio se omite hasta validarlo.
+- Dirección pública: Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia. Municipio confirmado por el cliente el 22 de diciembre de 2026.
 - Distancia: aproximadamente 500 m de la playa.
+- La portada incluye la sección «Qué hay cerca», antes de la ubicación: cinco destinos en zigzag (en celular una columna y en tablet dos, con la foto al lado del texto, alternando; la galería mantiene tres columnas en celular) sobre una textura de curvas de nivel. Los datos viven en `destinos.py`; las distancias y tiempos se entregaron con el encargo el 22 de diciembre de 2026.
 - Tres pisos y seis habitaciones.
 - Máximo comercial: 24 personas alojadas. No elevarlo por la capacidad teórica de cada habitación.
 - Eventos: hasta 80 asistentes. Esto no amplía la capacidad de alojamiento.
@@ -63,7 +64,7 @@ Grupos de pasadía superiores a 50 se cotizan directamente; no inventar tarifa. 
 
 Google Calendar de la propietaria es la fuente de disponibilidad. La web solo consulta y muestra fechas libres/ocupadas. No crea, modifica ni bloquea eventos. Las solicitudes se preparan para WhatsApp y deben indicar que la administración verificará y confirmará la reserva.
 
-El modo `demo` del calendario incluye fechas de ejemplo y un aviso inequívoco. Nunca describirlas como disponibilidad real. El modo `api` solo se activa después de configurar la variable secreta `CABANA_ICS_URL` en Cloudflare Pages y probar el feed real.
+Los calendarios consultan siempre la Function; ya no hay modo de demostración. Solo en `localhost`, donde la Function no corre, se muestran días de ejemplo. Sin la variable `CABANA_ICS_URL` en Cloudflare Pages, o si Google falla, el calendario publicado queda deshabilitado con un aviso: nunca muestra fechas falsas.
 
 La función devuelve solo `occupiedDates`, sin `SUMMARY`, `DESCRIPTION`, teléfonos o nombres. No soporta todavía RRULE/RDATE/EXDATE; en presencia de recurrencias debe fallar de forma segura y no presentar fechas como libres.
 
@@ -76,11 +77,13 @@ URL de cabaña: `https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C`. Son dos escena
 ## Diseño y experiencia
 
 - Editorial, cálido, minimalista y natural; no convertirlo en una plantilla genérica de resort.
+- En hotel y cabaña (pedido del cliente, 22 de diciembre de 2026): cada sección lleva solo el titular y su texto. Sin antetítulos pequeños, sin numeración decorativa (01, 02…) y sin rótulos o etiquetas encima de las fotos.
 - Base cálida y blanca, tinta/café, bronce puntual, verde botánico `#52644C` y salvia `#EEF1EA` muy moderados.
 - Header translúcido cálido y discreto; no glassmorphism azul ni neón.
 - Titulares serif display y UI sans; sin Google Fonts/CDN.
 - Paneles expansibles de modalidades en escritorio; carruseles táctiles con scroll-snap en móvil.
-- Galería con filtros, visor accesible, foco visible, `Escape`, teclado y movimiento reducido.
+- Galería en tres columnas de máximo 5 fotos cada una, con formatos mezclados (4:3, 3:4 y cuadrado); para que terminen a la misma altura, cada columna lleva la misma cantidad de cada formato, sin filtros ni nombres a la vista (pedido del cliente, 22 de diciembre de 2026); visor accesible, foco visible, `Escape`, teclado y movimiento reducido. La lista está en `GALERIA`, en `cabana_builder.py`.
+- Fondos pedidos por el cliente: hoja de palmera con velo negro en la franja del recorrido 360 y video de las tres palmeras en el cierre de la portada.
 - Hero y foto mirador pueden usar desplazamiento sutil en escritorio; sin parallax en móvil ni con `prefers-reduced-motion`.
 - No gradients decorativos, sombras exageradas, chips excesivos ni iconos por decoración.
 - Tamaño cómodo, controles de al menos 44 px y párrafos funcionales legibles.

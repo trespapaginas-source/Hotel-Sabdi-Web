@@ -13,7 +13,8 @@ Proyecto frontend estático para **Hotel Zabdi, Coveñas, Sucre, Colombia**. Dom
 - Cómo reservar: flujo de cuatro pasos y preguntas frecuentes.
 - Política de privacidad: borrador estructural `noindex`, pendiente de revisión legal.
 - 404, sitemap, robots, encabezados de caché y favicon. Estilos, scripts, logos y fotos se enlazan con `?v=` según su contenido: como `/assets` se guarda un año en el navegador, al cambiar un archivo cambia su dirección y todos reciben la versión nueva.
-- Cabaña ZABDI (Salinas del Rey, Atlántico): cinco páginas bajo `/cabana/` — alojamiento, pasadía, eventos, recorrido 360 y cómo llegar. Calendario de consulta en modo demostración y solicitud por WhatsApp. Temporalmente en `noindex,follow`; ver `docs/ARQUITECTURA-CABANA.md` y `docs/CABANA-ANTES-DE-PUBLICAR.md`.
+- Enlaces para Instagram (`/enlaces/`, `noindex`): página de una sola pantalla para celular, con video de fondo. La genera `enlaces_builder.py`, donde también se ponen las direcciones de Instagram y TikTok. «Ver disponibilidad» abre ahí mismo tres pasos (fechas, servicio y personas, nombre) y termina en un mensaje de WhatsApp a la cabaña, sin guardar datos. Consulta `/api/cabana/availability`: si el calendario no responde lo dice en pantalla, y solo en `localhost` muestra días de ejemplo.
+- Cabaña ZABDI (Salinas del Rey, Atlántico): cinco páginas bajo `/cabana/` — alojamiento, pasadía, eventos, recorrido 360 y cómo llegar. Calendario de consulta conectado a Google Calendar y solicitud por WhatsApp. Temporalmente en `noindex,follow`; ver `docs/ARQUITECTURA-CABANA.md` y `docs/CABANA-ANTES-DE-PUBLICAR.md`.
 
 ## Cómo previsualizar
 
@@ -48,7 +49,7 @@ Abre `http://localhost:8081`, haz clic en cualquier foto del inicio, elige una d
 
 `build.py` vuelve a generar las páginas estáticas del hotel y, al final, llama a `cabana_builder.py` para generar las cinco páginas de la cabaña. Ejecuta `python3 build.py` desde la carpeta raíz del proyecto si modificas la estructura en cualquiera de los dos archivos.
 
-`functions/` contiene la Function de Cloudflare Pages que expone la disponibilidad de la cabaña (`/api/cabana/availability`) leyendo un calendario privado mediante la variable de entorno `CABANA_ICS_URL`. Mientras `cabana-config.js` mantenga `mode: "demo"`, el calendario muestra fechas de ejemplo con un aviso visible y no consulta la API real.
+`functions/` contiene la Function de Cloudflare Pages que expone la disponibilidad de la cabaña (`/api/cabana/availability`) leyendo un calendario privado mediante la variable de entorno `CABANA_ICS_URL`. La usan los calendarios de `/cabana/`, `/cabana/pasadia/`, `/cabana/eventos/` y `/enlaces/`. Sin esa variable, los de `/cabana/` se ven deshabilitados con un aviso. En `localhost` la Function no corre y se muestran días de ejemplo; en la página publicada, nunca.
 
 ## Configuración central
 
@@ -64,7 +65,7 @@ Edita `public/assets/js/site-config.js`:
 El widget de Lobby solo se pinta en los dominios permitidos en su panel (hoy `hotelzabdi.com`). Para verlo en local, agrega `localhost` a esa lista.
 
 
-El número de WhatsApp está como `57XXXXXXXXXX`. El botón de contacto abre un aviso mientras el número no tenga un valor real, para evitar enviar a un número ajeno.
+El WhatsApp del hotel es +57 301 426 7885. Si cambia, actualízalo en `site-config.js` y en el pie y los datos estructurados de `build.py`.
 
 ## Importante: imágenes de referencia
 

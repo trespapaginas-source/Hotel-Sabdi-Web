@@ -56,11 +56,12 @@ for phrase in ['Hasta 80', '80', 'data-event-kind', 'Cotización directa']:
     if phrase.lower() not in cabana_eventos.lower(): errors.append(f'Cabaña event flow missing required content: {phrase}')
 for phrase in ['1000000', '1200000', '1500000', '2500000', '250000', '300000', '900000', '1800000']:
     if phrase not in cabana_config: errors.append(f'Missing rate value in central config: {phrase}')
-if 'mode: "demo"' not in cabana_config: errors.append('Cabaña calendar must remain in demo mode until the real ICS is configured')
-if 'CONFIG.availability.mode === "demo"' not in cabana_js: errors.append('Cabaña demo availability handling missing')
+if 'endpoint: "/api/cabana/availability"' not in cabana_config: errors.append('Cabaña calendar must read the availability Function')
+if 'if (isLocalPreview) return exampleDates();' not in cabana_js: errors.append('Example dates must be limited to localhost')
+if any('calendar.google.com/calendar/ical' in p.read_text(encoding='utf-8') for p in PUBLIC.rglob('*') if p.suffix in {'.html', '.js'}): errors.append('The calendar feed URL must stay in CABANA_ICS_URL, not in public files')
 if "{icon('" in cabana_home: errors.append('Unresolved icon template found in generated Cabaña HTML')
 if 'noindex,follow' not in cabana_home: errors.append('Cabaña pages must remain noindex until validations are complete')
 
 if errors:
     print('\n'.join(errors)); sys.exit(1)
-print(f'OK · {len(html_files)} HTML pages · local paths valid · one H1 per page · hotel Lobby links intact · 5 cabin routes · core rates and demo safeguards verified')
+print(f'OK · {len(html_files)} HTML pages · local paths valid · one H1 per page · hotel Lobby links intact · 5 cabin routes · core rates and calendar safeguards verified')

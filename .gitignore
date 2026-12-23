@@ -9,3 +9,7 @@ material visual*/
 .zcode/
 .v2c/
 .video_agent/
+# Videos de cámara sin optimizar: solo para revisar en local (optimizar antes de publicar)
+public/assets/video/*-original.mp4
+# Fotos sin licencia libre: solo para revisar en local, hasta tener permiso del autor
+public/assets/images/cabana/*-provisional.webp

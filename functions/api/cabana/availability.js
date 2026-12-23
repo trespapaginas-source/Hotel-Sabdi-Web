@@ -152,10 +152,13 @@ export async function onRequestGet({ request, env }) {
   }
 
   try {
-    const response = await fetch(feedUrl.toString(), {
+    const readFeed = () => fetch(feedUrl.toString(), {
       headers: { accept: "text/calendar,text/plain;q=0.9,*/*;q=0.1" },
       cf: { cacheTtl: 60, cacheEverything: false },
     });
+    // Un segundo intento: una falla momentánea no debe dejar el calendario deshabilitado.
+    let response = await readFeed().catch(() => null);
+    if (!response || response.status >= 500) response = await readFeed();
     if (!response.ok) return json({ configured: false, error: "calendar-source-unavailable" }, 502);
     const ics = await response.text();
     if (!ics.includes("BEGIN:VCALENDAR") || ics.length > 5_000_000) {

@@ -6,7 +6,7 @@ Documento de control editorial del sitio. Fuente base: bitácora de proyecto del
 
 - Nombre comercial: Hotel Zabdi (ZABDI Coveñas).
 - Dominio de trabajo: `https://hotelzabdi.com`.
-- Dirección registrada: Calle 10 #9-215, Coveñas, Sucre, Colombia.
+- Dirección registrada: Calle 10 #9-227, Coveñas, Santiago de Tolú, Sucre, Colombia (confirmada por el responsable del proyecto el 22 de diciembre de 2026; coincide con la ficha de Google Maps).
 - Licencia turística registrada: 135515 (verificar vigencia y exactitud antes de publicar).
 - Eslogan: “Siente · Vive · Goza”.
 - Logo oficial: archivo blanco sobre fondo transparente, ya colocado en el encabezado y el pie (versiones web en `public/assets/logo/`).
@@ -71,7 +71,7 @@ Se seleccionan por repetición en catálogos públicos de operadores locales, no
 
 ## Datos que no se han inventado
 
-- WhatsApp y teléfono del hotel: pendientes; `site-config.js` conserva `57XXXXXXXXXX` como placeholder no funcional.
+- WhatsApp y teléfono del hotel: +57 301 426 7885, entregado por el responsable del proyecto el 22 de diciembre de 2026. Está en `site-config.js` (botón «Consultar»), en el pie y en los datos estructurados de `build.py`.
 - Email y redes: pendientes.
 - Políticas exactas de check-in, check-out, cancelación, pago, niños, mascotas y demás condiciones: pendientes de validación.
 - Reseñas/testimonios: no incluidos porque no se ha proporcionado texto autorizado.

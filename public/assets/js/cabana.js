@@ -28,7 +28,7 @@
   }).format(value);
   const compactPrice = (value, mode) => {
     if (mode === "daypass") return `$${Math.round(value / 1000)}k`;
-    return `$${(value / 1000000).toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M`;
+    return `$${(value / 1000000).toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   };
   const seasonFor = (iso) => CONFIG.rates.lowMonths.includes(fromISO(iso).getMonth() + 1) ? "low" : "high";
   const stayRate = (iso, guests) => {
@@ -111,61 +111,74 @@
     });
   });
 
-  /* Sustitución de fotografía por archivo local; si no está, el patrón editorial evita un icono roto. */
+  /* Video de fondo: se pide al acercarse, se pausa al salir de pantalla y con movimiento reducido queda la imagen fija. */
+  $$('[data-video-bg]').forEach((video) => {
+    const sufijo = matchMedia("(max-width: 700px)").matches ? "Movil" : "";
+    video.muted = true;
+    video.poster = video.dataset[`poster${sufijo}`];
+    if (reducedMotion || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) { video.pause(); return; }
+        if (!video.src) video.src = video.dataset[`src${sufijo}`];
+        video.play().catch(() => {});
+      });
+    }, { rootMargin: "250px 0px" }).observe(video);
+  });
+
+  /* Sustitución de fotografía por archivo local; si no está, el patrón editorial evita un icono roto.
+     En celular se usa el recorte vertical cuando existe (data-photo-slot-movil). La versión del archivo
+     (data-photo-version) obliga al navegador a volver a pedir la foto si se reemplaza. */
   $$('[data-photo-slot]').forEach((slot) => {
-    const file = slot.getAttribute("data-photo-slot");
+    const movil = matchMedia("(max-width: 700px)").matches && slot.hasAttribute("data-photo-slot-movil");
+    const file = slot.getAttribute(movil ? "data-photo-slot-movil" : "data-photo-slot");
+    const version = slot.getAttribute(movil ? "data-photo-version-movil" : "data-photo-version");
     const label = slot.getAttribute("data-photo-label") || "Fotografía de Cabaña Zabdi";
     const image = new Image();
     image.alt = label;
     image.decoding = "async";
     image.loading = slot.classList.contains("cabin-hero-media") ? "eager" : "lazy";
-    image.src = `/assets/images/cabana/${file}`;
+    image.src = `/assets/images/cabana/${file}${version ? `?v=${version}` : ""}`;
+    /* La foto va al espacio desde el principio (oculta tras el patrón) para que el navegador la cargue solo cuando se acerque;
+       un <img> perezoso fuera del documento nunca llega a pedirse. */
+    slot.prepend(image);
     image.addEventListener("load", () => {
       slot.classList.add("has-photo");
       slot.querySelector(".photo-placeholder")?.remove();
-      slot.prepend(image);
     }, { once: true });
     image.addEventListener("error", () => {
+      image.remove();
       slot.classList.remove("has-photo");
       if (slot.matches("[data-gallery-item]")) slot.disabled = true;
     }, { once: true });
   });
 
-  /* Filtros y visor accesible de galería. Las imágenes ausentes no se pueden abrir. */
+  /* Visor accesible de galería. Las imágenes ausentes no se pueden abrir. */
   const galleryItems = $$('[data-gallery-item]');
-  $$('[data-gallery-filter]').forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.galleryFilter;
-      $$('[data-gallery-filter]').forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      galleryItems.forEach((item) => { item.hidden = filter !== "all" && item.dataset.category !== filter; });
-    });
-  });
   const lightbox = $("[data-lightbox]");
   const lightboxImage = $("[data-lightbox-image]");
-  const lightboxCaption = $("[data-lightbox-caption]");
   let lightboxIndex = 0;
   let lastGalleryTrigger = null;
   const openLightbox = (index, trigger) => {
-    const available = galleryItems.filter((item) => !item.hidden && item.querySelector("img"));
+    const available = galleryItems.filter((item) => item.querySelector("img"));
     const target = available[index];
     if (!target || !lightbox || !lightboxImage) return;
     lightboxIndex = index;
     lastGalleryTrigger = trigger;
     lightboxImage.src = target.querySelector("img").src;
     lightboxImage.alt = target.querySelector("img").alt;
-    lightboxCaption.textContent = target.querySelector(".gallery-item-caption strong")?.textContent || "Cabaña Zabdi";
     if (typeof lightbox.showModal === "function") lightbox.showModal();
     else lightbox.setAttribute("open", "");
     $("[data-lightbox-close]", lightbox)?.focus();
   };
   const moveLightbox = (direction) => {
-    const available = galleryItems.filter((item) => !item.hidden && item.querySelector("img"));
+    const available = galleryItems.filter((item) => item.querySelector("img"));
     if (!available.length) return;
     const next = (lightboxIndex + direction + available.length) % available.length;
     openLightbox(next, lastGalleryTrigger);
   };
   galleryItems.forEach((item) => item.addEventListener("click", () => openLightbox(
-    galleryItems.filter((node) => !node.hidden && node.querySelector("img")).indexOf(item), item
+    galleryItems.filter((node) => node.querySelector("img")).indexOf(item), item
   )));
   $("[data-lightbox-close]")?.addEventListener("click", () => lightbox?.close());
   $("[data-lightbox-prev]")?.addEventListener("click", () => moveLightbox(-1));
@@ -195,14 +208,12 @@
     }
   }
 
-  /* Calendarios de solicitud. En modo demo las fechas son ilustrativas, no disponibilidad real. */
+  /* Calendarios de solicitud. Los días ocupados salen de la Function de disponibilidad.
+     En localhost esa Function no corre: solo ahí se muestran días de ejemplo, nunca en la página publicada. */
   const monthFormatter = new Intl.DateTimeFormat("es-CO", { month: "long", year: "numeric" });
   const weekdayNames = ["D", "L", "M", "X", "J", "V", "S"];
-  const demoBlockedDates = (() => {
-    const base = new Date();
-    const values = [5, 6, 12, 13, 20].map((n) => toISO(addDays(base, n)));
-    return new Set(values);
-  })();
+  const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const exampleDates = () => [5, 6, 12, 13, 20].map((n) => toISO(addDays(new Date(), n)));
 
   const widgets = $$('[data-booking-widget]');
   widgets.forEach((widget) => initBookingWidget(widget));
@@ -229,7 +240,7 @@
     let selectedDate = null;
     let hoverDate = null;
     let busyDates = new Set();
-    let availabilityReady = CONFIG.availability.mode === "demo";
+    let availabilityReady = false;
     let availabilityFailed = false;
     let availabilityRangeEnd = null;
     let lastFocusedDate = null;
@@ -269,6 +280,7 @@
     };
     const setStatus = (message, error = false) => {
       status.textContent = message;
+      status.hidden = !message;
       status.classList.toggle("is-error", error);
     };
 
@@ -297,15 +309,19 @@
         for (let day = 1; day <= daysInMonth; day++) {
           const date = new Date(year, monthIndex, day, 12);
           const iso = toISO(date);
-          const busy = isBusy(iso);
+          const occupied = isBusy(iso);
+          // El día en que entra otro grupo sirve como salida: se sale a las 12:00 y se entra a las 2:00 p. m.
+          const checkoutOnly = occupied && mode === "stay" && Boolean(checkIn) && iso > checkIn
+            && (checkOut ? iso === checkOut : !rangeHasBusyNight(checkIn, iso));
+          const busy = occupied && !checkoutOnly;
           const past = isPast(iso);
           const selected = mode === "stay" ? iso === checkIn || iso === checkOut : iso === selectedDate;
           const inRange = mode === "stay" && checkIn && checkOut && iso > checkIn && iso < checkOut;
           const previewRange = mode === "stay" && checkIn && !checkOut && hoverDate && iso > checkIn && iso <= hoverDate;
-          const beyondHorizon = CONFIG.availability.mode === "api" && availabilityRangeEnd && iso >= availabilityRangeEnd;
+          const beyondHorizon = availabilityRangeEnd && iso >= availabilityRangeEnd;
           const disabled = past || beyondHorizon || availabilityFailed || !availabilityReady || busy;
           let amount = null;
-          if (!busy && !past && !availabilityFailed && availabilityReady) {
+          if (!occupied && !past && !availabilityFailed && availabilityReady) {
             if (mode === "stay") amount = stayRate(iso, getGuests());
             if (mode === "daypass") amount = daypassRate(iso, getGuests());
           }
@@ -314,7 +330,8 @@
           const accessibleState = past ? "fecha anterior no seleccionable"
             : beyondHorizon ? "fuera del periodo consultado"
             : busy ? "ocupado, no seleccionable"
-            : (CONFIG.availability.mode === "demo" ? "fecha ilustrativa, confirma por WhatsApp" : "sin bloqueo en la fuente consultada");
+            : checkoutOnly ? "disponible solo como día de salida"
+            : "disponible para consultar";
           cells += `<button class="${classes}" type="button" data-date="${iso}" data-busy="${busy}" ${disabled ? "disabled" : ""} aria-label="${day} de ${monthFormatter.format(month)}, ${accessibleState}${amount ? `, tarifa referencial ${currency(amount)}` : ""}" aria-pressed="${selected ? "true" : "false"}"><span class="day-number">${day}</span>${priceLabel}</button>`;
         }
         fragments.push(`<section class="cabin-month-view" aria-label="${monthFormatter.format(month)}"><div class="cabin-month-title">${monthFormatter.format(month)}</div><div class="cabin-month-grid">${cells}</div></section>`);
@@ -416,7 +433,6 @@
 
     function buildRequestMessage() {
       const count = getGuests();
-      const isDemo = CONFIG.availability.mode === "demo";
       const modeLabel = mode === "stay" ? "Alojamiento" : mode === "daypass" ? "Pasadía" : "Evento";
       const lines = [
         `Hola, quiero consultar ${modeLabel.toLowerCase()} en Cabaña ZABDI, Salinas del Rey.`,
@@ -438,7 +454,7 @@
         lines.push(`Tipo de evento: ${$("[data-event-kind]", widget)?.value || "Por definir"}.`);
         lines.push("Solicito una cotización personalizada y confirmación de condiciones.");
       }
-      lines.push(isDemo ? "Nota: el calendario está en modo demostración. Por favor confirmar disponibilidad real." : "Entiendo que esta solicitud no confirma ni bloquea la fecha.");
+      lines.push("Entiendo que esta solicitud no confirma ni bloquea la fecha.");
       return lines.join("\n");
     }
 
@@ -450,7 +466,7 @@
       if (mode === "stay") {
         summaryTitle.textContent = checkOut ? "Resumen de estadía" : checkIn ? "Completa la salida" : "Selecciona las fechas";
         if (!checkIn) {
-          summary.innerHTML = '<p class="cabin-summary-empty">Selecciona la fecha de entrada y la fecha de salida para calcular el valor por noche.</p>';
+          summary.innerHTML = '<p class="cabin-summary-empty">Aquí verás el valor de tu estadía.</p>';
           return;
         }
         const nights = stayNightList();
@@ -513,30 +529,22 @@
     guests.addEventListener("change", render);
     $("[data-event-kind]", widget)?.addEventListener("change", renderSummary);
 
-    if (CONFIG.availability.mode === "demo") {
-      busyDates = new Set(demoBlockedDates);
-      setStatus(CONFIG.availability.demoNotice, false);
+    setStatus("Consultando fechas…");
+    render();
+    fetchAvailability().catch((error) => {
+      if (isLocalPreview) return exampleDates();
+      throw error;
+    }).then((dates) => {
+      busyDates = new Set(dates);
+      availabilityRangeEnd = toISO(addMonths(new Date(now.getFullYear(), now.getMonth(), 1, 12), 14));
       availabilityReady = true;
+      setStatus("");
       render();
-    } else {
-      availabilityReady = false;
-      setStatus("Consultando el calendario privado de la cabaña…");
+    }).catch(() => {
+      availabilityFailed = true;
+      setStatus("No pudimos consultar las fechas. Escríbenos por WhatsApp para confirmarlas.", true);
       render();
-      fetchAvailability().then((dates) => {
-        busyDates = new Set(dates);
-        availabilityRangeEnd = toISO(addMonths(new Date(now.getFullYear(), now.getMonth(), 1, 12), 14));
-        availabilityReady = true;
-        availabilityFailed = false;
-        setStatus("Disponibilidad consultada desde el calendario de la administración. La solicitud aún requiere confirmación por WhatsApp.");
-        render();
-      }).catch(() => {
-        availabilityFailed = true;
-        availabilityReady = false;
-        availabilityRangeEnd = null;
-        setStatus("No fue posible verificar la disponibilidad. No selecciones ni pagues fechas hasta confirmarlas directamente con la administración.", true);
-        render();
-      });
-    }
+    });
 
     async function fetchAvailability() {
       const start = toISO(new Date(now.getFullYear(), now.getMonth(), 1, 12));
