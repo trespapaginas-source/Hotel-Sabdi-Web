@@ -96,7 +96,7 @@ def footer() -> str:
     <div><h2>Explora</h2><a href="/cabana/">Alojamiento</a><a href="/cabana/pasadia/">Pasadía</a><a href="/cabana/eventos/">Eventos</a><a href="/cabana/recorrido-360/">Recorrido 360°</a></div>
     <div><h2>Encuéntranos</h2><p>Carrera 24 #8-26<br>Salinas del Rey (Juan de Acosta), Atlántico, Colombia</p><p>A unos 500 metros de la playa.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Abrir ubicación <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer">312 378 7799</a></div>
   </div>
-  <div class="cabin-footer-bottom"><span>© ZABDI · Cabaña Salinas del Rey · <a href="/politica-de-privacidad/">Política de privacidad</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
+  <div class="cabin-footer-bottom"><span>© ZABDI · Cabaña Salinas del Rey</span><span class="cabin-footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
 </footer>'''
 
 
@@ -175,9 +175,9 @@ def galeria() -> str:
 
 def video_fondo(nombre: str) -> str:
     """Video de fondo que solo se descarga al acercarse a la sección (ver cabana.js).
-    Los archivos -original.mp4 son los de cámara, para revisar en local: hay que optimizarlos antes de publicar."""
-    web = version(f"/assets/video/{nombre}-web-original.mp4")
-    movil = version(f"/assets/video/{nombre}-movil-original.mp4")
+    Los archivos -original.mp4 son los de cámara y no se suben; los que usa la página son las versiones livianas."""
+    web = version(f"/assets/video/{nombre}-web.mp4")
+    movil = version(f"/assets/video/{nombre}-movil.mp4")
     foto = version(f"/assets/images/cabana/{nombre}-web.webp")
     foto_movil = version(f"/assets/images/cabana/{nombre}-movil.webp")
     return (f'<video class="cabin-video-bg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video-bg '
@@ -328,7 +328,7 @@ def home_page() -> str:
     <div class="cabin-facts-grid">
       <article><h3>Horarios de alojamiento</h3><p>Check-in desde las 2:00 p. m. y check-out a las 12:00 p. m. del día siguiente.</p></article>
       <article><h3>Estadía mínima</h3><p>La reserva de alojamiento contempla mínimo una noche.</p></article>
-      <article><h3>Anticipo</h3><p>Se solicita un anticipo del 50% del total para reservar. La coordinación se realiza directamente con la administración.</p></article>
+      <article><h3>Anticipo</h3><p>Se reserva con el 50% del total. Mira las <a class="cabin-inline-link" href="/politica-de-reservas/">condiciones de cambio y cancelación</a>.</p></article>
       <article><h3>Depósito de garantía</h3><p>$200.000 COP como depósito de garantía para alojamiento. Para eventos, confirma con la administración si aplica y cuáles son sus condiciones. No aplica a pasadías.</p></article>
       <article><h3>Mascotas</h3><p>La cabaña es pet friendly y no aplica cobro adicional por mascota.</p></article>
       <article><h3>Capacidad</h3><p>Hasta 24 personas alojadas. Para eventos, hasta 80 asistentes; las capacidades no se suman.</p></article>

@@ -34,7 +34,8 @@
 
 Las notas internas ya no se muestran al visitante. Falta confirmar:
 
-- Política de privacidad definitiva: razón social, NIT, responsable, finalidades y canales. La página muestra un aviso corto con el WhatsApp del hotel.
-- Carta y horarios del restaurante. Desayuno: si los $12.000 son por persona.
+- Políticas de privacidad, reservas y cookies (`politicas.py`): son un borrador redactado sin asesoría legal. Faltan razón social, NIT, RNT y correo: se escriben en `LEGAL` y aparecen solos en la página de privacidad.
+- Condiciones de la política de reservas, propuestas por Claude y aprobadas por Andrés para publicar (23 de diciembre de 2026); falta revisión legal: devolución del anticipo (15 días o más completo, 7 a 14 días la mitad o cambio de fecha, menos de 7 nada), saldo al ingresar, depósito devuelto en 3 días hábiles, y otra fecha o devolución completa por fuerza mayor.
+- Carta y horarios del restaurante. (Desayuno confirmado por Andrés: $12.000 por persona.)
 - Horarios de entrada y salida, medios de pago y política de cancelación del hotel.
 - Eventos: precios, horarios, reglas de montaje y cancelación. La página dice que la cotización incluye las condiciones de pago, depósito y cancelación.

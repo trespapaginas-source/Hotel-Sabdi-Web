@@ -8,7 +8,7 @@
 - [ ] Fotos del Sombrero Vueltiao y del volcán: su licencia (CC BY-SA) exige nombrar al autor y la web no lo muestra. Cambiarlas por fotos propias o sin esa obligación, o volver a poner el crédito.
 - [ ] Mapa embebido de la portada (Google Maps, buscado por la dirección): confirmar que el pin cae en la cabaña y mencionar el mapa en la política de privacidad.
 - [ ] Confirmar en el mapa las direcciones y distancias de los destinos (La Casa Voltiá publica «km 65» y el Sombrero Vueltiao figura en el «km 37») y que las salinas de Galerazamba se pueden visitar: el acceso ya se ha cerrado antes y el color rosado es de temporada.
-- [ ] Si el cliente aprueba el video de cierre: optimizarlo (web y celular), guardarlo sin el sufijo `-original` y actualizar `video_fondo` en `cabana_builder.py`. El original de escritorio pesa 39 MiB y Cloudflare Pages no admite archivos de más de 25 MiB; los `-original.mp4` están fuera del repositorio.
+- [x] Video de cierre optimizado: `cierre-palmeras-web.mp4` (2,4 MB) y `cierre-palmeras-movil.mp4` (1,7 MB). Los `-original.mp4` siguen fuera del repositorio.
 - [x] Incorporar el logo oficial aprobado de ZABDI en el header y footer compartidos.
 - [ ] Configurar `CABANA_ICS_URL` en Cloudflare Pages con el `.ics` de «Cabaña Zabdi - Reservas» (ya recibido y probado). Sin ella, los calendarios publicados no muestran reservas.
 - [ ] Explicar al cliente cómo anotar reservas en «Cabaña Zabdi - Reservas»: un evento de «todo el día» por reserva, desde la llegada hasta la última noche, sin incluir el día de salida (si lo incluye, ese día sale ocupado); marcado «Ocupado», no «Disponible»; en ese calendario y no en el personal; y sin eventos repetidos, porque la consulta falla completa. Alternativa con horas: si termina a las 12:00 o antes, el día de salida queda libre.
@@ -21,7 +21,7 @@
 - [ ] Revisar el visor 360 real en navegador, escritorio y móvil. Confirmar que la relación de aspecto vertical móvil es correcta.
 - [ ] Confirmar RNT propio de la cabaña, razón social, NIT y responsable de tratamiento. No utilizar el registro del hotel.
 - [x] Municipio y dirección confirmados por el cliente: Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia.
-- [ ] Aprobar política de cancelación, modificación y devolución del depósito.
+- [x] Política de cancelación, modificación y devolución del depósito aprobada por Andrés; está en `/politica-de-reservas/`.
 - [ ] Aprobar condiciones de eventos: horario, música, decoración, proveedores, depósito, anticipo, cancelaciones y capacidad de parqueo alternativa para reuniones grandes.
 - [ ] Confirmar si cocina, salón y zonas concretas están disponibles durante el pasadía.
 - [ ] Confirmar reglas sobre niños, visitas no hospedadas, piscina y demás normas internas.

@@ -263,3 +263,17 @@ body.modal-open{overflow:hidden}
 /* Velo más oscuro detrás del titular en las páginas interiores, para que se lea sobre fotos claras. */
 .site .page-hero:after{background:linear-gradient(0deg,rgba(26,20,15,.82) 0%,rgba(26,20,15,.58) 55%,rgba(26,20,15,.22) 100%)}
 .site h2{text-wrap:balance}
+
+/* Páginas legales: títulos de lectura, no de portada. */
+.site .legal-copy h2{font-size:27px;letter-spacing:-.015em;line-height:1.2;margin:34px 0 10px}
+.site .legal-copy>h2:first-child{margin-top:0}
+.site .legal-copy ul{margin:0 0 16px;padding-left:20px;max-width:760px;list-style:disc}
+.site .legal-copy li{font-size:17px;line-height:1.55;color:var(--muted);margin-bottom:8px}
+.site .legal-copy a,.site .faq details p a{text-decoration:underline;text-underline-offset:3px}
+.site .legal-copy .table-wrap{max-width:760px;margin:0 0 18px}
+.site .legal-copy .price-table td{line-height:1.45;vertical-align:top;padding-right:16px}
+.site .footer-legal{display:flex;flex-wrap:wrap;gap:0 22px}
+.site .footer-legal a{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
+.site .footer-bottom{align-items:center;flex-wrap:wrap}
+@media(max-width:560px){.site .legal-copy h2{font-size:24px;margin-top:28px}.site .footer-bottom{align-items:flex-start}}
+.site .legal-copy a[href*="wa.me"]{white-space:nowrap}

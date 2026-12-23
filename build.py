@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from html import escape
 
+import politicas
+
 ROOT = Path(__file__).parent
 PUBLIC = ROOT / 'public'
 ICONOS = PUBLIC / 'assets' / 'icons'
@@ -119,7 +121,7 @@ def header(active=''):
 
 
 def footer():
-    return f'''<footer class="footer"><div class="footer-grid"><div><img class="footer-logo" src="{version('/assets/logo/zabdi-blanco.webp')}" width="640" height="211" alt="Zabdi"><p>Hotel familiar en Coveñas, Sucre.</p></div><div><h4>Explora</h4><div class="footer-list"><a href="/habitaciones/">Habitaciones</a><a href="/hotel/">El hotel</a><a href="/restaurante/">Restaurante</a><a href="/recorrido-360/">Recorrido 360</a><a href="/ubicacion/">Ubicación y experiencias</a><a href="/como-reservar/">Cómo reservar</a><a href="/cabana/">Cabaña ZABDI · Salinas del Rey {FLECHA}</a></div></div><div><h4>Encuéntranos</h4><p>Calle 10 #9-227<br>Coveñas, Santiago de Tolú, Sucre, Colombia</p><p><a href="https://wa.me/573014267885" target="_blank" rel="noopener">+57 301 426 7885</a></p><p><a href="/politica-de-privacidad/">Política de privacidad</a></p></div></div><div class="footer-bottom"><span>© ZABDI · Hotel Coveñas</span></div></footer>
+    return f'''<footer class="footer"><div class="footer-grid"><div><img class="footer-logo" src="{version('/assets/logo/zabdi-blanco.webp')}" width="640" height="211" alt="Zabdi"><p>Hotel familiar en Coveñas, Sucre.</p></div><div><h4>Explora</h4><div class="footer-list"><a href="/habitaciones/">Habitaciones</a><a href="/hotel/">El hotel</a><a href="/restaurante/">Restaurante</a><a href="/recorrido-360/">Recorrido 360</a><a href="/ubicacion/">Ubicación y experiencias</a><a href="/como-reservar/">Cómo reservar</a><a href="/cabana/">Cabaña ZABDI · Salinas del Rey {FLECHA}</a></div></div><div><h4>Encuéntranos</h4><p>Calle 10 #9-227<br>Coveñas, Santiago de Tolú, Sucre, Colombia</p><p><a href="https://wa.me/573014267885" target="_blank" rel="noopener">+57 301 426 7885</a></p></div></div><div class="footer-bottom"><span>© ZABDI · Hotel Coveñas</span><span class="footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></span></div></footer>
     <button class="floating-contact" data-contact data-message="Hola, quisiera información del Hotel Zabdi en Coveñas." aria-label="Consultar con el hotel por WhatsApp">Consultar</button>
     '''
 
@@ -273,7 +275,7 @@ def hotel_page():
 
 def restaurant_page():
     content = hero('Desayuna y almuerza sin salir del hotel', 'El restaurante queda dentro del Hotel Zabdi, en Coveñas.', portada('restaurante', ref('photo-1414235077428-338989a2e8c0', 2000))) + f'''<main><section class="section"><div class="wrap"><div class="restaurant-grid"><div class="restaurant-copy"><h2>Un comedor con mesas para toda la familia</h2><p>El restaurante del Hotel Zabdi ofrece servicio de desayuno y almuerzo.</p><p>El desayuno no está incluido en la tarifa de habitación. El almuerzo es opcional.</p></div><div class="restaurant-photo"{fondo('restaurante', 'Restaurante', ref('photo-1517248135467-4c7edcad34c4', 1500))}</div></div></div></section>
-    <section class="section paper"><div class="wrap"><div class="section-heading"><h2>Precios del restaurante</h2><p>Se pagan aparte de la habitación.</p></div><div class="restaurant-price-list"><div><span>Desayuno</span><strong>$12.000</strong></div><div><span>Almuerzo</span><strong>$20.000</strong><small>Por persona</small></div></div><p class="price-note">Pregunta por la carta y los horarios en recepción o por WhatsApp.</p></div></section></main>'''
+    <section class="section paper"><div class="wrap"><div class="section-heading"><h2>Precios del restaurante</h2><p>Se pagan aparte de la habitación.</p></div><div class="restaurant-price-list"><div><span>Desayuno</span><strong>$12.000</strong><small>Por persona</small></div><div><span>Almuerzo</span><strong>$20.000</strong><small>Por persona</small></div></div><p class="price-note">Pregunta por la carta y los horarios en recepción o por WhatsApp.</p></div></section></main>'''
     return shell('Restaurante | Hotel Zabdi Coveñas', 'Información del restaurante del Hotel Zabdi en Coveñas. Carta en actualización; consulta desayuno y almuerzo.', '/restaurante/', content, robots='noindex,follow')
 
 
@@ -297,13 +299,13 @@ def location_page():
 
 def reserve_page():
     content = hero('Reserva tu habitación en línea', 'Elige tus fechas y completa tu reserva en línea.', portada('habitacion-doble', ref('photo-1611892440504-42a792e24d32', 2000))) + f'''<main><section class="section"><div class="wrap"><div class="section-heading"><h2>Reservas en cuatro pasos</h2><p>Ves las habitaciones libres, el precio final y la confirmación en el mismo lugar.</p></div><div class="booking-steps"><article><h3>Elige las fechas</h3><p>Selecciona entrada, salida y cantidad de huéspedes.</p></article><article><h3>Escoge la habitación</h3><p>Consulta las categorías disponibles y selecciona la opción que prefieras.</p></article><article><h3>Continúa con los extras</h3><p>Revisa los servicios adicionales que aparezcan disponibles.</p></article><article><h3>Confirma tu reserva</h3><p>Completa los datos solicitados y sigue las instrucciones en pantalla.</p></article></div><a class="button-primary" data-booking="general" href="https://engine.lobbypms.com/hotel-zabdi" target="_blank" rel="noopener">Reservar ahora {FLECHA}</a></div></section>
-    <section class="section paper"><div class="wrap"><div class="section-heading"><h2>Preguntas antes de reservar</h2><p>Respuestas rápidas a lo que más conviene saber. Si te queda una duda, escríbenos por WhatsApp.</p></div><div class="faq"><details><summary>¿El desayuno está incluido?</summary><p>No. El desayuno se paga aparte y cuesta $12.000.</p></details><details><summary>¿El hotel cuenta con restaurante?</summary><p>Sí. El hotel cuenta con restaurante. El desayuno y el almuerzo son opcionales y tienen costo adicional.</p></details><details><summary>¿Qué formas de pago se aceptan?</summary><p>Los medios de pago aparecen al hacer la reserva en línea. También puedes preguntarnos por WhatsApp.</p></details><details><summary>¿Cuáles son los horarios de entrada y salida?</summary><p>Revísalos en las condiciones de la reserva antes de terminarla, o pregúntanos por WhatsApp.</p></details><details><summary>¿Puedo reservar una categoría específica?</summary><p>Sí. Puedes entrar a Habitaciones y utilizar el botón de cada categoría para reservarla directamente.</p></details></div></div></section></main>'''
+    <section class="section paper"><div class="wrap"><div class="section-heading"><h2>Preguntas antes de reservar</h2><p>Respuestas rápidas a lo que más conviene saber. Si te queda una duda, escríbenos por WhatsApp.</p></div><div class="faq"><details><summary>¿El desayuno está incluido?</summary><p>No. El desayuno se paga aparte y cuesta $12.000 por persona.</p></details><details><summary>¿El hotel cuenta con restaurante?</summary><p>Sí. El hotel cuenta con restaurante. El desayuno y el almuerzo son opcionales y tienen costo adicional.</p></details><details><summary>¿Qué formas de pago se aceptan?</summary><p>Los medios de pago aparecen al hacer la reserva en línea. También puedes preguntarnos por WhatsApp.</p></details><details><summary>¿Cuáles son los horarios de entrada y salida?</summary><p>Revísalos en las condiciones de la reserva antes de terminarla, o pregúntanos por WhatsApp.</p></details><details><summary>¿Puedo cambiar o cancelar mi reserva?</summary><p>Depende de las condiciones que aceptaste al reservar. Mira la <a href="/politica-de-reservas/">política de reservas</a>.</p></details><details><summary>¿Puedo reservar una categoría específica?</summary><p>Sí. Puedes entrar a Habitaciones y utilizar el botón de cada categoría para reservarla directamente.</p></details></div></div></section></main>'''
     return shell('Cómo reservar | Hotel Zabdi Coveñas', 'Conoce cómo reservar una habitación del Hotel Zabdi en línea.', '/como-reservar/', content)
 
 
-def privacy_page():
-    content = hero('Política de privacidad', 'Cómo puedes consultarnos sobre tus datos personales.', portada('hero', ref('photo-1497366754035-f200968a6e72', 1900))) + '''<main><section class="section"><div class="wrap page-copy"><h2>Estamos preparando esta política</h2><p>Mientras la publicamos, si quieres saber qué datos tuyos tenemos, corregirlos o pedir que los eliminemos, escríbenos por WhatsApp al <a href="https://wa.me/573014267885" target="_blank" rel="noopener">+57 301 426 7885</a>.</p></div></section></main>'''
-    return shell('Política de privacidad | Hotel Zabdi', 'Contacto para consultas sobre datos personales en el Hotel Zabdi.', '/politica-de-privacidad/', content, robots='noindex,nofollow')
+def pagina_legal(titulo, subtitulo, descripcion, ruta, texto):
+    content = hero(titulo, subtitulo, portada('hero', ref('photo-1497366754035-f200968a6e72', 1900))) + f'''<main><section class="section"><div class="wrap page-copy legal-copy">{texto}</div></section></main>'''
+    return shell(f'{titulo} | Zabdi', descripcion, ruta, content, robots='noindex,follow')
 
 
 def not_found():
@@ -318,7 +320,9 @@ pages = {
     'recorrido-360/index.html': tour_page(),
     'ubicacion/index.html': location_page(),
     'como-reservar/index.html': reserve_page(),
-    'politica-de-privacidad/index.html': privacy_page(),
+    'politica-de-privacidad/index.html': pagina_legal('Política de privacidad', 'Qué datos usamos, para qué y cómo puedes consultarlos o borrarlos.', 'Cómo el Hotel Zabdi y la Cabaña Zabdi usan y protegen tus datos personales.', '/politica-de-privacidad/', politicas.privacidad()),
+    'politica-de-reservas/index.html': pagina_legal('Política de reservas', 'Pagos, horarios, cambios y cancelaciones en el hotel y la cabaña.', 'Condiciones de reserva, anticipo, depósito, cambios y cancelaciones del Hotel Zabdi y la Cabaña Zabdi.', '/politica-de-reservas/', politicas.reservas()),
+    'politica-de-cookies/index.html': pagina_legal('Política de cookies', 'Qué guarda esta página en tu navegador y cómo borrarlo.', 'Cookies que usa la página del Hotel Zabdi y la Cabaña Zabdi.', '/politica-de-cookies/', politicas.cookies()),
     '404.html': not_found(),
 }
 
