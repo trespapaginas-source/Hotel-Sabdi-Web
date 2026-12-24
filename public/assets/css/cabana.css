@@ -26,8 +26,6 @@
 .cabin-header.is-scrolled{background:rgba(247,244,238,.96)}
 .cabin-brand{display:flex;align-items:center;gap:13px;min-width:218px}
 .cabin-logo{display:block;flex:0 0 auto;width:auto;height:40px}
-.cabin-brand-detail{display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--cabin-line);padding-left:13px}
-.cabin-brand-detail b{font-size:15px;letter-spacing:.04em;font-weight:500;color:var(--cabin-espresso)}
 .cabin-nav{display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);font-size:16px;color:#51483e;white-space:nowrap}
 .cabin-nav a{position:relative;padding:9px 0}
 .cabin-nav a:after{content:"";position:absolute;left:0;bottom:3px;width:0;height:1px;background:var(--cabin-green);transition:width .25s ease}
@@ -240,7 +238,6 @@
 .cabin-footer-main a:hover{color:var(--cabin-green)}
 .cabin-footer-bottom{border-top:1px solid var(--cabin-line);padding-top:15px;display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#81786d}
 .cabin-footer-bottom a{color:var(--cabin-green)!important;font-weight:700}
-.cabin-mobile-cta{display:none}
 .cabin-daypass-intro,.cabin-events-intro{display:grid;grid-template-columns:1fr .95fr;gap:clamp(40px,8vw,118px);align-items:center}
 .cabin-daypass-photo,.cabin-events-photo{min-height:440px}
 .cabin-inline-facts{display:flex;flex-wrap:wrap;gap:20px;margin-top:25px}
@@ -347,9 +344,6 @@
   .cabin-mobile-nav{top:68px}
   .cabin-brand{min-width:0;gap:10px}
   .cabin-logo{height:32px}
-  .cabin-brand-place{display:none}
-  .cabin-brand-detail{padding-left:10px}
-    .cabin-brand-detail b{font-size:15px}
   .cabin-header-cta{min-height:40px;padding:0 12px;font-size:15px}
   .cabin-menu-toggle{width:40px;height:40px}
   .cabin-header-actions{gap:8px}
@@ -425,10 +419,6 @@
   .cabin-footer-brand{grid-column:auto}
   .cabin-footer-brand p{font-size:18px}
   .cabin-footer-bottom{flex-direction:column;gap:8px;font-size:14px}
-  .cabin-mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(247,244,238,.96);border-top:1px solid var(--cabin-line);gap:9px;backdrop-filter:blur(8px)}
-  .cabin-mobile-cta a{min-height:44px;display:flex;flex:1;align-items:center;justify-content:center;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-  .cabin-mobile-cta a:first-child{background:var(--cabin-green);color:#fff}
-  .cabin-mobile-cta a:last-child{border:1px solid var(--cabin-green);color:var(--cabin-green)}
   .cabin-daypass-photo,.cabin-events-photo{min-height:340px}
   .cabin-day-timeline{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--cabin-line);margin-left:4px;padding:0 0 0 18px}
   .cabin-day-timeline article{padding:0 0 23px 0}
@@ -458,8 +448,6 @@
   .cabin-lightbox-prev{left:7px;top:auto;bottom:12px}
   .cabin-lightbox-next{right:7px;top:auto;bottom:12px}
   .cabin-lightbox-close{top:9px;right:9px}
-  .cabin-mobile-cta{display:flex}
-  .cabin-body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){
   .cabin-body{scroll-behavior:auto}
@@ -468,7 +456,6 @@
 }
 
 /* Legibilidad y contraste en pantallas táctiles. */
-.cabin-brand-detail b{font-size:15px}
 .cabin-footer-main a:not(.cabin-footer-logo),.cabin-footer-main p{font-size:16px}
 .cabin-footer-bottom{font-size:14px}
 .cabin-calendar-status,.cabin-calendar-help,.cabin-summary-footnote{font-size:15px}
@@ -594,7 +581,7 @@
 .cabin-booking-top h2{font:normal clamp(29px,3.2vw,42px)/1.08 var(--cabin-serif);letter-spacing:-.025em;margin:0;color:var(--cabin-ink);text-wrap:balance}
 
 /* Legibilidad para público adulto (pedido del cliente, 23 de diciembre de 2026): botones sin mayúsculas y áreas táctiles de 44 px o más. Texto de lectura 17 px, secundario 15 px o más. */
-.cabin-body .cabin-button,.cabin-body .cabin-header-cta,.cabin-body .cabin-text-link,.cabin-body .cabin-mode-content a,.cabin-body .cabin-route-map,.cabin-body .cabin-mobile-cta a,.cabin-body .cabin-mobile-nav .cabin-mobile-whatsapp{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.cabin-body .cabin-button,.cabin-body .cabin-header-cta,.cabin-body .cabin-text-link,.cabin-body .cabin-mode-content a,.cabin-body .cabin-route-map,.cabin-body .cabin-mobile-nav .cabin-mobile-whatsapp{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
 .cabin-body .cabin-text-link,.cabin-body .cabin-mode-content a,.cabin-body .cabin-route-map,.cabin-body .cabin-header-cta,.cabin-body .cabin-calendar-toolbar button{min-height:44px}
 .cabin-body .cabin-mode-content a,.cabin-body .cabin-route-map{display:inline-flex;align-items:center}
 .cabin-body .cabin-calendar-arrows button,.cabin-body .cabin-menu-toggle{width:44px;height:44px}
@@ -615,8 +602,6 @@
 /* Con dos meses en tablet, los precios necesitan un poco menos de ancho para no tocarse. */
 @media(min-width:701px) and (max-width:1300px){.cabin-body .cabin-calendar-day .day-price{font-size:12px;letter-spacing:-.04em}.cabin-body .cabin-month-grid{gap:2px}}
 @media(max-width:360px){.cabin-body .cabin-calendar-day .day-price{letter-spacing:-.05em}.cabin-body .cabin-month-grid{gap:1px}}
-.cabin-body .cabin-brand-detail b{white-space:nowrap}
-@media(min-width:901px) and (max-width:1100px){.cabin-body .cabin-brand-detail{display:none}}
 .cabin-body .cabin-booking-controls label{margin-top:8px}
 @media(max-width:1100px){.cabin-body .cabin-calendar-layout{grid-template-columns:1fr}.cabin-body .cabin-booking-summary{min-height:0}}
 /* Titulares que cuentan algo concreto son más largos: la portada baja de tamaño para que quepan en dos o tres renglones. */
@@ -672,8 +657,6 @@
 .cabin-body .cabin-location-page{padding:0;gap:0}
 .cabin-body .cabin-location-page .cabin-location-copy{padding:clamp(36px,5vw,70px) clamp(22px,4vw,60px) clamp(36px,5vw,70px) clamp(22px,8.1vw,124px)}
 .cabin-section,.cabin-event-visual-row,.cabin-feature-split{scroll-margin-top:76px}
-.cabin-mobile-cta{transition:transform .25s ease,visibility .25s}
-.cabin-mobile-cta.is-hidden{transform:translateY(110%);visibility:hidden}
 @media(max-width:1100px){.cabin-body .cabin-facts-four{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.cabin-body .cabin-header-actions{margin-left:auto}}
 @media(max-width:700px){
@@ -681,7 +664,6 @@
   .cabin-body .cabin-hero{min-height:0;padding:170px 20px 32px}
   .cabin-body .cabin-hero-description{margin-bottom:18px;line-height:1.5}
   .cabin-body .cabin-header-cta{display:none}
-  .cabin-body .cabin-brand-place{display:inline}
   .cabin-body .cabin-amenity-band,.cabin-body .cabin-amenity-band.cabin-stats-band{gap:16px 14px}
   .cabin-body .cabin-amenity-band>div{display:grid;grid-template-columns:24px 1fr;gap:1px 11px;align-content:start}
   .cabin-body .cabin-amenity-band>div>span{grid-row:1/3;margin:0;width:24px;height:24px}
@@ -708,3 +690,38 @@
 /* Precio por día: dato secundario, siempre por debajo del número de la fecha */
 .cabin-body .cabin-calendar-day .day-price{font-size:10px;font-weight:400;letter-spacing:0;color:#6b655c;margin-top:4px}
 .cabin-body .cabin-calendar-day.is-selected .day-price{color:rgba(255,255,255,.85)}
+
+/* Versión para celular, 23 de diciembre de 2026: video de portada, menos texto y un solo botón flotante (WhatsApp). */
+.solo-movil,.cabin-whatsapp,.cabin-hero-video{display:none}
+@media(max-width:700px){
+  .cabin-body .solo-web{display:none!important}
+  .cabin-body .solo-movil{display:inline}
+  .cabin-hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .cabin-hero-video.is-playing{opacity:1}
+  .cabin-hero-con-video .cabin-hero-media img{transform:none!important}
+  .cabin-body .cabin-hero.cabin-hero-con-video{min-height:min(calc(100svh - 68px),720px);padding-top:200px;padding-bottom:88px}
+  .cabin-body .cabin-hero-con-video .cabin-hero-shade{background:linear-gradient(0deg,rgba(16,18,20,.86) 0%,rgba(16,18,20,.66) 42%,rgba(16,18,20,.42) 64%,rgba(16,18,20,0) 88%)}
+
+  .cabin-body .cabin-hero h1{font-size:32px;line-height:1.08;margin-bottom:12px}
+  .cabin-body .cabin-hero-description{font-size:16px;line-height:1.45;margin-bottom:14px}
+  .cabin-body .cabin-hero-price{gap:2px;margin-bottom:16px}
+  .cabin-body .cabin-hero-price strong{font-size:21px}
+  .cabin-body .cabin-hero-price span{font-size:14px}
+  .cabin-body .cabin-hero-actions{gap:8px}
+  .cabin-body .cabin-button{min-height:46px;padding:0 13px;font-size:14px}
+  .cabin-body .cabin-section-heading h2,.cabin-body .cabin-intro-copy h2,.cabin-body .cabin-feature-copy h2,.cabin-body .cabin-location-copy h2,.cabin-body .cabin-tour-copy h2,.cabin-body .cabin-closing-section h2,.cabin-body .cabin-event-visual-copy h2,.cabin-body .cabin-booking-top h2{font-size:25px;line-height:1.14}
+  .cabin-body .cabin-intro-copy p,.cabin-body .cabin-feature-copy p,.cabin-body .cabin-location-copy p,.cabin-body .cabin-event-visual-copy p{font-size:16px;line-height:1.55;margin-bottom:10px}
+  .cabin-body .cabin-section-heading>p,.cabin-body .cabin-tour-copy p{font-size:15px;margin-bottom:0}
+  .cabin-body .cabin-tour-copy p{margin-bottom:16px}
+  .cabin-body .cabin-mode-content h3{font-size:24px}
+  .cabin-body .cabin-facts-grid h3,.cabin-body .cabin-faq summary{font-size:17px}
+  .cabin-body .cabin-footer-brand p{font-size:15px}
+  /* Con el título y el enlace al mapa basta: la dirección y las aclaraciones quedan para pantallas grandes. */
+  .cabin-body .cabin-route-address,.cabin-body .cabin-amenity-band:not(.cabin-stats-band) small{display:none}
+  .cabin-body .cabin-amenity-band:not(.cabin-stats-band)>div{align-items:center}
+  .cabin-body .cabin-footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+
+  .cabin-body .cabin-whatsapp{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:65;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:opacity .2s ease,visibility .2s}
+  .cabin-whatsapp svg{display:block;width:30px;height:30px}
+  .cabin-whatsapp.is-hidden{opacity:0;visibility:hidden}
+}

@@ -25,7 +25,7 @@ HOTEL_WHATSAPP = "573014267885"
 HOTEL_RESERVAS = "https://engine.lobbypms.com/hotel-zabdi"
 
 MAPA_CABANA = ("https://www.google.com/maps/search/?api=1&amp;query="
-               "Carrera+24+8-26+Salinas+del+Rey+Juan+de+Acosta+Atlantico+Colombia")
+               "Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia")
 MAPA_HOTEL = ("https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Zabdi%2C%20Cove%C3%B1as%2C%20Sucre"
               "&amp;query_place_id=0x8e5909006383fd17%3A0x7bed75d988fe60c8")
 FUERA = ' target="_blank" rel="noopener noreferrer"'

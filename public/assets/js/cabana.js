@@ -91,8 +91,12 @@
   /* Video de fondo: se pide al acercarse, se pausa al salir de pantalla y con movimiento reducido queda la imagen fija. */
   $$('[data-video-bg]').forEach((video) => {
     const sufijo = matchMedia("(max-width: 700px)").matches ? "Movil" : "";
+    /* La portada solo tiene video para celular: en pantallas grandes queda la foto. */
+    if (!video.dataset[`src${sufijo}`]) { video.remove(); return; }
     video.muted = true;
-    video.poster = video.dataset[`poster${sufijo}`];
+    const poster = video.dataset[`poster${sufijo}`];
+    if (poster) video.poster = poster;
+    video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
     if (reducedMotion || !("IntersectionObserver" in window)) return;
     new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -110,7 +114,7 @@
     const movil = matchMedia("(max-width: 700px)").matches && slot.hasAttribute("data-photo-slot-movil");
     const file = slot.getAttribute(movil ? "data-photo-slot-movil" : "data-photo-slot");
     const version = slot.getAttribute(movil ? "data-photo-version-movil" : "data-photo-version");
-    const label = slot.getAttribute("data-photo-label") || "Fotografía de Cabaña ZABDI";
+    const label = slot.getAttribute("data-photo-label") || "Fotografía de la Cabaña ZABDI";
     const image = new Image();
     image.alt = label;
     image.decoding = "async";
@@ -198,11 +202,11 @@
     }
   }
 
-  /* La barra del celular se esconde mientras el calendario está en pantalla: ahí ya está su propio botón. */
-  const mobileCta = $("[data-mobile-cta]");
+  /* El botón de WhatsApp se esconde mientras el calendario está en pantalla, para no tapar los días. */
+  const botonWhatsapp = $("[data-whatsapp-flotante]");
   const calendarSection = $(".cabin-booking-section");
-  if (mobileCta && calendarSection && "IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => mobileCta.classList.toggle("is-hidden", entry.isIntersecting), { rootMargin: "-35% 0px -35% 0px" }).observe(calendarSection);
+  if (botonWhatsapp && calendarSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => botonWhatsapp.classList.toggle("is-hidden", entry.isIntersecting), { rootMargin: "-35% 0px -35% 0px" }).observe(calendarSection);
   }
 
   /* Calendarios de solicitud. Los días ocupados salen de la Function de disponibilidad.

@@ -20,7 +20,7 @@
 - [ ] Actualizar el menú lateral de Pano.cool: retirar `PANOCOOL`, `Company Name`, `info@pano.cool` y `+123 456 7890`.
 - [ ] Revisar el visor 360 real en navegador, escritorio y móvil. Confirmar que la relación de aspecto vertical móvil es correcta.
 - [ ] Confirmar RNT propio de la cabaña, razón social, NIT y responsable de tratamiento. No utilizar el registro del hotel.
-- [x] Municipio y dirección confirmados por el cliente: Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia.
+- [x] Municipio y dirección confirmados por el cliente: Carrera 24 #8-26, Santa Verónica (Juan de Acosta), Atlántico, Colombia.
 - [x] Política de cancelación, modificación y devolución del depósito aprobada por Andrés; está en `/politica-de-reservas/`.
 - [ ] Aprobar condiciones de eventos: horario, música, decoración, proveedores, depósito, anticipo, cancelaciones y capacidad de parqueo alternativa para reuniones grandes.
 - [ ] Confirmar si cocina, salón y zonas concretas están disponibles durante el pasadía.

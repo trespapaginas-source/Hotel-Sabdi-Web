@@ -25,7 +25,7 @@ def _datos_legales() -> str:
 def privacidad() -> str:
     return f'''
 <h2>Quién cuida tus datos</h2>
-<p>El Hotel Zabdi (Calle 10 #9-227, Coveñas, Sucre) y la Cabaña Zabdi (Carrera 24 #8-26, Salinas del Rey, Juan de Acosta, Atlántico) son responsables de los datos que nos compartes, según la Ley 1581 de 2012.</p>
+<p>El Hotel Zabdi (Calle 10 #9-227, Coveñas, Sucre) y la Cabaña Zabdi (Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico) son responsables de los datos que nos compartes, según la Ley 1581 de 2012.</p>
 {_datos_legales()}
 <p>Para cualquier asunto sobre tus datos, escríbenos por WhatsApp: {WHATSAPP_HOTEL} para el hotel o {WHATSAPP_CABANA} para la cabaña.</p>
 

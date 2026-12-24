@@ -17,7 +17,7 @@ La cabaña es una unidad comercial independiente de Hotel ZABDI. Comparte el dom
 ## Contenido confirmado
 
 - Nombre comercial: Cabaña Zabdi.
-- Dirección pública: Carrera 24 #8-26, Salinas del Rey (Juan de Acosta), Atlántico, Colombia. Municipio confirmado por el cliente el 22 de diciembre de 2026.
+- Dirección pública: Carrera 24 #8-26, Santa Verónica (Juan de Acosta), Atlántico, Colombia. El cliente pidió el 2026-12-23 no usar «Salinas del Rey» y escribir «la Cabaña ZABDI». Municipio confirmado por el cliente el 22 de diciembre de 2026.
 - Distancia: aproximadamente 500 m de la playa.
 - La portada incluye la sección «Qué hay cerca», antes de la ubicación: cinco destinos en zigzag (en celular una columna y en tablet dos, con la foto al lado del texto, alternando; la galería mantiene tres columnas en celular) sobre una textura de curvas de nivel. Los datos viven en `destinos.py`; las distancias y tiempos se entregaron con el encargo el 22 de diciembre de 2026.
 - Tres pisos y seis habitaciones.

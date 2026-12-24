@@ -10,6 +10,7 @@
 - Mapa: enlace/iframe de Google Maps.
 - `public/assets/images/cabana/textura-cartografia.svg`: curvas de nivel dibujadas para este proyecto, sin recursos de terceros.
 - `public/assets/images/cabana/textura-palma.webp`: foto de hoja de palmera entregada por el cliente en su carpeta de texturas (`simonocampo999-coconut-5287543_1920.jpg`; el nombre tiene el formato de Pixabay). Falta confirmar la procedencia antes de publicar.
+- `public/assets/video/cabana-portada-movil.mp4` e `images/cabana/portada-movil-video.webp`: video del cliente (`material visual/videos/hero cabaña movil.mp4`), ida y vuelta, sin audio.
 - `public/assets/video/cierre-palmeras-*` y `images/cabana/cierre-palmeras-*.webp`: video e imagen fija de la propiedad, tomados de `material visual/videos/`.
 
 ## Fotos de «Qué hay cerca» (descargadas el 22 de diciembre de 2026, recortadas y reducidas)

@@ -14,7 +14,7 @@ Proyecto frontend estático para **Hotel Zabdi, Coveñas, Sucre, Colombia**. Dom
 - Política de privacidad: borrador estructural `noindex`, pendiente de revisión legal.
 - 404, sitemap, robots, encabezados de caché y favicon. Estilos, scripts, logos y fotos se enlazan con `?v=` según su contenido: como `/assets` se guarda un año en el navegador, al cambiar un archivo cambia su dirección y todos reciben la versión nueva.
 - Enlaces para Instagram (`/enlaces/`, `noindex`): página de una sola pantalla para celular, con video de fondo. La genera `enlaces_builder.py`, donde también se ponen las direcciones de Instagram y TikTok. «Ver disponibilidad» abre ahí mismo tres pasos (fechas, servicio y personas, nombre) y termina en un mensaje de WhatsApp a la cabaña, sin guardar datos. Consulta `/api/cabana/availability`: si el calendario no responde lo dice en pantalla, y solo en `localhost` muestra días de ejemplo.
-- Cabaña ZABDI (Salinas del Rey, Atlántico): cinco páginas bajo `/cabana/` — alojamiento, pasadía, eventos, recorrido 360 y cómo llegar. Calendario de consulta conectado a Google Calendar y solicitud por WhatsApp. Temporalmente en `noindex,follow`; ver `docs/ARQUITECTURA-CABANA.md` y `docs/CABANA-ANTES-DE-PUBLICAR.md`.
+- Cabaña ZABDI (Santa Verónica, Atlántico): cinco páginas bajo `/cabana/` — alojamiento, pasadía, eventos, recorrido 360 y cómo llegar. Calendario de consulta conectado a Google Calendar y solicitud por WhatsApp. Temporalmente en `noindex,follow`; ver `docs/ARQUITECTURA-CABANA.md` y `docs/CABANA-ANTES-DE-PUBLICAR.md`.
 
 ## Cómo previsualizar
 
