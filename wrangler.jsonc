@@ -8,7 +8,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/assets/video/*"]
   },
   // CABANA_ICS_URL (dirección privada del calendario) se agrega en el panel como «Secret».
   // Nunca se escribe aquí: el repositorio es público.
