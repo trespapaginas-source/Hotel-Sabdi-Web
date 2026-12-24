@@ -276,7 +276,7 @@ def booking_widget(mode: str, heading: str) -> str:
 def home_page() -> str:
     content = hero(
         "Un lugar para descansar, compartir y celebrar",
-        'La Cabaña ZABDI es una propiedad privada en Santa Verónica, Atlántico, para grupos de hasta 24 personas<span class="solo-web">, con seis habitaciones y terraza con vista al mar</span>.',
+        'Despierta con la piscina solo para los tuyos y termina el día mirando el mar desde la terraza, en Santa Verónica.',
         photo_movil="portada-movil-video.webp", video_movil="/assets/video/cabana-portada-movil.mp4",
         second='<span class="solo-web">Explorar recorrido virtual</span><span class="solo-movil">Recorrido 360°</span>',
         price_line='<strong>Desde $1.000.000 por noche</strong><span>Tarifa para todo el grupo<span class="solo-web">, según las fechas y el número de personas</span>.</span>',

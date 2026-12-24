@@ -725,3 +725,10 @@
   .cabin-whatsapp svg{display:block;width:30px;height:30px}
   .cabin-whatsapp.is-hidden{opacity:0;visibility:hidden}
 }
+
+/* Página del recorrido 360 en celular: el visor va de borde a borde, en 3:4. */
+@media(max-width:700px){
+  .cabin-body .cabin-tour-page-section{padding-left:0;padding-right:0}
+  .cabin-body .cabin-tour-page-section>:not(.cabin-tour-embed){margin-left:20px;margin-right:20px}
+  .cabin-body .cabin-tour-page-section .cabin-tour-embed{width:100%;aspect-ratio:3/4;max-height:calc(100svh - 110px)}
+}

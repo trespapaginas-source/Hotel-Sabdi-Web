@@ -369,3 +369,7 @@ body.modal-open{overflow:hidden}
   .site .section-heading .inline-wa{margin-left:0}
   .site:has(.page-hero) .facts,.site:has(.page-hero) .footer{padding-left:23px;padding-right:23px}
 }
+/* Página del recorrido 360 en celular: el visor va de borde a borde, en 3:4. */
+@media(max-width:760px){
+  .site .tour-page-grid .tour-frame{width:100vw;margin-left:calc(50% - 50vw);max-height:calc(100svh - 110px)}
+}
