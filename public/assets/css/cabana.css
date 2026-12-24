@@ -699,13 +699,13 @@
   .cabin-hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;pointer-events:none}
   .cabin-hero-video.is-playing{opacity:1}
   .cabin-hero-con-video .cabin-hero-media img{transform:none!important}
-  .cabin-body .cabin-hero.cabin-hero-con-video{min-height:min(calc(100svh - 68px),720px);padding-top:200px;padding-bottom:88px}
-  .cabin-body .cabin-hero-con-video .cabin-hero-shade{background:linear-gradient(0deg,rgba(16,18,20,.86) 0%,rgba(16,18,20,.66) 42%,rgba(16,18,20,.42) 64%,rgba(16,18,20,0) 88%)}
+  .cabin-body .cabin-hero.cabin-hero-con-video{min-height:min(calc(100svh - 68px),720px);align-items:center;padding-top:28px;padding-bottom:116px}
+  .cabin-body .cabin-hero-con-video .cabin-hero-shade{background:linear-gradient(180deg,rgba(16,18,20,.42) 0%,rgba(16,18,20,.62) 22%,rgba(16,18,20,.62) 66%,rgba(16,18,20,.12) 100%)}
 
   .cabin-body .cabin-hero h1{font-size:32px;line-height:1.08;margin-bottom:12px}
   .cabin-body .cabin-hero-description{font-size:16px;line-height:1.45;margin-bottom:14px}
   .cabin-body .cabin-hero-price{gap:2px;margin-bottom:16px}
-  .cabin-body .cabin-hero-price strong{font-size:21px}
+  .cabin-body .cabin-hero-price strong{font-size:21px;-webkit-text-stroke:.45px currentColor}
   .cabin-body .cabin-hero-price span{font-size:14px}
   .cabin-body .cabin-hero-actions{gap:8px}
   .cabin-body .cabin-button{min-height:46px;padding:0 13px;font-size:14px}
