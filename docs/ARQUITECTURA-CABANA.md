@@ -20,13 +20,13 @@ La cabaña es una unidad comercial independiente de Hotel ZABDI. Comparte el dom
 - Dirección pública: Carrera 24 #8-26, Santa Verónica (Juan de Acosta), Atlántico, Colombia. El cliente pidió el 2026-12-23 no usar «Salinas del Rey» y escribir «la Cabaña ZABDI». Municipio confirmado por el cliente el 22 de diciembre de 2026.
 - Distancia: aproximadamente 500 m de la playa.
 - La portada incluye la sección «Qué hay cerca», antes de la ubicación: cinco destinos en zigzag (en celular una columna y en tablet dos, con la foto al lado del texto, alternando; la galería mantiene tres columnas en celular) sobre una textura de curvas de nivel. Los datos viven en `destinos.py`; las distancias y tiempos se entregaron con el encargo el 22 de diciembre de 2026.
-- Tres pisos y seis habitaciones.
+- Seis habitaciones en dos pisos: dos en el primero y cuatro en el segundo. El tercer piso es solo zona social; la habitación que hay allí es privada y no se ofrece (cliente, 2026-12-28).
 - Máximo comercial: 24 personas alojadas. No elevarlo por la capacidad teórica de cada habitación.
 - Eventos: hasta 80 asistentes. Esto no amplía la capacidad de alojamiento.
 - Piscina privada para adultos y niños, BBQ, jardín, zonas verdes, hamacas, terraza, balcón, sala, comedor, cocina equipada, mirador, salón para eventos, Wi-Fi y parqueadero privado para seis vehículos.
 - Pet friendly sin cobro adicional.
 - WhatsApp: 312 378 7799 (`https://wa.me/573123787799`). Correo: `cabanazabdi@gmail.com`.
-- Alojamiento: entrada 2:00 p. m., salida 12:00 p. m., mínimo una noche.
+- Alojamiento: entrada 1:30 p. m., salida 12:00 p. m., mínimo una noche.
 - Pasadía: entrada 8:00 a. m., salida 5:00 p. m.
 
 No anunciar aire acondicionado, televisor ni baño privado hasta que se confirmen. No afirmar acceso directo o propiedad frente al mar: la distancia confirmada es aproximadamente 500 m.
@@ -68,7 +68,7 @@ Los calendarios consultan siempre la Function; ya no hay modo de demostración. 
 
 La función devuelve solo `occupiedDates`, sin `SUMMARY`, `DESCRIPTION`, teléfonos o nombres. No soporta todavía RRULE/RDATE/EXDATE; en presencia de recurrencias debe fallar de forma segura y no presentar fechas como libres.
 
-Pasadía bloquea el alojamiento de ese mismo día. La interpretación de eventos existentes debe respetar salida de alojamiento a las 12:00 p. m. y nueva entrada a las 2:00 p. m.; confirmar esta convención con el ICS real antes de producción.
+Pasadía bloquea el alojamiento de ese mismo día. La interpretación de eventos existentes debe respetar salida de alojamiento a las 12:00 p. m. y nueva entrada a la 1:30 p. m.; confirmar esta convención con el ICS real antes de producción.
 
 ## Tour 360
 

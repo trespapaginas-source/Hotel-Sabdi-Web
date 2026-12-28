@@ -312,7 +312,7 @@
           const date = new Date(year, monthIndex, day, 12);
           const iso = toISO(date);
           const occupied = isBusy(iso);
-          // El día en que entra otro grupo sirve como salida: se sale a las 12:00 y se entra a las 2:00 p. m.
+          // El día en que entra otro grupo sirve como salida: se sale a las 12:00 y se entra a la 1:30 p. m.
           const checkoutOnly = occupied && mode === "stay" && Boolean(checkIn) && iso > checkIn
             && (checkOut ? iso === checkOut : !rangeHasBusyNight(checkIn, iso));
           const busy = occupied && !checkoutOnly;

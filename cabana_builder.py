@@ -124,7 +124,7 @@ def hero(title: str, subtitle: str, photo: str = "hero-principal.webp", cta: str
 
 def stats() -> str:
     cifras = (
-        ("bed", "6 habitaciones", "En tres pisos"),
+        ("bed", "6 habitaciones", "En dos pisos"),
         ("group", "24 personas", "Para quedarse a dormir"),
         ("waves", "500 metros", "Hasta la playa"),
         ("calendar", "80 invitados", "Para tu evento"),
@@ -276,21 +276,21 @@ def booking_widget(mode: str, heading: str) -> str:
 def home_page() -> str:
     content = hero(
         "Un lugar para descansar, compartir y celebrar",
-        'Despierta con la piscina solo para los tuyos y termina el día mirando el mar desde la terraza, en Santa Verónica.',
+        'Despierta con vista al mar y piscina en un mismo lugar, en la Cabaña ZABDI de Santa Verónica.',
         photo_movil="portada-movil-video.webp", video_movil="/assets/video/cabana-portada-movil.mp4",
         second='<span class="solo-web">Explorar recorrido virtual</span><span class="solo-movil">Recorrido 360°</span>',
-        price_line='<strong>Desde $1.000.000 por noche</strong><span>Tarifa para todo el grupo<span class="solo-web">, según las fechas y el número de personas</span>.</span>',
+        price_line='<strong>Desde $1.000.000 por noche</strong><span>Tarifa para diferentes grupos<span class="solo-web">, según las fechas y el número de personas</span>.</span>',
     ) + stats() + '''
 <main id="contenido">
   <section class="cabin-section cabin-intro-section">
-    <div class="cabin-intro-copy"><h2>Una cabaña solo para tu grupo</h2><p>Al reservar, tienes la cabaña completa<span class="solo-web"> para tu grupo</span>: las seis habitaciones, la piscina, la cocina, la zona BBQ y la terraza.<span class="solo-web"> No la compartes con otros huéspedes.</span></p><p class="solo-web">Sus tres pisos permiten que unos descansen mientras otros siguen en la piscina.</p><a class="cabin-text-link solo-web" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
+    <div class="cabin-intro-copy"><h2>Una cabaña solo para tu grupo</h2><p>Al reservar, tienes la cabaña completa<span class="solo-web"> para tu grupo</span>: las seis habitaciones, la piscina, la cocina, la zona BBQ y la terraza.<span class="solo-web"> No la compartes con otros huéspedes.</span></p><p class="solo-web">Hay dos habitaciones en el primer piso y cuatro en el segundo. El tercer piso es la zona social.</p><a class="cabin-text-link solo-web" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
     <div class="cabin-intro-visual">''' + photo_slot("fachada-piscina.webp", "Fachada y piscina", "cabin-intro-photo") + '''</div>
   </section>
 
   <section class="cabin-section cabin-modes-section" aria-labelledby="modes-title">
     <div class="cabin-section-heading"><div><h2 id="modes-title">Quédate a dormir, pasa el día o celebra tu evento</h2></div><p class="solo-web">Elige una opción para ver tarifas, horarios y fechas.</p></div>
     <div class="cabin-mode-panels" data-expanding-panels>
-      <article class="cabin-mode-panel is-active" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-alojamiento.webp" data-photo-label="Espacios de alojamiento"><span class="photo-placeholder">Alojamiento</span></div><div class="cabin-mode-content"><h3>Alojamiento</h3><p>Seis habitaciones para hasta 24 personas, desde $1.000.000 por noche.</p><a href="#fechas">Consultar disponibilidad</a></div></article>
+      <article class="cabin-mode-panel is-active" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-alojamiento.webp" data-photo-label="Espacios de alojamiento"><span class="photo-placeholder">Alojamiento</span></div><div class="cabin-mode-content"><h3>Alojamiento</h3><p>Seis habitaciones para hasta 24 personas, desde $1.000.000 por noche.</p><p class="cabin-mode-hours"><span>Check-in: 1:30 p. m.</span> <span>Check-out: 12:00 p. m.</span></p><a href="#fechas">Consultar disponibilidad</a></div></article>
       <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-pasadia.webp" data-photo-label="Piscina y zonas exteriores"><span class="photo-placeholder">Pasadía</span></div><div class="cabin-mode-content"><h3>Pasadía</h3><p>Piscina, zona BBQ y jardín de 8:00 a. m. a 5:00 p. m., desde $250.000.</p><a href="/cabana/pasadia/">Consultar tarifas y disponibilidad</a></div></article>
       <article class="cabin-mode-panel" data-mode-panel><div class="cabin-mode-photo" data-photo-slot="panel-eventos.webp" data-photo-label="Salón para eventos"><span class="photo-placeholder">Eventos</span></div><div class="cabin-mode-content"><h3>Eventos</h3><p>Salón, jardín y terraza para hasta 80 invitados.</p><a href="/cabana/eventos/">Solicitar cotización</a></div></article>
     </div>
@@ -315,6 +315,11 @@ def home_page() -> str:
     ''' + galeria() + '''
   </section>
 
+  <section class="cabin-feature-split cabin-parking" id="parqueadero">
+    <div class="cabin-feature-photo" data-photo-slot="parqueadero.webp" data-photo-label="Zona de parqueadero de la cabaña, junto al portón"><span class="photo-placeholder">Parqueadero</span></div>
+    <div class="cabin-feature-copy"><h2>Parqueadero privado dentro de la cabaña</h2><p>Hay espacio para seis vehículos detrás del portón, a unos pasos de la piscina.</p></div>
+  </section>
+
   <section class="cabin-tour-band" style="--textura:url(''' + version('/assets/images/cabana/textura-palma.webp') + ''')">
     <div class="cabin-tour-copy"><h2>Recorre la cabaña antes de reservar</h2><p>Conoce toda la propiedad en 360° desde tu celular o computador.</p><a class="cabin-button cabin-button-ghost" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
     <div class="cabin-tour-preview"><iframe title="Recorrido 360 de la Cabaña ZABDI" src="''' + TOUR_URL + '''?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>
@@ -327,7 +332,7 @@ def home_page() -> str:
   <section class="cabin-section cabin-essentials-section">
     <div class="cabin-section-heading"><div><h2>Lo que debes saber antes de reservar</h2></div></div>
     <div class="cabin-facts-grid cabin-facts-four">
-      <article><h3>Ingreso y salida</h3><p>El ingreso es desde las 2:00 p. m. y la salida hasta las 12:00 p. m. La estadía mínima es de una noche.</p></article>
+      <article><h3>Ingreso y salida</h3><p>El ingreso es desde la 1:30 p. m. y la salida hasta las 12:00 p. m. La estadía mínima es de una noche.</p></article>
       <article><h3>Anticipo</h3><p>Reservas con el 50 % del total y pagas el saldo a más tardar al ingresar. Consulta las <a class="cabin-inline-link" href="/politica-de-reservas/">condiciones de reserva</a>.</p></article>
       <article><h3>Depósito de garantía</h3><p>Es de $200.000 y se devuelve después de la salida, una vez revisada la cabaña.</p></article>
       <article><h3>Mascotas</h3><p>La cabaña es pet friendly: tus mascotas son bienvenidas, sin cobro adicional.</p></article>
@@ -418,7 +423,7 @@ def location_page() -> str:
         "Cómo llegar a la Cabaña ZABDI",
         "Estamos en Santa Verónica, Juan de Acosta, Atlántico, a unos 500 metros de la playa.",
         photo="hero-ubicacion.webp", photo_movil="hero-ubicacion-movil.webp", cta="Ver ubicación en Google Maps", cta_href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia", second="Escribir por WhatsApp", second_href=f"https://wa.me/{WHATSAPP}"
-    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Santa Verónica, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, Colombia.</p><p>La playa queda a una caminata de 6 a 8 minutos.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Coordina tu llegada</h3><p>Cuéntanos a qué hora llegas para coordinar la entrega de la cabaña. El ingreso es desde las 2:00 p. m.</p></article><article><h3>Guarda nuestro contacto</h3><p>El WhatsApp de la cabaña es <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Parqueadero</h3><p>Es privado y tiene espacio para seis vehículos.</p></article></div></section></main>'''
+    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Santa Verónica, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, Colombia.</p><p>La playa queda a una caminata de 6 a 8 minutos.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Coordina tu llegada</h3><p>Cuéntanos a qué hora llegas para coordinar la entrega de la cabaña. El ingreso es desde la 1:30 p. m.</p></article><article><h3>Guarda nuestro contacto</h3><p>El WhatsApp de la cabaña es <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Parqueadero</h3><p>Es privado y tiene espacio para seis vehículos.</p></article></div></section></main>'''
     return page_document("Cómo llegar a la Cabaña ZABDI | Santa Verónica", "La Cabaña ZABDI está en la Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, a unos 500 metros de la playa. Consulta el mapa y cómo llegar.", "/cabana/como-llegar/", "/cabana/como-llegar/", content)
 
 

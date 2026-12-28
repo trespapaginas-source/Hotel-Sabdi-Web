@@ -193,7 +193,7 @@ PASOS = r"""
     else if (a.getMonth() !== b.getMonth()) inicio += ' de ' + MESES[a.getMonth()];
     return inicio + ' al ' + larga(hasta);
   }
-  // El último día puede estar ocupado: se sale a las 12:00 y el otro grupo entra a las 2:00 p. m.
+  // El último día puede estar ocupado: se sale a las 12:00 y el otro grupo entra a la 1:30 p. m.
   // Eso solo vale para alojamiento, así que en ese caso es el único servicio que se puede elegir.
   function hayOcupado(a, b) {
     if (ocupados.has(a)) return true;

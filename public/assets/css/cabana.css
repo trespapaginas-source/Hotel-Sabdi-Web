@@ -732,3 +732,21 @@
   .cabin-body .cabin-tour-page-section>:not(.cabin-tour-embed){margin-left:20px;margin-right:20px}
   .cabin-body .cabin-tour-page-section .cabin-tour-embed{width:100%;aspect-ratio:3/4;max-height:calc(100svh - 110px)}
 }
+
+/* Parqueadero: franja baja, foto y texto. */
+.cabin-parking{grid-template-columns:1.2fr .8fr;min-height:0}
+.cabin-parking .cabin-feature-photo{min-height:0;height:clamp(300px,29vw,420px)}
+.cabin-parking .cabin-feature-copy{padding-top:32px;padding-bottom:32px}
+.cabin-body .cabin-parking .cabin-feature-copy h2{font-size:clamp(28px,2.9vw,42px);margin-bottom:12px}
+.cabin-parking .cabin-feature-copy p{margin-bottom:0}
+@media(max-width:700px){
+  .cabin-parking{grid-template-columns:1fr}
+  .cabin-parking .cabin-feature-photo{height:auto;aspect-ratio:3/2}
+  .cabin-body .cabin-parking .cabin-feature-copy{padding:22px 20px 26px}
+  .cabin-body .cabin-parking .cabin-feature-copy h2{font-size:25px;margin-bottom:8px}
+}
+
+/* Tarjetas de alojamiento, pasadía y eventos: horario sin cortes y sombra que sostiene el texto sobre fotos claras. */
+.cabin-body .cabin-mode-content .cabin-mode-hours{min-height:0;margin-top:-10px;color:#fff}
+.cabin-mode-hours span{white-space:nowrap;margin-right:10px}
+.cabin-body .cabin-mode-panel .cabin-mode-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,16,12,.72) 0%,rgba(20,16,12,.55) 45%,rgba(20,16,12,0) 82%);pointer-events:none}
