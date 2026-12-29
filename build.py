@@ -159,7 +159,7 @@ def shell(title, description, path, content, *, robots='index,follow', schema=''
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hotel Zabdi"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="https://hotelzabdi.com{version('/assets/images/compartir-hotel.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_CO"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#30241b"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{version('/assets/css/site.css')}">
+<meta name="theme-color" content="#30241b"><link rel="icon" href="{version('/favicon.ico')}" sizes="32x32"><link rel="icon" href="{version('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{version('/apple-touch-icon.png')}"><link rel="stylesheet" href="{version('/assets/css/site.css')}">
 {schema}
 </head><body><div class="site">{header()}{content}{footer()}</div>
 <script src="{version('/assets/js/site-config.js')}"></script><script src="{version('/assets/js/site.js')}"></script></body></html>'''

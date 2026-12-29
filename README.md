@@ -110,6 +110,6 @@ zabdi-hotel-project/
     ├── sitemap.xml
     ├── robots.txt
     ├── _headers
-    ├── favicon.svg
+    ├── favicon.svg, favicon.ico, apple-touch-icon.png  (palmera del logo)
     └── assets/{css,js,images}/   # site.* (hotel) + cabana.* (cabaña)
 ```

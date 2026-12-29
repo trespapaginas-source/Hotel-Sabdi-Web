@@ -30,6 +30,6 @@ El 22 de diciembre de 2026 se quitó, a pedido del cliente, la línea de crédit
 
 ## Página de enlaces (`/enlaces/`)
 
-- `public/assets/video/enlaces-palmeras.mp4` e `images/enlaces/palmeras.webp`: video de la propiedad (`material visual/videos/fondo hero movil.mp4`), tramo de 5 a 10 s con la cámara estabilizada, 720×1166, 30 cuadros, sin audio, bucle de 4,3 s. La foto es su primer cuadro.
+- `public/assets/images/enlaces/palmeras.webp`: foto fija de la propiedad, segundo 6 de `material visual/videos/fondo hero movil.mp4`, 1080×1920.
 - `images/enlaces/cabana.webp` y `hotel.webp`: recortes de fotos reales de la cabaña y del hotel.
 - `public/assets/icons/enlaces/`: Phosphor (MIT), Tabler (`vista-360.svg`, MIT) y Simple Icons (CC0) para Instagram, TikTok y WhatsApp, que siguen siendo marcas de sus dueños.

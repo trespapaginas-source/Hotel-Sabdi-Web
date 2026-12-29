@@ -463,7 +463,7 @@ def page_document(title: str, description: str, path: str, active: str, content:
   <meta property="og:locale" content="es_CO">
   <meta name="twitter:card" content="summary_large_image">
   {precarga}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{version('/favicon.ico')}" sizes="32x32"><link rel="icon" href="{version('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{version('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="{version('/assets/css/site.css')}">
   <link rel="stylesheet" href="{version('/assets/css/cabana.css')}">
   <title>{escape(title)}</title>

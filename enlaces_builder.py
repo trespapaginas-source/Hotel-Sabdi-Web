@@ -1,8 +1,7 @@
 """Página de enlaces del perfil de Instagram (/enlaces/): cabaña, hotel y redes, pensada para celular.
 
-Se ve primero la foto de las palmeras y, cuando el video termina de descargarse, pasa a verse el video.
-El video (720×1166, 4,3 s en bucle, sin audio) sale de `material visual/videos/fondo hero movil.mp4`
-con la cámara estabilizada.
+El fondo es una foto fija de las palmeras (1080×1920), segundo 6 de `material visual/videos/fondo hero movil.mp4`.
+Andrés probó el video de fondo y prefirió la imagen quieta.
 
 «Ver disponibilidad» abre, en la misma página, tres pasos: fechas, servicio y personas, y nombre. No guarda nada:
 al final abre WhatsApp con el mensaje escrito. Los días ocupados salen de /api/cabana/availability, que lee el
@@ -68,8 +67,6 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(48,36,27,.
 .escena{position:relative;max-width:480px;min-height:100vh;margin:0 auto;overflow:hidden;background:#3d4426}
 .fondo,.velo{position:absolute;inset:0;width:100%;height:100%}
 .fondo{object-fit:cover;object-position:50% 0}
-video.fondo{opacity:0;transition:opacity .6s ease}
-video.fondo.listo{opacity:1}
 .velo{background:linear-gradient(180deg,rgba(14,10,4,0) 0%,rgba(14,10,4,0) 9%,rgba(14,10,4,.24) 24%,rgba(14,10,4,.24) 70%,rgba(14,10,4,.10) 100%)}
 main{position:relative;display:flex;flex-direction:column;gap:clamp(8px,1.7vh,16px);max-width:430px;min-height:100vh;margin:0 auto;padding:max(clamp(8px,3.4vh,34px),env(safe-area-inset-top)) 22px max(8px,env(safe-area-inset-bottom))}
 h1,h2{margin:0}
@@ -154,7 +151,7 @@ input:focus-visible{outline:2px solid #30241b;outline-offset:-2px}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-height:600px){main{gap:6px;padding-top:max(6px,env(safe-area-inset-top))}.par{gap:6px}}
 .panel button:focus-visible{outline-color:#30241b;outline-offset:-2px}
-@media (prefers-reduced-motion:reduce){video.fondo,.desplegar svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.desplegar svg{transition:none}}
 """
 
 
@@ -354,8 +351,6 @@ PASOS = r"""
 """
 
 
-# El video se descarga entero después de la página y solo entonces reemplaza a la foto (así no se traba).
-# Con ahorro de datos o «reducir movimiento» se queda la foto.
 SCRIPT = """
 (function () {
   var boton = document.querySelector('.desplegar');
@@ -365,34 +360,12 @@ SCRIPT = """
     mas.hidden = !abrir;
     boton.setAttribute('aria-expanded', String(abrir));
   });
-
-  var video = document.querySelector('video');
-  var ahorro = navigator.connection && navigator.connection.saveData;
-  if (ahorro || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  function reproducir() {
-    if (!video.src) return;
-    var intento = video.play();
-    if (intento) intento.catch(function () {});
-  }
-  video.muted = true;
-  video.addEventListener('playing', function () { video.classList.add('listo'); }, { once: true });
-  addEventListener('load', function () {
-    fetch(video.dataset.src)
-      .then(function (respuesta) { if (!respuesta.ok) throw new Error(); return respuesta.blob(); })
-      .then(function (archivo) { video.src = URL.createObjectURL(archivo); reproducir(); })
-      .catch(function () {});
-  });
-  // Con la batería en ahorro el teléfono no deja reproducir solo: se intenta de nuevo al primer toque.
-  addEventListener('touchstart', reproducir, { once: true, passive: true });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) reproducir(); });
 })();
 """
 
 
 def pagina() -> str:
     foto = version("/assets/images/enlaces/palmeras.webp")
-    video = version("/assets/video/enlaces-palmeras.mp4")
     wa_cabana = f"https://wa.me/{WHATSAPP}?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Caba%C3%B1a%20Zabdi."
     titulo = "Zabdi · Cabaña en Santa Verónica y Hotel en Coveñas"
     descripcion = "Disponibilidad, recorridos 360°, sitios web y contacto de Cabaña Zabdi y Hotel Zabdi."
@@ -402,15 +375,14 @@ def pagina() -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{titulo}</title><meta name="description" content="{descripcion}"><meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:title" content="{titulo}"><meta property="og:description" content="{descripcion}"><meta property="og:url" content="{url}">
-<meta name="theme-color" content="#30241b"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#30241b"><link rel="icon" href="{version('/favicon.ico')}" sizes="32x32"><link rel="icon" href="{version('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{version('/apple-touch-icon.png')}">
 <link rel="preload" as="image" href="{foto}" fetchpriority="high">
 <style>
 {estilos()}
 </style>
 </head><body>
 <div class="escena">
-<img class="fondo" src="{foto}" alt="" width="720" height="1166">
-<video class="fondo" data-src="{video}" muted loop playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+<img class="fondo" src="{foto}" alt="" width="1080" height="1920">
 <div class="velo" aria-hidden="true"></div>
 <main>
 <h1><img class="logo" src="{version('/assets/logo/zabdi-oscuro.webp')}" alt="Zabdi · Siente, vive, goza" width="640" height="211"></h1>
