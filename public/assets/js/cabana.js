@@ -118,7 +118,7 @@
     const image = new Image();
     image.alt = label;
     image.decoding = "async";
-    image.loading = slot.classList.contains("cabin-hero-media") ? "eager" : "lazy";
+    image.loading = "lazy";
     image.src = `/assets/images/cabana/${file}${version ? `?v=${version}` : ""}`;
     /* La foto va al espacio desde el principio (oculta tras el patrón) para que el navegador la cargue solo cuando se acerque;
        un <img> perezoso fuera del documento nunca llega a pedirse. */

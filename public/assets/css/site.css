@@ -373,3 +373,19 @@ body.modal-open{overflow:hidden}
 @media(max-width:760px){
   .site .tour-page-grid .tour-frame{width:100vw;margin-left:calc(50% - 50vw);max-height:calc(100svh - 110px)}
 }
+/* Movimiento (ver movimiento.js). El paso de una página a otra es un fundido; entre hotel y cabaña dura más. */
+.por-aparecer{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease-in-out}
+  .cambia-sede::view-transition-group(root),.cambia-sede::view-transition-old(root),.cambia-sede::view-transition-new(root){animation-duration:.9s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
+  .portada-a-la-vista .hero-copy{view-transition-name:titular-hotel}
+  .portada-a-la-vista .cabin-hero-copy{view-transition-name:titular-cabana}
+  ::view-transition-old(titular-hotel),::view-transition-old(titular-cabana){animation-duration:.3s;animation-timing-function:ease-out}
+  ::view-transition-new(titular-hotel),::view-transition-new(titular-cabana){animation-duration:.55s;animation-delay:.4s;animation-fill-mode:both;animation-timing-function:ease-out}
+  /* Navegadores sin fundido entre páginas. */
+  body{transition:opacity .3s ease}
+  .sale body{opacity:0}
+  .llega body{animation:llega .7s ease both}
+}
+@keyframes llega{from{opacity:0}to{opacity:1}}

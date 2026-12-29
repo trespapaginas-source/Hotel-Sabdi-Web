@@ -60,6 +60,26 @@ def icon(name: str) -> str:
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{paths[name]}</svg>'
 
 
+# Portada del inicio de la cabaña, para pedirla desde el hotel antes de cambiar de página.
+PORTADA_WEB, PORTADA_MOVIL = "hero-principal.webp", "portada-movil-video.webp"
+PORTADA_INICIO = f'data-portada="{version("/assets/images/cabana/" + PORTADA_WEB)}" data-portada-movil="{version("/assets/images/cabana/" + PORTADA_MOVIL)}"'
+
+
+def portada_hotel() -> str:
+    """Portada del hotel en sus dos tamaños, tal como la pide su página de inicio."""
+    import re
+    inicio = (PUBLIC / "index.html").read_text(encoding="utf-8")
+    foto = re.search(r'<div class="hero-media"[^>]*><img src="([^"]+)"(?: srcset="([^"]+)")?', inicio)
+    if not foto:
+        return ""
+    return f'data-portada="{foto[1]}"' + (f' data-portada-set="{foto[2]}"' if foto[2] else "")
+
+
+def adelantar(destino: str) -> str:
+    """El navegador prepara la otra sede cuando la persona se acerca al enlace, para que el fundido no espere."""
+    return f'<script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"{destino}"}},"eagerness":"moderate"}}]}}</script>'
+
+
 def header(active: str) -> str:
     desktop = "".join(
         f'<a href="{url}"{" aria-current=page" if active == url else ""}>{label}</a>'
@@ -76,14 +96,14 @@ def header(active: str) -> str:
   </a>
   <nav class="cabin-nav" aria-label="Navegación de la cabaña">{desktop}</nav>
   <div class="cabin-header-actions">
-    <div class="cabin-property-switch" aria-label="Cambiar establecimiento"><a href="/">Hotel</a><span aria-hidden="true">/</span><a href="/cabana/" aria-current="page">Cabaña</a></div>
+    <div class="cabin-property-switch" aria-label="Cambiar establecimiento"><a href="/" data-sede {portada_hotel()}>Hotel</a><span aria-hidden="true">/</span><a href="/cabana/" aria-current="page">Cabaña</a></div>
     <a class="cabin-header-cta" href="https://wa.me/{WHATSAPP}?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20Caba%C3%B1a%20Zabdi." target="_blank" rel="noopener noreferrer">WhatsApp <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a>
     <button class="cabin-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="cabin-mobile-nav" aria-label="Abrir menú"><span></span><span></span></button>
   </div>
 </header>
 <nav class="cabin-mobile-nav" id="cabin-mobile-nav" aria-label="Navegación móvil" hidden>
   {mobile}
-  <div class="cabin-mobile-switch"><a href="/">Hotel en Coveñas</a><a href="/cabana/" aria-current="page">Cabaña</a></div>
+  <div class="cabin-mobile-switch"><a href="/" data-sede>Hotel en Coveñas</a><a href="/cabana/" aria-current="page">Cabaña</a></div>
   <a class="cabin-mobile-whatsapp" href="https://wa.me/{WHATSAPP}?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20Caba%C3%B1a%20Zabdi." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a>
 </nav>'''
 
@@ -107,11 +127,12 @@ def boton_portada(estilo: str, texto: str, destino: str) -> str:
 
 def hero(title: str, subtitle: str, photo: str = "hero-principal.webp", cta: str = "Consultar disponibilidad", cta_href: str = "#fechas", second: str = "Explorar recorrido virtual", second_href: str = "/cabana/recorrido-360/", price_line: str = "", photo_movil: str = "", video_movil: str = "") -> str:
     price_markup = f'<p class="cabin-hero-price">{price_line}</p>' if price_line else ""
-    movil = f' data-photo-slot-movil="{escape(photo_movil)}"' if photo_movil else ""
+    direccion = lambda archivo: version("/assets/images/cabana/" + archivo)
+    movil = f'<source media="(max-width: 700px)" srcset="{direccion(photo_movil)}">' if photo_movil else ""
     # Solo en celular: cabana.js pide el video cuando la foto (su primer cuadro) ya está en pantalla.
     video = f'<video class="cabin-hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video-bg data-src-movil="{version(video_movil)}"></video>' if video_movil else ""
     return f'''<section class="cabin-hero{" cabin-hero-con-video" if video else ""}" aria-labelledby="hero-title">
-  <div class="cabin-hero-media" data-photo-slot="{escape(photo)}"{movil} data-photo-label="Fotografía panorámica de la cabaña"><span class="photo-placeholder" aria-hidden="true">Cabaña ZABDI</span>{video}</div>
+  <div class="cabin-hero-media has-photo"><picture>{movil}<img src="{direccion(photo)}" alt="Fotografía panorámica de la cabaña" fetchpriority="high"></picture>{video}</div>
   <div class="cabin-hero-shade" aria-hidden="true"></div>
   <div class="cabin-hero-copy">
     <h1 id="hero-title">{title}</h1>
@@ -436,13 +457,6 @@ def page_document(title: str, description: str, path: str, active: str, content:
     content = re.sub(r"\{icon\('([a-z-]+)'\)\}", lambda match: icon(match.group(1)), content)
     # Cada fotografía lleva la versión de su archivo: los navegadores guardan /assets durante un año (ver public/_headers).
     content = re.sub(r'data-photo-slot(-movil)?="([^"]+)"', lambda match: match.group(0) + (f' data-photo-version{match.group(1) or ""}="{huella(match.group(2))}"' if huella(match.group(2)) else ""), content)
-    # La foto de portada la coloca cabana.js: se pide desde el principio para que no aparezca tarde.
-    precarga = ""
-    portada = re.search(r'cabin-hero-media" data-photo-slot="([^"]+)"(?: data-photo-version="([^"]+)")?(?: data-photo-slot-movil="([^"]+)")?(?: data-photo-version-movil="([^"]+)")?', content)
-    if portada:
-        web, v_web, movil, v_movil = portada.groups()
-        enlace = lambda archivo, v, media: f'<link rel="preload" as="image" fetchpriority="high" href="/assets/images/cabana/{archivo}?v={v}"{media}>'
-        precarga = enlace(web, v_web, ' media="(min-width:701px)"' if movil else "") + (enlace(movil, v_movil, ' media="(max-width:700px)"') if movil else "")
     return f'''<!doctype html>
 <html lang="es-CO">
 <head>
@@ -462,10 +476,10 @@ def page_document(title: str, description: str, path: str, active: str, content:
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_CO">
   <meta name="twitter:card" content="summary_large_image">
-  {precarga}
   <link rel="icon" href="{version('/favicon.ico')}" sizes="32x32"><link rel="icon" href="{version('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="{version('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="{version('/assets/css/site.css')}">
   <link rel="stylesheet" href="{version('/assets/css/cabana.css')}">
+  <script src="{version('/assets/js/movimiento.js')}"></script>{adelantar("/")}
   <title>{escape(title)}</title>
   {schema}
   <script src="{version('/assets/js/cabana-config.js')}" defer></script>
