@@ -10,7 +10,7 @@ Los que terminan en `-movil` son recortes verticales para celular; la página lo
 | Presentación: fachada y piscina | `fachada-piscina.webp` | IMG_9373 |
 | Panel Alojamiento | `panel-alojamiento.webp` | IMG_E5951 |
 | Panel Pasadía | `panel-pasadia.webp` | IMG_5923 |
-| Panel Eventos | `panel-eventos.webp` | IMG_5932 |
+| Panel Eventos | `panel-eventos.webp` | Foto elegida por el cliente (`material visual/fotos/evento-mesa.jpg`), recortada desde arriba y aclarada |
 | Mirador | `mirador-panoramica.webp` · `mirador-panoramica-movil.webp` | IMG_9336 · IMG_5946 |
 | Galería (tres columnas) | `galeria-01.webp` a `galeria-18.webp` (la 05, la 09 y la 18 no se muestran: el cliente pidió 5 fotos por columna) | En orden: IMG_9372, E5951, 5937, 5932, 5959, 5943 · 5923, 5926, 9336, 5939, 5924, 9405 · E9334, 9404, 5956, 5927, 5945, 9374 |
 | Parqueadero | `parqueadero.webp` | IMG_5943 (recorte sin placa ni predio vecino) |
@@ -28,7 +28,7 @@ Los que terminan en `-movil` son recortes verticales para celular; la página lo
 
 Notas de la selección:
 
-- Las fotos del salón de IMG_5932 e IMG_5935 (`galeria-04`, `panel-eventos`, `eventos-zona-social`, `hero-eventos` y su versión `-movil`) están aclaradas y sin el tono azul, a pedido del cliente (2026-12-28).
+- Las fotos del salón de IMG_5932 e IMG_5935 (`galeria-04`, `eventos-zona-social`, `hero-eventos` y su versión `-movil`) están aclaradas y sin el tono azul, a pedido del cliente (2026-12-28).
 - `IMG_9339` es un selfie: no se usa.
 - Las fotos de habitaciones y del salón que muestran aire acondicionado o la puerta de un baño quedaron fuera, porque esos servicios todavía no están confirmados.
 - Las tomas aéreas están recortadas para no mostrar la placa de un carro.
