@@ -120,6 +120,18 @@ main.en-pasos .aire:not(.aire-final){flex:0 1 8vh}
 .cambiar-mes svg{transform:rotate(-90deg)}
 .cambiar-mes.antes svg{transform:rotate(90deg)}
 .cambiar-mes:disabled{opacity:.25;cursor:default}
+.cambiar-mes.despues{position:relative;color:#f6f0e4}
+.cambiar-mes.despues svg{position:relative;z-index:1}
+.cambiar-mes.despues::before,.cambiar-mes.despues::after{content:'';position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#30241b}
+.cambiar-mes.despues::after{opacity:0}
+.sigue.despues::before{animation:latido 1.8s ease-in-out infinite}
+.sigue.despues::after{animation:onda 1.8s ease-out infinite}
+.continuar,.enviar{position:relative}
+.continuar.sigue::after,.enviar.sigue::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 5px rgba(246,240,228,.55);pointer-events:none;animation:halo 1.8s ease-in-out infinite}
+.enviar.sigue::after{box-shadow:0 0 0 5px rgba(37,211,102,.55)}
+@keyframes latido{0%,60%,100%{transform:scale(1)}25%{transform:scale(1.12)}}
+@keyframes onda{0%,15%{transform:scale(1);opacity:.45}80%,100%{transform:scale(1.7);opacity:0}}
+@keyframes halo{0%,70%,100%{opacity:0}30%{opacity:1}}
 .rejilla{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
 .rejilla.cargando{opacity:.4}
 .semana{padding:2px 0 4px;text-align:center;font-size:11.5px;color:#6b5a46}
@@ -151,7 +163,7 @@ input:focus-visible{outline:2px solid #30241b;outline-offset:-2px}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-height:600px){main{gap:6px;padding-top:max(6px,env(safe-area-inset-top))}.par{gap:6px}}
 .panel button:focus-visible{outline-color:#30241b;outline-offset:-2px}
-@media (prefers-reduced-motion:reduce){.desplegar svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.desplegar svg{transition:none}.sigue::before,.sigue::after{animation:none!important}}
 """
 
 
@@ -161,6 +173,7 @@ def estilos() -> str:
 
 
 # Consulta de fechas en tres pasos. El botón atrás del teléfono vuelve al paso anterior.
+# Palpita solo lo que sigue (clase «sigue»): la flecha del mes, luego Continuar y al final Quiero reservar.
 # Si el calendario no responde, se pueden elegir fechas igual y la nota lo dice; los días de ejemplo salen solo en
 # este computador (localhost), nunca en la página publicada.
 PASOS = r"""
@@ -197,6 +210,7 @@ PASOS = r"""
     for (var d = fecha(a); clave(d) < b; d.setDate(d.getDate() + 1)) if (ocupados.has(clave(d))) return true;
     return false;
   }
+  function invitar(id, si) { $(id).classList.toggle('sigue', si); }
   function soloSalida() { return Boolean(hasta) && ocupados.has(hasta); }
 
   function consultar() {
@@ -254,7 +268,7 @@ PASOS = r"""
       if (n === 1) b.style.gridColumnStart = primero.getDay() + 1;
       rejilla.appendChild(b);
     }
-    var texto = 'Los días tachados ya están reservados.';
+    var texto = 'Toca el día de llegada. Los tachados ya están reservados.';
     if (carga === 'cargando') texto = 'Consultando fechas…';
     else if (aviso) texto = aviso;
     else if (soloSalida()) texto = 'Elegiste del ' + rango() + '. Sales a las 12:00 m. porque ese día entra otro grupo.';
@@ -263,6 +277,8 @@ PASOS = r"""
     else if (carga === 'fallo') texto = 'No pudimos consultar las reservas. Elige tus fechas y las confirmamos por WhatsApp.';
     nota.textContent = texto;
     $('a-servicio').disabled = !desde || carga === 'cargando';
+    invitar('mes-despues', !desde && carga !== 'cargando' && !$('mes-despues').disabled);
+    invitar('a-servicio', !$('a-servicio').disabled);
   }
 
   rejilla.addEventListener('click', function (e) {
@@ -290,6 +306,7 @@ PASOS = r"""
     });
     $('personas').value = personas;
     $('a-nombre').disabled = !servicio;
+    invitar('a-nombre', Boolean(servicio));
   }
   function ponerPersonas(n) { personas = Math.min(MAX_PERSONAS, Math.max(1, Math.round(n) || 1)); pintarServicio(); }
   opciones.forEach(function (o) { o.addEventListener('click', function () { servicio = o.textContent; pintarServicio(); }); });
@@ -315,6 +332,7 @@ PASOS = r"""
     $('ver-servicio').textContent = servicio;
     $('ver-personas').textContent = personas;
     enlace.setAttribute('aria-disabled', String(!listo));
+    invitar('enviar', listo);
     if (listo) enlace.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje(nombre));
     else enlace.removeAttribute('href');
   }
@@ -408,7 +426,7 @@ def pagina() -> str:
 <div class="avance" id="avance" role="img" aria-label="Paso 1 de 3"><span></span><span></span><span></span></div>
 <div class="paso">
 <div class="panel">
-<div class="mes"><button type="button" class="cambiar-mes antes" id="mes-antes" aria-label="Mes anterior">{icono("desplegar", 20)}</button><strong id="mes" aria-live="polite"></strong><button type="button" class="cambiar-mes" id="mes-despues" aria-label="Mes siguiente">{icono("desplegar", 20)}</button></div>
+<div class="mes"><button type="button" class="cambiar-mes antes" id="mes-antes" aria-label="Mes anterior">{icono("desplegar", 20)}</button><strong id="mes" aria-live="polite"></strong><button type="button" class="cambiar-mes despues" id="mes-despues" aria-label="Mes siguiente">{icono("desplegar", 20)}</button></div>
 <div class="rejilla semana" aria-hidden="true"><span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span></div>
 <div class="rejilla" id="dias"></div>
 </div>
