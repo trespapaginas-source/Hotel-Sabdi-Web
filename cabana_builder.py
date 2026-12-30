@@ -11,7 +11,7 @@ PUBLIC = ROOT / "public"
 BASE = "https://hotelzabdi.com"
 WHATSAPP = "573123787799"
 # Google muestra la cabaña solo con True. Queda en False hasta tener su RNT.
-VISIBLE_EN_GOOGLE = True
+VISIBLE_EN_GOOGLE = False
 TOUR_URL = "https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C"
 
 
