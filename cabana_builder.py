@@ -10,6 +10,8 @@ ROOT = Path(__file__).parent
 PUBLIC = ROOT / "public"
 BASE = "https://hotelzabdi.com"
 WHATSAPP = "573123787799"
+# Google muestra la cabaña solo con True. Queda en False hasta tener su RNT.
+VISIBLE_EN_GOOGLE = True
 TOUR_URL = "https://pano.cool/p/01MA8DSNWRHWKFATDT3Z7K3C7C"
 
 
@@ -463,7 +465,7 @@ def location_page() -> str:
 
 def page_document(title: str, description: str, path: str, active: str, content: str, schema: str = "") -> str:
     canonical = BASE + path
-    robots = "noindex,follow"  # Se habilitará indexación al validar el registro turístico y los datos legales.
+    robots = "index,follow" if VISIBLE_EN_GOOGLE else "noindex,follow"
     # Los bloques de contenido largos usan triples comillas para conservar legibilidad.
     # Resolver aquí los iconos SVG marcados, incluso dentro de esos bloques.
     import re

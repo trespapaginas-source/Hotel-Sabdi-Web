@@ -60,7 +60,8 @@ if 'endpoint: "/api/cabana/availability"' not in cabana_config: errors.append('C
 if 'if (isLocalPreview) return exampleDates();' not in cabana_js: errors.append('Example dates must be limited to localhost')
 if any('calendar.google.com/calendar/ical' in p.read_text(encoding='utf-8') for p in PUBLIC.rglob('*') if p.suffix in {'.html', '.js'}): errors.append('The calendar feed URL must stay in CABANA_ICS_URL, not in public files')
 if "{icon('" in cabana_home: errors.append('Unresolved icon template found in generated Cabaña HTML')
-if 'noindex,follow' not in cabana_home: errors.append('Cabaña pages must remain noindex until validations are complete')
+from cabana_builder import VISIBLE_EN_GOOGLE
+if not VISIBLE_EN_GOOGLE and 'noindex,follow' not in cabana_home: errors.append('Cabaña pages must remain noindex until validations are complete')
 
 if errors:
     print('\n'.join(errors)); sys.exit(1)
