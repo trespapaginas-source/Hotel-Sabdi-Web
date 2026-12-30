@@ -24,7 +24,7 @@
 - [ ] Crear la propiedad correspondiente en Google Search Console.
 - [ ] Validar sitemap y robots.txt después de conectar el dominio.
 - [ ] Revisar datos estructurados Hotel y HotelRoom con la información definitiva.
-- [ ] Publicar la página Restaurante e incluirla en sitemap únicamente cuando la carta esté completa y aprobada; actualmente está en `noindex` y bloqueada en robots.
+- [x] Página Restaurante publicada con precios «desde», sin carta (29 de diciembre de 2026).
 - [ ] Mantener Privacidad en `noindex` hasta tener el documento definitivo.
 - [ ] Ejecutar pruebas reales de móvil, tablet y escritorio.
 - [ ] Revisar accesibilidad, contraste, navegación por teclado, movimiento reducido y etiquetas de formularios.
@@ -34,7 +34,7 @@
 
 Las notas internas ya no se muestran al visitante. Falta confirmar:
 
-- Políticas de privacidad, reservas y cookies (`politicas.py`): son un borrador redactado sin asesoría legal. Faltan razón social, NIT, RNT y correo: se escriben en `LEGAL` y aparecen solos en la página de privacidad.
+- Políticas de privacidad, reservas y cookies (`politicas.py`): son un borrador redactado sin asesoría legal. Falta el RNT de la cabaña (el certificado no se publica, decisión de Andrés, 29 de diciembre de 2026; solo el número): los datos se escriben en `LEGAL` y aparecen solos en la página de privacidad.
 - Condiciones de la política de reservas, propuestas por Claude y aprobadas por Andrés para publicar (23 de diciembre de 2026); falta revisión legal: devolución del anticipo (15 días o más completo, 7 a 14 días la mitad o cambio de fecha, menos de 7 nada), saldo al ingresar, depósito devuelto en 3 días hábiles, y otra fecha o devolución completa por fuerza mayor.
 - Carta y horarios del restaurante. (Desayuno confirmado por Andrés: $12.000 por persona.)
 - Horarios de entrada y salida, medios de pago y política de cancelación del hotel.

@@ -54,7 +54,7 @@ button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none
 .tour-section{background:var(--espresso);color:#f6f1e8}.tour-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(40px,7vw,105px);align-items:center}.tour-copy h2{font:normal clamp(37px,4vw,57px)/1.06 var(--serif);margin:0 0 20px;color:#fff}.tour-copy p{font-size:16px;line-height:1.6;color:#d1c5b5;max-width:360px}.tour-steps{display:grid;gap:12px;margin:27px 0 29px}.tour-step{display:flex;align-items:center;gap:12px;color:#e6dbcb;font-size:15px}.tour-step-icono{display:flex;width:20px;color:#b69b6c}.tour-step-icono .icono{width:20px;height:20px;stroke-width:1.5}.tour-embed{min-height:500px;background:#1a1714;border:1px solid #8b795d;position:relative;overflow:hidden}.tour-embed iframe{width:100%;height:500px;border:0;display:block;background:#1a1714}.tour-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#cfc2af;font:18px var(--serif);pointer-events:none}.tour-fallback small{display:block;font:15px var(--sans);margin-top:9px;letter-spacing:.08em}
 .closing-section{background:#fff;text-align:center;padding-top:90px;padding-bottom:95px}.closing-section h2{font:normal clamp(39px,5vw,68px)/1.04 var(--serif);max-width:850px;margin:0 auto 20px;letter-spacing:-.03em}.closing-section p{color:#5e574e;font-size:17px;max-width:500px;margin:0 auto 27px;line-height:1.6}
 .footer{background:#211a15 url('/assets/images/hotel/fibra-palmera.svg') 50% 0 repeat;color:#eee7dc;padding:54px clamp(24px,8vw,118px) 32px}
-.footer-logo{display:block;width:auto;height:52px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:37px}.footer p,.footer a{font-size:15px;color:#bfb3a5;line-height:1.6}.footer h4{font:18px var(--serif);font-weight:400;margin:0 0 12px;color:#fff}.footer-list{display:grid;gap:7px}.footer-bottom{border-top:1px solid #ffffff24;padding-top:17px;display:flex;justify-content:space-between;gap:15px;font-size:14px;color:#b5a898;letter-spacing:.04em}
+.footer-logo{display:block;width:auto;height:52px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:37px}.footer p,.footer a{font-size:15px;color:#bfb3a5;line-height:1.6}.footer h2{font:18px var(--serif);font-weight:400;margin:0 0 12px;color:#fff}.footer-list{display:grid;gap:7px}.footer-bottom{border-top:1px solid #ffffff24;padding-top:17px;display:flex;justify-content:space-between;gap:15px;font-size:14px;color:#b5a898;letter-spacing:.04em}
 
 /* CABAÑA */
 .cabana-hero{position:relative;min-height:min(790px,82vw);display:flex;align-items:flex-end;padding:0 clamp(28px,8vw,118px) 70px;color:#fff;isolation:isolate;overflow:hidden;background:#454438}
@@ -389,3 +389,11 @@ body.modal-open{overflow:hidden}
   .llega body{animation:llega .7s ease both}
 }
 @keyframes llega{from{opacity:0}to{opacity:1}}
+
+/* Carga por partes (movimiento.js): la foto de fondo se pide al acercarse. Sin JavaScript carga normal. */
+.carga-por-partes [data-fondo]:not(.cerca){background-image:none!important;--textura:none!important}
+@media(max-width:500px){.page-hero:before{background-image:var(--page-image-movil,var(--page-image))}}
+
+/* Identificación de la empresa en el pie */
+.footer .footer-empresa{margin:0;padding:0 0 14px;font-size:14px;line-height:1.6;color:#b5a898}
+.footer .footer-empresa a{display:inline;min-height:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}

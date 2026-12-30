@@ -753,3 +753,7 @@
 .cabin-body .cabin-mode-content p:has(+ .cabin-mode-hours){min-height:0}
 @media(min-width:701px) and (max-width:1100px){.cabin-body .cabin-mode-content .cabin-mode-hours{font-size:12.5px;gap:0 8px}}
 .cabin-body .cabin-mode-panel .cabin-mode-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,16,12,.72) 0%,rgba(20,16,12,.55) 45%,rgba(20,16,12,0) 82%);pointer-events:none}
+
+/* Identificación de la empresa en el pie */
+.cabin-body .cabin-footer-empresa{margin:0;padding:0 0 12px;font-size:14px;line-height:1.6;color:#5a544b}
+.cabin-body .cabin-footer-empresa a{display:inline;min-height:0;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}

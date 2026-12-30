@@ -14,7 +14,7 @@
     const url = key === 'general' ? cfg.generalBooking : cfg.rooms?.[key]?.url;
     if (url) link.href = url;
   });
-  document.querySelectorAll('[data-tour360]').forEach(frame => { if (cfg.tour360) frame.src = cfg.tour360; });
+  document.querySelectorAll('[data-tour360]').forEach(frame => { if (cfg.tour360) frame.dataset.src = cfg.tour360; });
   document.querySelectorAll('[data-tour360-link]').forEach(link => {
     if (cfg.tour360) link.href = cfg.tour360.replace('?embed&fullscreen=true', '?fullscreen=true');
   });

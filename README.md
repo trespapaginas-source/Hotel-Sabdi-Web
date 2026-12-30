@@ -7,7 +7,7 @@ Proyecto frontend estático para **Hotel Zabdi, Coveñas, Sucre, Colombia**. Dom
 - Inicio: portada, franja de confianza, habitaciones, instalaciones, tres excursiones sugeridas, restaurante y Tour 360.
 - Habitaciones: cuatro categorías, capacidades, tarifas de referencia y enlaces individuales de Lobby PMS.
 - El hotel: instalaciones y galería.
-- Restaurante: página estructurada, sin platos inventados; permanece en `noindex` hasta recibir la carta real.
+- Restaurante: página estructurada, sin platos inventados: precios «desde» y sin mencionar la carta hasta recibirla.
 - Recorrido 360: instrucciones de uso e iframe de Pano.cool.
 - Ubicación: mapa, distancias y tres excursiones sugeridas.
 - Cómo reservar: flujo de cuatro pasos y preguntas frecuentes.

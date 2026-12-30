@@ -4,30 +4,42 @@ Los datos legales van en LEGAL. Lo que esté vacío no se muestra en la página.
 Los plazos de cancelación y devolución los debe aprobar el cliente (docs/VALIDACIONES-ANTES-DE-PUBLICAR.md).
 """
 
-VIGENCIA = "23 de diciembre de 2026"
+VIGENCIA = "29 de diciembre de 2026"
 
 LEGAL = {
-    "Razón social": "",
-    "NIT": "",
-    "Registro Nacional de Turismo": "",
-    "Correo": "",
+    "Razón social": "Hotel y Turismo del Caribe S.A.S.",
+    "NIT": "901.482.018-8",
+    "Registro Nacional de Turismo del Hotel Zabdi": "135515",
+    "Registro Nacional de Turismo de la Cabaña Zabdi": "",   # propio de la cabaña; no usar el del hotel
+    "Correo": "hytcaribe@gmail.com",
+    "Notificaciones judiciales": "hytcaribe@gmail.com",
 }
+RNT_HOTEL = LEGAL["Registro Nacional de Turismo del Hotel Zabdi"]
+RNT_CABANA = LEGAL["Registro Nacional de Turismo de la Cabaña Zabdi"]
+SIC = '<a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>'
+
+
+def linea_empresa(rnt: str) -> str:
+    """Identificación de la empresa para el pie de página (Ley 1480 de 2011, art. 50; Decreto 1836 de 2021)."""
+    registro = f", Registro Nacional de Turismo {rnt}" if rnt else ""
+    return f'{LEGAL["Razón social"]}, NIT {LEGAL["NIT"]}{registro}. <a href="mailto:{LEGAL["Correo"]}">{LEGAL["Correo"]}</a>'
 
 WHATSAPP_HOTEL = '<a href="https://wa.me/573014267885" target="_blank" rel="noopener">+57 301 426 7885</a>'
 WHATSAPP_CABANA = '<a href="https://wa.me/573123787799" target="_blank" rel="noopener">+57 312 378 7799</a>'
 
 
 def _datos_legales() -> str:
-    filas = "".join(f"<li>{campo}: {valor}</li>" for campo, valor in LEGAL.items() if valor)
+    enlace = lambda campo, valor: f'<a href="mailto:{valor}">{valor}</a>' if "@" in valor else valor
+    filas = "".join(f"<li>{campo}: {enlace(campo, valor)}</li>" for campo, valor in LEGAL.items() if valor)
     return f"<ul>{filas}</ul>" if filas else ""
 
 
 def privacidad() -> str:
     return f'''
 <h2>Quién cuida tus datos</h2>
-<p>El Hotel Zabdi (Calle 10 #9-227, Coveñas, Sucre) y la Cabaña Zabdi (Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico) son responsables de los datos que nos compartes, según la Ley 1581 de 2012.</p>
+<p>{LEGAL["Razón social"]} opera el Hotel Zabdi (Calle 10 #9-227, Coveñas, Sucre) y la Cabaña Zabdi (Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico), y es responsable de los datos que nos compartes, según la Ley 1581 de 2012.</p>
 {_datos_legales()}
-<p>Para cualquier asunto sobre tus datos, escríbenos por WhatsApp: {WHATSAPP_HOTEL} para el hotel o {WHATSAPP_CABANA} para la cabaña.</p>
+<p>Para cualquier asunto sobre tus datos, escríbenos a ese correo o por WhatsApp: {WHATSAPP_HOTEL} para el hotel o {WHATSAPP_CABANA} para la cabaña.</p>
 
 <h2>Qué datos usamos</h2>
 <ul>
@@ -59,7 +71,7 @@ def privacidad() -> str:
 <li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si necesitamos más tiempo te avisamos, y la respuesta llega en los 5 días hábiles siguientes.</li>
 <li><strong>Reclamos para corregir o eliminar datos:</strong> respondemos en máximo 15 días hábiles, que se pueden ampliar 8 más si te explicamos el motivo.</li>
 </ul>
-<p>En tu mensaje cuéntanos tu nombre, qué necesitas y cómo responderte. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
+<p>En tu mensaje cuéntanos tu nombre, qué necesitas y cómo responderte. Si no quedas conforme, puedes acudir a la {SIC}.</p>
 
 <h2>Cuánto tiempo los guardamos</h2>
 <p>Los guardamos mientras hagan falta para tu reserva y durante el tiempo que exijan las normas contables y legales. Después los eliminamos.</p>
@@ -75,7 +87,7 @@ def reservas() -> str:
 <ul>
 <li>La reserva se hace en línea, desde esta página. Queda confirmada cuando recibes la confirmación.</li>
 <li>El precio es por habitación y por noche. Aplican el total y las condiciones que aceptas al terminar la reserva. Si tienes dudas sobre pagos, horarios o cancelación, pregúntanos antes de reservar.</li>
-<li>El desayuno ($12.000 por persona) y el almuerzo ($20.000 por persona) se pagan aparte.</li>
+<li>El desayuno (desde $12.000 por persona) y el almuerzo (desde $20.000 por persona) se pagan aparte.</li>
 </ul>
 <p>Si necesitas ayuda con tu reserva, escríbenos al {WHATSAPP_HOTEL}.</p>
 

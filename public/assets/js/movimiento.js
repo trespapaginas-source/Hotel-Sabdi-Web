@@ -5,6 +5,41 @@
    Con «reducir movimiento» activado, o sin JavaScript, todo queda visible y quieto. */
 (() => {
   const raiz = document.documentElement;
+
+  /* ---------- 0. Carga por partes ----------
+     Las fotos de fondo, el 360 y el mapa se piden al acercarse a ellos, para que la portada llegue primero. */
+  const porPartes = 'IntersectionObserver' in window;
+  if (porPartes) raiz.classList.add('carga-por-partes');
+  document.addEventListener('DOMContentLoaded', () => {
+    const celular = matchMedia('(max-width: 500px)').matches;
+    const traer = el => {
+      if (el.dataset.src) { el.src = el.dataset.src; return; }
+      if (celular && el.dataset.fondo) el.style.backgroundImage = `url("${el.dataset.fondo}")`;   // en celular basta la foto de 800 px
+      el.classList.add('cerca');
+    };
+    const vigilar = (selector, margen) => {
+      const lista = document.querySelectorAll(`${selector}:not(.cerca, [src])`);
+      if (!porPartes) { lista.forEach(traer); return; }
+      /* En un carrusel se vigila la fila completa: las tarjetas de la derecha llegan antes de deslizar. */
+      const vigilados = new Map();
+      lista.forEach(el => {
+        const fila = el.closest('.room-track') || el;
+        vigilados.set(fila, [...(vigilados.get(fila) || []), el]);
+      });
+      const vigia = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+        if (!entrada.isIntersecting) return;
+        vigia.unobserve(entrada.target);
+        vigilados.get(entrada.target).forEach(traer);
+      }), { rootMargin: `${margen}px 0px` });
+      vigilados.forEach((_, fila) => vigia.observe(fila));
+    };
+    /* Primero solo lo que ya está a la vista; lo cercano, cuando la portada terminó de llegar. */
+    vigilar('[data-fondo]', 0);
+    const cercanos = () => { vigilar('[data-fondo]', 900); vigilar('iframe[data-src]', 600); };
+    if (document.readyState === 'complete') cercanos(); else addEventListener('load', cercanos, { once: true });
+    addEventListener('beforeprint', () => document.querySelectorAll('[data-fondo]').forEach(traer));
+  });
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* ---------- 1. Paso entre páginas ---------- */
@@ -54,10 +89,11 @@
     const adelantar = () => {
       const enlace = document.querySelector('a[data-portada]');
       if (!enlace) return;
-      const { portada, portadaMovil, portadaSet } = enlace.dataset;
+      const { portada, portadaMovil, portadaSet, portadaHasta = 700 } = enlace.dataset;
+      const celular = portadaMovil && matchMedia(`(max-width: ${portadaHasta}px)`).matches;
       const imagen = new Image();
-      if (portadaSet) { imagen.sizes = '100vw'; imagen.srcset = portadaSet; }
-      imagen.src = portadaMovil && matchMedia('(max-width: 700px)').matches ? portadaMovil : portada;
+      if (portadaSet && !celular) { imagen.sizes = '100vw'; imagen.srcset = portadaSet; }
+      imagen.src = celular ? portadaMovil : portada;
     };
     ['pointerover', 'touchstart', 'focusin'].forEach(tipo => cabecera?.addEventListener(tipo, adelantar, { once: true, passive: true }));
 
@@ -104,6 +140,8 @@
       const fila = el.parentElement;
       return fila.scrollWidth > fila.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(fila).overflowX) ? fila : el;
     };
+    /* Se prepara después de pintar la portada: así medir no la retrasa. */
+    requestAnimationFrame(() => setTimeout(() => {
     /* Primero se mide todo y después se oculta. Lo que ya se ve al abrir la página nunca se esconde. */
     const elegidos = Object.entries(GRUPOS).flatMap(([tipo, selector]) => [...document.querySelectorAll(selector)]
       .filter(el => el.getBoundingClientRect().top > innerHeight)
@@ -115,5 +153,6 @@
     });
     pendientes.forEach((_, vigilado) => vigia.observe(vigilado));
     addEventListener('beforeprint', () => [...pendientes.keys()].forEach(vigilado => mostrar(vigilado, 0, false)));
+    }));
   });
 })();

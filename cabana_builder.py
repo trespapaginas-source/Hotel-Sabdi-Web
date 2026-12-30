@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from urllib.parse import quote_plus
 
+import politicas
 from destinos import DESTINOS
 
 ROOT = Path(__file__).parent
@@ -69,10 +70,11 @@ def portada_hotel() -> str:
     """Portada del hotel en sus dos tamaños, tal como la pide su página de inicio."""
     import re
     inicio = (PUBLIC / "index.html").read_text(encoding="utf-8")
-    foto = re.search(r'<div class="hero-media"[^>]*><img src="([^"]+)"(?: srcset="([^"]+)")?', inicio)
+    foto = re.search(r'<div class="hero-media"[^>]*>(?:<picture><source media="\(max-width:(\d+)px\)" type="image/avif" srcset="([^"]+)"><source[^>]+>)?<img src="([^"]+)"(?: srcset="([^"]+)")?', inicio)
     if not foto:
         return ""
-    return f'data-portada="{foto[1]}"' + (f' data-portada-set="{foto[2]}"' if foto[2] else "")
+    return (f'data-portada="{foto[3]}"' + (f' data-portada-set="{foto[4]}"' if foto[4] else "")
+            + (f' data-portada-movil="{foto[2]}" data-portada-hasta="{foto[1]}"' if foto[2] else ""))
 
 
 def adelantar(destino: str) -> str:
@@ -115,7 +117,8 @@ def footer() -> str:
     <div><h2>Explora</h2><a href="/cabana/">Alojamiento</a><a href="/cabana/pasadia/">Pasadía</a><a href="/cabana/eventos/">Eventos</a><a href="/cabana/recorrido-360/">Recorrido 360°</a><a href="/cabana/como-llegar/">Cómo llegar</a></div>
     <div><h2>Encuéntranos</h2><p>Carrera 24 #8-26<br>Santa Verónica, Juan de Acosta, Atlántico, Colombia</p><p class="solo-web">A unos 500 metros de la playa.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener noreferrer">312 378 7799</a></div>
   </div>
-  <div class="cabin-footer-bottom"><span>© La Cabaña ZABDI, Santa Verónica</span><span class="cabin-footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
+  <p class="cabin-footer-empresa">{politicas.linea_empresa(politicas.RNT_CABANA)}</p>
+  <div class="cabin-footer-bottom"><span>© La Cabaña ZABDI, Santa Verónica</span><span class="cabin-footer-legal"><a href="/politica-de-reservas/">Reservas y cancelaciones</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a><a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer">Protección al consumidor (SIC)</a></span><span>Diseño y desarrollo por <a href="https://palaciostudio.com.co" target="_blank" rel="noopener noreferrer">Palacio Studio</a></span></div>
 </footer>'''
 
 
@@ -190,11 +193,21 @@ GALERIA = [
 ]
 
 
+def miniatura(archivo: str) -> str:
+    """Copia de 700 px para la galería (herramientas/versiones_movil.py); el visor abre la grande."""
+    from PIL import Image
+    chica = archivo.replace(".webp", "-700.webp")
+    if not huella(chica):
+        return ""
+    ancho = Image.open(PUBLIC / "assets/images/cabana" / archivo).width
+    return f' data-photo-mini="{version("/assets/images/cabana/" + chica)}" data-photo-ancho="{ancho}"'
+
+
 def galeria() -> str:
     columnas = ""
     for columna in GALERIA:
         fotos = "".join(
-            f'<button class="cabin-gallery-item g-{formato}" type="button" style="--foco:{foco}" data-gallery-item data-photo-slot="{archivo}" data-photo-label="{escape(alt)}" aria-label="Ampliar foto: {escape(alt)}"></button>'
+            f'<button class="cabin-gallery-item g-{formato}" type="button" style="--foco:{foco}" data-gallery-item data-photo-slot="{archivo}"{miniatura(archivo)} data-photo-label="{escape(alt)}" aria-label="Ampliar foto: {escape(alt)}"></button>'
             for archivo, formato, foco, alt in columna
         )
         columnas += f'<div class="cabin-gallery-col">{fotos}</div>'
@@ -341,9 +354,9 @@ def home_page() -> str:
     <div class="cabin-feature-copy"><h2>Parqueadero privado dentro de la cabaña</h2><p>Hay espacio para seis vehículos detrás del portón, a unos pasos de la piscina.</p></div>
   </section>
 
-  <section class="cabin-tour-band" style="--textura:url(''' + version('/assets/images/cabana/textura-palma.webp') + ''')">
+  <section class="cabin-tour-band" data-fondo style="--textura:url(''' + version('/assets/images/cabana/textura-palma.webp') + ''')">
     <div class="cabin-tour-copy"><h2>Recorre la cabaña antes de reservar</h2><p>Conoce toda la propiedad en 360° desde tu celular o computador.</p><a class="cabin-button cabin-button-ghost" href="/cabana/recorrido-360/">Explorar recorrido virtual</a></div>
-    <div class="cabin-tour-preview"><iframe title="Recorrido 360 de la Cabaña ZABDI" src="''' + TOUR_URL + '''?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>
+    <div class="cabin-tour-preview"><iframe title="Recorrido 360 de la Cabaña ZABDI" data-src="''' + TOUR_URL + '''?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>
   </section>
 
   <section class="cabin-section cabin-booking-section" id="fechas" aria-labelledby="booking-title">
@@ -364,7 +377,7 @@ def home_page() -> str:
 
   <section class="cabin-location-section">
     <div class="cabin-location-copy"><h2>A 500 metros de la playa</h2><p>La Cabaña ZABDI está en la Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, Colombia.</p><a class="cabin-text-link" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div>
-    <div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" data-src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </section>
 
   <section class="cabin-closing-section cabin-closing-video">''' + video_fondo('cierre-palmeras') + '''<h2>El viaje en familia que siempre aplazan empieza con una fecha</h2><p>Elige los días, mira el total para tu grupo y te confirmamos por WhatsApp.</p><a class="cabin-button cabin-button-brass" href="#fechas">Consultar disponibilidad</a></section>
@@ -435,7 +448,7 @@ def tour_page() -> str:
         "Recorre la cabaña antes de reservar",
         "Conoce toda la propiedad de la Cabaña ZABDI en 360° desde tu celular o computador.",
         photo="hero-recorrido.webp", photo_movil="hero-recorrido-movil.webp", cta="Consultar disponibilidad", cta_href="/cabana/#fechas", second="Explorar recorrido virtual", second_href=TOUR_URL + "?fullscreen=true"
-    ) + f'''<main id="contenido"><section class="cabin-section cabin-tour-page-section"><div class="cabin-section-heading"><div><h2>Camina por toda la cabaña desde tu pantalla</h2></div><p>Arrastra la imagen para girar la vista y cambia de espacio desde el menú.</p></div><div class="cabin-tour-embed"><iframe title="Tour 360 de la Cabaña ZABDI" src="{TOUR_URL}?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><a class="cabin-text-link" href="{TOUR_URL}?fullscreen=true" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></section></main>'''
+    ) + f'''<main id="contenido"><section class="cabin-section cabin-tour-page-section"><div class="cabin-section-heading"><div><h2>Camina por toda la cabaña desde tu pantalla</h2></div><p>Arrastra la imagen para girar la vista y cambia de espacio desde el menú.</p></div><div class="cabin-tour-embed"><iframe title="Tour 360 de la Cabaña ZABDI" data-src="{TOUR_URL}?embed&fullscreen=true" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div><a class="cabin-text-link" href="{TOUR_URL}?fullscreen=true" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></section></main>'''
     return page_document("Recorrido virtual 360° | La Cabaña ZABDI", "Recorrido virtual 360° de la Cabaña ZABDI en Santa Verónica, Atlántico. Conoce toda la propiedad antes de reservar.", "/cabana/recorrido-360/", "/cabana/recorrido-360/", content)
 
 
@@ -444,7 +457,7 @@ def location_page() -> str:
         "Cómo llegar a la Cabaña ZABDI",
         "Estamos en Santa Verónica, Juan de Acosta, Atlántico, a unos 500 metros de la playa.",
         photo="hero-ubicacion.webp", photo_movil="hero-ubicacion-movil.webp", cta="Ver ubicación en Google Maps", cta_href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia", second="Escribir por WhatsApp", second_href=f"https://wa.me/{WHATSAPP}"
-    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Santa Verónica, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, Colombia.</p><p>La playa queda a una caminata de 6 a 8 minutos.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Coordina tu llegada</h3><p>Cuéntanos a qué hora llegas para coordinar la entrega de la cabaña. El ingreso es desde la 1:30 p. m.</p></article><article><h3>Guarda nuestro contacto</h3><p>El WhatsApp de la cabaña es <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Parqueadero</h3><p>Es privado y tiene espacio para seis vehículos.</p></article></div></section></main>'''
+    ) + '''<main id="contenido"><section class="cabin-section cabin-location-page"><div class="cabin-location-copy"><h2>Santa Verónica, Juan de Acosta, Atlántico</h2><p>Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, Colombia.</p><p>La playa queda a una caminata de 6 a 8 minutos.</p><a class="cabin-button cabin-button-brass" href="https://www.google.com/maps/search/?api=1&query=Carrera+24+8-26+Santa+Ver%C3%B3nica+Juan+de+Acosta+Atlantico+Colombia" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span class="cabin-arrow" aria-hidden="true">{icon('arrow-up-right')}</span></a></div><div class="cabin-location-map"><iframe title="Mapa con la ubicación de la Cabaña ZABDI" data-src="https://www.google.com/maps?q=Carrera+24+%238-26,+Santa+Ver%C3%B3nica,+Juan+de+Acosta,+Atl%C3%A1ntico,+Colombia&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section><section class="cabin-section cabin-travel-notes"><div class="cabin-section-heading"><div><h2>Antes de salir</h2></div></div><div class="cabin-facts-grid"><article><h3>Coordina tu llegada</h3><p>Cuéntanos a qué hora llegas para coordinar la entrega de la cabaña. El ingreso es desde la 1:30 p. m.</p></article><article><h3>Guarda nuestro contacto</h3><p>El WhatsApp de la cabaña es <a class="cabin-inline-link" href="https://wa.me/573123787799" target="_blank" rel="noopener noreferrer">312 378 7799</a>.</p></article><article><h3>Parqueadero</h3><p>Es privado y tiene espacio para seis vehículos.</p></article></div></section></main>'''
     return page_document("Cómo llegar a la Cabaña ZABDI | Santa Verónica", "La Cabaña ZABDI está en la Carrera 24 #8-26, Santa Verónica, Juan de Acosta, Atlántico, a unos 500 metros de la playa. Consulta el mapa y cómo llegar.", "/cabana/como-llegar/", "/cabana/como-llegar/", content)
 
 

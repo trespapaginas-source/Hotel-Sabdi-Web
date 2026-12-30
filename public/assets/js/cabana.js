@@ -95,16 +95,25 @@
     if (!video.dataset[`src${sufijo}`]) { video.remove(); return; }
     video.muted = true;
     const poster = video.dataset[`poster${sufijo}`];
-    if (poster) video.poster = poster;
+    /* La imagen fija del video también espera a que la persona se acerque. */
+    if (poster && "IntersectionObserver" in window) {
+      const cerca = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { video.poster = poster; cerca.disconnect(); }
+      }, { rootMargin: "1200px 0px" });
+      cerca.observe(video);
+    } else if (poster) video.poster = poster;
     video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
     if (reducedMotion || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver((entries) => {
+    const vigilarVideo = () => new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) { video.pause(); return; }
         if (!video.src) video.src = video.dataset[`src${sufijo}`];
         video.play().catch(() => {});
       });
     }, { rootMargin: "250px 0px" }).observe(video);
+    /* El de la portada empieza cuando la página terminó de abrir; mientras tanto se ve su primer cuadro. */
+    if (document.readyState === "complete") vigilarVideo();
+    else window.addEventListener("load", vigilarVideo, { once: true });
   });
 
   /* Sustitución de fotografía por archivo local; si no está, el patrón editorial evita un icono roto.
@@ -119,6 +128,10 @@
     image.alt = label;
     image.decoding = "async";
     image.loading = "lazy";
+    if (slot.dataset.photoMini) {
+      image.sizes = "(max-width: 700px) 46vw, 42vw";
+      image.srcset = `${slot.dataset.photoMini} 700w, /assets/images/cabana/${file}${version ? `?v=${version}` : ""} ${slot.dataset.photoAncho}w`;
+    }
     image.src = `/assets/images/cabana/${file}${version ? `?v=${version}` : ""}`;
     /* La foto va al espacio desde el principio (oculta tras el patrón) para que el navegador la cargue solo cuando se acerque;
        un <img> perezoso fuera del documento nunca llega a pedirse. */

@@ -53,7 +53,7 @@ El proyecto oculta automáticamente la columna de Navidad una vez finaliza el 31
 - Desayuno no incluido: valor registrado $12.000, confirmar alcance/unidad antes de publicar.
 - Almuerzo opcional: $20.000 por persona.
 - Carta, platos, precios adicionales, horarios y fotos de comida: pendientes.
-- Por eso la página Restaurante está creada, pero en `noindex` y fuera del sitemap.
+- La página Restaurante muestra solo precios «desde» y ya se indexa (Andrés, 29 de diciembre de 2026). No se menciona la carta hasta tenerla.
 
 ## Recorrido virtual
 
@@ -72,7 +72,8 @@ Se seleccionan por repetición en catálogos públicos de operadores locales, no
 ## Datos que no se han inventado
 
 - WhatsApp y teléfono del hotel: +57 301 426 7885, entregado por el responsable del proyecto el 22 de diciembre de 2026. Está en `site-config.js` (botón «Consultar»), en el pie y en los datos estructurados de `build.py`.
-- Email y redes: pendientes.
+- Empresa que opera el hotel y la cabaña (Andrés, 29 de diciembre de 2026): Hotel y Turismo del Caribe S.A.S., NIT 901.482.018-8, correo hytcaribe@gmail.com. Se editan en `LEGAL`, en `politicas.py`.
+- Redes: pendientes.
 - Políticas exactas de check-in, check-out, cancelación, pago, niños, mascotas y demás condiciones: pendientes de validación.
 - Reseñas/testimonios: no incluidos porque no se ha proporcionado texto autorizado.
 - Carta del restaurante: no se inventan platos.

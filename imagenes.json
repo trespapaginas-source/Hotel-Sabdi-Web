@@ -12,6 +12,10 @@
         "-2000",
         1671
       ]
+    ],
+    "movil": [
+      "-movil",
+      "-pagina-movil"
     ]
   },
   "intro-principal": {
@@ -58,6 +62,9 @@
         "-1600",
         1024
       ]
+    ],
+    "movil": [
+      "-pagina-movil"
     ]
   },
   "restaurante": {
@@ -73,6 +80,9 @@
         "-1600",
         1152
       ]
+    ],
+    "movil": [
+      "-pagina-movil"
     ]
   },
   "habitacion-doble": {
@@ -88,6 +98,9 @@
         "-1600",
         1448
       ]
+    ],
+    "movil": [
+      "-pagina-movil"
     ]
   },
   "habitacion-triple": {
